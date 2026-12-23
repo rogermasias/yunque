@@ -1,0 +1,132 @@
+# Fase 0 – Cimientos
+
+| | |
+|---|---|
+| **Estado** | En curso |
+| **Inicio** | 2026-12-17 |
+| **Tareas** | [tareas.md](tareas.md) |
+
+## Contexto
+
+TFM del Máster de Desarrollo con IA (BIG School). El TFM debe demostrar lo trabajado en el máster: SDD, SOLID, Clean Architecture, testing/TDD, calidad, seguridad (OWASP), DevSecOps, CI/CD, ADRs y desarrollo con agentes de IA (CLAUDE.md, skills).
+
+El proyecto es un **videojuego pixel art, un RPG por turnos**. El diseño del juego **no forma parte de la Fase 0**: se pensará con calma y tendrá su propia fase.
+
+## Objetivo
+
+La Fase 0 monta **los cimientos** del proyecto:
+- el plan;
+- `CLAUDE.md` y las skills;
+- las herramientas de calidad y seguridad;
+- la estructura con Clean Architecture;
+- un esqueleto andante mínimo, que demuestra que todo funciona.
+
+## Decisiones tomadas
+
+| Tema | Decisión |
+|---|---|
+| Lenguaje | Python **3.12** (instalado; tiene wheels para Pyxel y FastAPI; 3.15 es demasiado nuevo) |
+| Gestor de entorno y dependencias | **uv** (no está instalado: `winget install astral-sh.uv`, previa confirmación) |
+| Motor del juego | **Pyxel**: pixel art, editor de recursos integrado, export a web |
+| Parte online (para OWASP) | **Backend API con FastAPI**: cuentas, ranking, partidas en la nube y repositorio de mundos. Se hará en una fase futura |
+| API del servidor | **API REST pública** (FastAPI, `/api/v1`): el cliente se conecta y se desconecta; abierta a otras aplicaciones con las mismas reglas; todo exige cuenta; autenticación intercambiable; OWASP API Security Top 10 2023. Fase futura (0019) |
+| Persistencia | **Dos bases de datos**: SQLite en local (el juego siempre juega en local) y PostgreSQL como repositorio de mundos autorizados, con moderación. Fase futura (0017) |
+| Generación con IA | **Genkit** con la IA del jugador (BYOK) u **Ollama** en local; la clave nunca sale de su equipo. Fase futura (0015 y 0016) |
+| Tests | **TDD con IA, ligado al SDD**: rojo → verde → refactor, al menos un test por criterio EARS, pirámide de tests con *fakes* de los puertos, cobertura del 80 % en líneas y ramas y del 100 % en `domain/`, y tests unitarios en el pre-commit (0020) |
+| Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
+| Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
+| Control de versiones | **Git local**, rama `main`, sin commits ni remoto de momento. El primer commit y la conexión con GitHub, cuando el autor lo pida (tarea 3) |
+| Género | RPG por turnos; el diseño va en una fase futura |
+| Ubicación | Todo dentro de la carpeta `TFM/` |
+| Idiomas | Código en inglés; documentación y plan en español |
+
+## Estructura objetivo de la carpeta TFM
+
+```
+TFM/
+├── CLAUDE.md                 ← contexto y reglas para el agente
+├── CONTINUIDAD.md            ← punto de continuidad entre sesiones (/cierre)
+├── DECISIONES.md             ← resumen de todas las decisiones
+├── README.md                 ← cómo instalar y ejecutar
+├── pyproject.toml            ← workspace de uv y configuración de las herramientas
+├── .pre-commit-config.yaml   ← quality gate local (equivalente a Husky)
+├── .gitignore  .gitattributes  .env.example
+├── .claude/
+│   ├── settings.json         ← hook SessionStart (usuario de Git y CONTINUIDAD.md) y, con la tarea 5, permisos de calidad
+│   └── skills/
+│       ├── README.md         ← índice: una línea por skill
+│       └── <skill>/          ← SKILL.md y sus plantillas
+├── .github/workflows/ci.yml  ← CI: lint, tipos, tests, arquitectura, seguridad
+├── plan/                     ← QUÉ y CUÁNDO: fases, specs SDD, tareas
+├── docs/                     ← CÓMO y POR QUÉ
+│   ├── decisiones/           ← detalle de cada decisión (formato ADR)
+│   ├── arquitectura/         ← capas y diagramas (Mermaid)
+│   ├── seguridad/            ← modelo de amenazas y matriz OWASP
+│   └── bitacora-ia/          ← registro de sesiones con IA (material para la memoria)
+├── game/                     ← cliente Pyxel (paquete de uv)
+│   ├── src/tfm_rpg/          ← nombre provisional hasta que el juego tenga nombre
+│   │   ├── domain/           ← reglas puras: sin Pyxel ni E/S
+│   │   ├── application/      ← casos de uso y puertos (typing.Protocol)
+│   │   ├── infrastructure/   ← adaptadores: guardado, config/env y, más adelante, cliente HTTP
+│   │   ├── presentation/     ← Pyxel: escenas, input, render
+│   │   └── main.py           ← composition root (inyección de dependencias)
+│   ├── assets/               ← .pyxres (sprites, mapas, sonido)
+│   └── tests/{unit,integration}/
+└── server/                   ← backend FastAPI (fase futura, no en la Fase 0)
+```
+
+**Regla de dependencias (Clean Architecture):** `domain` no depende de nada; `application` depende solo de `domain`; `infrastructure` y `presentation` dependen de `application` y `domain`. Pyxel solo puede aparecer en `presentation`.
+
+## Tareas
+
+Resumen. El detalle y el estado de cada tarea están en [tareas.md](tareas.md).
+
+1. Guardar el plan en `plan/` como Fase 0.
+2. Completar `plan/`: visión global, matriz del máster y requisitos transversales.
+3. Git: repositorio, `.gitignore` y `.gitattributes`.
+4. uv y workspace con Python 3.12 y dependencias.
+5. Herramientas de calidad: ruff, mypy, pytest-cov, import-linter, pre-commit.
+6. CI con GitHub Actions.
+7. `docs/`: registro de decisiones, arquitectura y bitácora de IA.
+8. `CLAUDE.md`.
+9. Skills del proyecto y `.claude/settings.json`.
+10. Esqueleto andante con Pyxel.
+11. Cierre de la Fase 0.
+
+## Skills del proyecto (`.claude/skills/`)
+
+| Skill | Tipo | Qué hace |
+|---|---|---|
+| `fase` | Gestión | Crea o actualiza una carpeta de fase desde la plantilla y refresca el índice de `plan/README.md` |
+| `spec` | Gestión (SDD) | Crea o actualiza la spec de una funcionalidad: `requirements.md` (EARS), `design.md` (con seguridad SSDLC) y `tasks.md` |
+| `estado` | Gestión | Lee `plan/` y resume qué está hecho, qué está en curso, qué sigue y qué bloquea |
+| `decision` | Gestión | Registra una decisión importante en `docs/decisiones/`, actualiza el resumen y la propaga según la matriz de `CLAUDE.md` |
+| `bitacora` | Gestión | Anota, por bloques y durante la sesión, el trabajo con IA (qué se pidió, qué se hizo, qué se corrigió) para la memoria |
+| `coherencia` | Gestión | Comprueba que la documentación es coherente y está al día: enlaces, rangos, estados, tablas de skills, nombres canónicos y sesión del día |
+| `cierre` | Gestión | Cierra la sesión: plan, decisiones, bitácora, `CONTINUIDAD.md` al día y `/coherencia` |
+| `implementar` | Desarrollo | Spec → TDD siguiendo `tasks.md` → código respetando las capas → quality gate → actualizar el plan |
+| `revision-arquitectura` | Calidad | Revisa Clean Architecture y SOLID y ejecuta `lint-imports` |
+| `revision-seguridad` | Seguridad | Revisión OWASP Top 10 2025 (API Top 10 2023 cuando exista el backend y GenAI LLM Top 10 2026 cuando exista la generación con IA), con bandit y pip-audit. Se basa en la skill `owasp-api-security` del módulo 10 del máster |
+
+## Decisiones relacionadas
+
+Las decisiones 0001 a 0021 se tomaron en esta fase. Ver el [resumen de decisiones](../../DECISIONES.md).
+
+Las decisiones 0015 a 0017 (generación con IA, BYOK con Ollama y las dos bases de datos) y la 0019 (API REST pública) se planifican en la Fase 0, pero se implementan en fases futuras: la Fase 0 no cambia de alcance.
+
+## Riesgo: la carpeta está en Synology Drive
+
+Hay que excluir de la sincronización `.venv`, `__pycache__`, `.pytest_cache`, `.mypy_cache` y `.ruff_cache`, porque son miles de ficheros. Conviene usar GitHub (repositorio privado) como copia de seguridad real del código.
+
+La carpeta `.git` también se sincroniza. Si dos equipos trabajan a la vez sobre el repositorio, Synology puede crear copias en conflicto de sus ficheros internos y dañarlo. Hay que trabajar desde un solo equipo cada vez hasta que el repositorio esté en GitHub.
+
+## Criterios de salida
+
+- [ ] `uv run pytest --cov` en verde, con cobertura ≥ 80 % de líneas y ramas y del 100 % en `domain/` (decisión 0020).
+- [ ] `ruff check`, `ruff format --check` y `mypy` sin errores.
+- [ ] `uv run lint-imports` en verde. Para comprobar que el contrato funciona, importar `pyxel` a propósito en `domain` debe hacerlo fallar.
+- [ ] `bandit` y `pip-audit` sin hallazgos.
+- [ ] `pre-commit run --all-files` en verde.
+- [ ] El esqueleto andante abre la ventana de Pyxel y el sprite se mueve.
+- [ ] La lógica del esqueleto andante se ha hecho con TDD (rojo → verde → refactor), y la bitácora lo recoge.
+- [ ] Las skills aparecen en Claude Code. `/estado` resume correctamente el plan.

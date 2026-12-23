@@ -1,0 +1,41 @@
+# Entornos virtuales y dependencias (uv)
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Cachés de las herramientas de calidad
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+
+# Cobertura
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Secretos: solo se versiona el ejemplo (reglas de seguridad de CLAUDE.md)
+.env
+.env.*
+!.env.example
+
+# Claude Code: la configuración personal no se versiona (la del proyecto, .claude/settings.json, sí)
+.claude/settings.local.json
+
+# Synology Drive
+@eaDir/
+#recycle/
+.SynologyWorkingDirectory/
+
+# Sistema operativo y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/

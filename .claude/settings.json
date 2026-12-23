@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '[Hook SessionStart] Usuario de Git para la autoria de los registros (decision 0021): %s\\n' \"$(git -C \"$CLAUDE_PROJECT_DIR\" config user.name 2>/dev/null || echo desconocido)\"; printf '%s\\n' '[Hook SessionStart] CONTINUIDAD.md (cargado por el hook, decision 0018):'; cat \"$CLAUDE_PROJECT_DIR/CONTINUIDAD.md\" 2>/dev/null || true",
+            "timeout": 10,
+            "statusMessage": "Cargando el usuario de Git y CONTINUIDAD.md"
+          }
+        ]
+      }
+    ]
+  }
+}

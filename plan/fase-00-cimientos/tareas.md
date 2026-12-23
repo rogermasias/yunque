@@ -1,0 +1,97 @@
+# Fase 0 – Tareas
+
+Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** usuario de Git que hizo la tarea o la está haciendo (decisión 0021)
+
+| # | Tarea | Estado | Usuario |
+|---|---|---|---|
+| 1 | Guardar el plan en `plan/` como Fase 0 | Hecho (2026-12-17) | `rogermasias` |
+| 2 | Completar `plan/` (visión global, matriz del máster, requisitos transversales) | En curso | `rogermasias` |
+| 3 | Git: repositorio, `.gitignore` y `.gitattributes` | Hecho (2026-12-23) | `rogermasias` |
+| 4 | uv y workspace | Pendiente | — |
+| 5 | Herramientas de calidad | Pendiente | — |
+| 6 | CI con GitHub Actions | Pendiente | — |
+| 7 | `docs/`: decisiones, arquitectura y bitácora | En curso | `rogermasias` |
+| 8 | `CLAUDE.md` | Hecho (2026-12-17) | `rogermasias` |
+| 9 | Skills del proyecto | En curso | `rogermasias` |
+| 10 | Esqueleto andante con Pyxel | Pendiente | — |
+| 11 | Cierre de la Fase 0 | Pendiente | — |
+
+## Detalle
+
+### 1. Guardar el plan — Hecho
+- [x] Crear `plan/README.md` (índice y funcionamiento por fases).
+- [x] Crear `plan/fase-00-cimientos/README.md` y `tareas.md`.
+
+### 2. Completar `plan/` — En curso
+- [x] Plantillas: viven dentro de las skills (`fase`, `spec`, `decision`, `bitacora`), no en `plan/_plantillas/` (decisión [0010](../../docs/decisiones/0010-skills-en-el-proyecto.md)).
+- [ ] `plan/00-global/vision.md`: objetivo, alcance y lo que queda fuera.
+- [ ] `plan/00-global/matriz-master.md`: tema del máster → fase y entregable que lo demuestra.
+- [ ] `plan/00-global/requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato SDD/EARS (se citan como `global R<n>.<m>`).
+
+### 3. Git — Hecho
+- [x] `git init -b main`: rama `main`, como en GitHub, aunque la configuración del equipo crea `master` (2026-12-23).
+- [x] `.gitignore`: `.venv`, `__pycache__`, `.env` (salvo `.env.example`), cachés, cobertura, `.claude/settings.local.json`, ficheros de Synology y del sistema operativo.
+- [x] `.gitattributes`: LF en el repositorio, CRLF para los scripts de Windows y binarios para los recursos de Pyxel.
+- Sin commits ni remoto, por decisión del autor. El primer commit y la conexión con GitHub (tarea 6), cuando él lo pida.
+
+### 4. uv y workspace — Pendiente
+- [ ] Instalar uv (`winget install astral-sh.uv`), **previa confirmación**.
+- [ ] `pyproject.toml` raíz con el workspace y el paquete `game/` fijado a Python 3.12.
+- [ ] Dependencias: `pyxel`.
+- [ ] Dependencias de desarrollo: `pytest`, `pytest-cov`, `ruff`, `mypy`, `import-linter`, `bandit`, `pip-audit`, `pre-commit`, `detect-secrets`.
+
+### 5. Herramientas de calidad — Pendiente
+- [ ] ruff (lint y formato), con la regla de complejidad C901 y un máximo de 10 (decisión 0020).
+- [ ] mypy en modo `strict`.
+- [ ] pytest con cobertura de líneas y ramas: mínimo del 80 % global y del 100 % en `domain/` (decisión 0020).
+- [ ] import-linter: contrato de capas y contrato que prohíbe `pyxel` en domain/application.
+- [ ] `.pre-commit-config.yaml` con ruff, mypy, detect-secrets y los tests unitarios. La suite completa con cobertura, en el pre-push y en el CI (decisión 0020).
+
+### 6. CI — Pendiente
+- [ ] `.github/workflows/ci.yml` con el quality gate, bandit y pip-audit.
+- [ ] (Opcional, **previa confirmación**) Repositorio privado en GitHub. `gh` no está instalado.
+
+### 7. `docs/` — En curso
+- [x] Registro de decisiones `docs/decisiones/` con su resumen y las decisiones 0001 a 0014 (sesión 1, 2026-12-17).
+- [x] Decisiones 0015 a 0017 (generación con IA con Genkit, BYOK con Ollama y dos bases de datos), registradas y aceptadas el 2026-12-21. Se implementan en fases futuras.
+- [x] Decisión 0018 (automatismos de documentación), aceptada el 2026-12-21.
+- [x] Decisión 0019 (API REST pública en el servidor, con OWASP API Security Top 10 2023), aceptada el 2026-12-23. Se implementa en la fase del backend.
+- [x] Decisión 0020 (TDD con IA, ligado al SDD), aceptada el 2026-12-23. Se aplica desde la tarea 5 (quality gates) y la tarea 10 (esqueleto andante).
+- [x] Decisión 0021 (autoría de los registros con el usuario de Git), aceptada el 2026-12-23. Se ha aplicado también a todos los registros anteriores.
+- [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
+- [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
+- [ ] `docs/arquitectura/README.md` con el diagrama de capas.
+- [x] Primera entrada de `docs/bitacora-ia/` (2026-12-17).
+- [x] Entrada de la sesión 2 en `docs/bitacora-ia/` (2026-12-21).
+- [x] Entrada de la sesión 3 en `docs/bitacora-ia/` (2026-12-23).
+
+### 8. `CLAUDE.md` — Hecho
+- [x] Proyecto, stack y mapa de carpetas.
+- [x] Regla de dependencias y convenciones.
+- [x] Flujo de trabajo: SDD spec-anchored (formato del máster) → TDD → quality gate → actualizar el plan, decisiones y bitácora.
+- [x] Registro de decisiones.
+- [x] Seguridad (SSDLC) y reglas de codificación segura.
+- [x] Comandos y lista de skills.
+- [x] Actualizado con las decisiones 0015 a 0017: Stack, mapa de carpetas, capas, reglas de seguridad (bases de datos y BYOK) y OWASP GenAI LLM Top 10 2026 (2026-12-21).
+- [x] Reorganizado con la decisión 0018: "Reglas estables", "Automatismos" y "Matriz de propagación" (2026-12-21).
+- [x] Procedimiento (paso 4) y comandos ampliados con la decisión 0020: TDD con IA, pirámide de tests, cobertura y la regla de no tocar los tests (2026-12-23).
+
+### 9. Skills — En curso
+- [x] De gestión: `estado`, `fase`, `spec`, `decision`, `bitacora`, `cierre`.
+- [x] De desarrollo y revisión: `implementar`, `revision-arquitectura`, `revision-seguridad`.
+- [x] `revision-seguridad` y `spec` ajustadas a las decisiones 0015 a 0017: OWASP GenAI LLM Top 10 2026, bases de datos y Ollama (2026-12-21).
+- [x] Skill `coherencia`, y `decision`, `bitacora` y `cierre` adaptadas a la decisión 0018 (2026-12-21).
+- [x] `.claude/settings.json` con el hook `SessionStart` que carga `CONTINUIDAD.md` (decisión 0018, 2026-12-21).
+- [x] Índice `.claude/skills/README.md`, con una línea por skill (2026-12-21).
+- [x] `implementar`, `spec` (con sus plantillas) y `coherencia` adaptadas a la decisión 0020: TDD con IA y trazabilidad criterio → test (2026-12-23).
+- [x] Autoría con el usuario de Git (decisión 0021): el hook `SessionStart` también muestra el usuario, y `bitacora`, `decision`, `cierre`, `spec`, `implementar`, `fase` y `coherencia` lo registran o lo comprueban (2026-12-23).
+- [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
+
+### 10. Esqueleto andante — Pendiente
+- [ ] Ventana Pyxel con un sprite que se mueve por una cuadrícula.
+- [ ] Lógica en `domain` y `application`; render e input en `presentation`; unión en `main.py`.
+- [ ] La lógica de `domain` y `application` se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `domain` (decisión 0020). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
+
+### 11. Cierre de la Fase 0 — Pendiente
+- [ ] Cumplir todos los criterios de salida del [README](README.md#criterios-de-salida).
+- [ ] Actualizar el estado en `plan/README.md`.

@@ -1,0 +1,15 @@
+# Finales de línea: LF en el repositorio, porque el CI se ejecuta en Linux
+* text=auto eol=lf
+
+# Scripts de Windows, con CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binarios: recursos de Pyxel, imágenes y comprimidos
+*.pyxres binary
+*.png binary
+*.gif binary
+*.ico binary
+*.wav binary
+*.zip binary

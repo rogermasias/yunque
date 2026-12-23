@@ -1,0 +1,66 @@
+---
+name: spec
+description: Crea o actualiza la spec SDD de una funcionalidad del TFM: Spec-Driven Development con enfoque spec-anchored y formato Kiro, como en el máster. Genera requirements.md con criterios EARS, design.md con su sección de seguridad (SSDLC) y tasks.md. Úsala antes de implementar cualquier funcionalidad nueva, cuando el autor describa algo que el juego o el sistema debe hacer, cuando cambie el comportamiento de algo ya especificado, o cuando /implementar no encuentre la spec.
+argument-hint: <funcionalidad> [requirements | design | tasks]
+---
+
+# Spec de una funcionalidad (SDD)
+
+Funcionalidad: `$ARGUMENTS`
+
+Método: **SDD spec-anchored**. La spec es la fuente de verdad durante toda la vida de la funcionalidad: se escribe antes que el código y se actualiza cada vez que cambia el comportamiento. El formato es el que enseña el máster (estilo Kiro, como en el ejemplo QuickReserve).
+
+## Ubicación
+
+La spec vive en `plan/fase-NN-<fase>/specs/<funcionalidad>/` (fase actual) y tiene tres ficheros:
+
+| Fichero | Responde a | Plantilla |
+|---|---|---|
+| `requirements.md` | QUÉ debe hacer | [plantillas/requirements.md](plantillas/requirements.md) |
+| `design.md` | CÓMO se construye, incluida la seguridad (SSDLC) | [plantillas/design.md](plantillas/design.md) |
+| `tasks.md` | PASOS para implementarlo | [plantillas/tasks.md](plantillas/tasks.md) |
+
+Los requisitos transversales, que afectan a todo el proyecto, van en `plan/00-global/requirements.md`, con el mismo formato.
+
+## Flujo con puntos de aprobación
+
+Las tres etapas van **en orden**, y el autor aprueba cada una antes de pasar a la siguiente. Si el argumento indica una etapa concreta, trabaja solo esa.
+
+Cuando el autor apruebe un fichero, cambia su estado a `Aprobado` y rellena **Aprobado por** con el usuario de Git que muestra el hook (o `git config user.name`) y la fecha. Solo el nombre de usuario, nunca el email (decisión 0021).
+
+### 1. `requirements.md`
+
+- Introducción, actores y glosario. En el glosario, los términos del dominio van como `Nombre_Compuesto`, igual que en el ejemplo del máster.
+- **Puntos de duda o ambigüedades**: todo lo que no esté claro, con su impacto y las opciones posibles. **No inventes, pregunta.** Marca como "(propuesta)" lo que propongas tú.
+- Requisitos numerados. Cada uno lleva una historia de usuario y criterios de aceptación en formato **EARS**:
+  - siempre: `EL <Sistema> DEBERÁ <respuesta>`
+  - evento: `CUANDO <evento>, EL <Sistema> DEBERÁ <respuesta>`
+  - estado: `MIENTRAS <estado>, EL <Sistema> DEBERÁ <respuesta>`
+  - error o condición: `SI <condición>, EL <Sistema> DEBERÁ <respuesta>`
+  - opcional: `DONDE <característica>, EL <Sistema> DEBERÁ <respuesta>`
+- Cada criterio debe poder comprobarse con un test. Incluye criterios de error y de límite.
+- Añade **requisitos de seguridad** (`Tipo: Seguridad`) siempre que intervengan datos, ficheros, red o usuarios. Es la etapa de requisitos del SSDLC.
+- Cuando el autor resuelva un punto de duda, anota la respuesta en la sección "Decisiones" de la spec. Si es una decisión importante, regístrala también con `/decision`.
+
+### 2. `design.md`
+
+- Diseño por capas, respetando la regla de dependencias de `CLAUDE.md`.
+- **Seguridad (SSDLC)**: activos, amenazas, controles y riesgos aceptados. Las amenazas se clasifican con la categoría OWASP que aplica:
+  - siempre, OWASP Top 10 2025;
+  - si interviene el backend o la API, OWASP API Security Top 10 2023;
+  - si interviene la generación con IA, OWASP GenAI LLM Top 10 2026, con la numeración del máster.
+
+  Antes de proponer controles, revisa las decisiones de seguridad que ya existen en `DECISIONES.md`, por ejemplo 0016 (BYOK), 0017 (bases de datos) y 0019 (API REST, con su tabla de controles para API1 a API10).
+- Plan de tests (decisión 0020): a cada criterio `R<n>.<m>` le corresponde al menos un test, con su tipo según la pirámide: unitario (`domain`/`application`, con *fakes* de los puertos), integración (`infrastructure`), E2E (solo para flujos críticos) o seguridad (tests negativos).
+
+### 3. `tasks.md`
+
+- Checklist ordenada de pasos pequeños. Cada tarea indica los criterios que cubre (por ejemplo, `R1.2`) y empieza por el test (TDD).
+- Añade la spec al `tareas.md` de la fase, con una fila "Spec `<funcionalidad>`".
+
+## Spec-anchored: mantener la spec viva
+
+- Si un cambio altera el comportamiento, **primero se actualiza la spec** y después el código.
+- Ajusta el tamaño de la spec al de la funcionalidad: un cambio pequeño puede ser una línea más en el `tasks.md` de una spec que ya existe. Así se evita el exceso de documentación, que es el riesgo que señala el máster.
+- Los tests y los commits citan los criterios así: `<funcionalidad> R<n>.<m>` (requisito n, criterio m).
+- No entres en el diseño del juego mientras su fase no esté abierta.

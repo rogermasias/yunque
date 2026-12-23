@@ -1,0 +1,60 @@
+# Decisiones del proyecto (resumen)
+
+Resumen **vivo** de las decisiones importantes del proyecto.
+
+- **Para una visión rápida, basta con este fichero**: cada decisión tiene aquí su resumen de qué se decidió y por qué.
+- El detalle (contexto, alternativas y consecuencias) está en su fichero, en formato ADR: [docs/decisiones/](docs/decisiones/)`NNNN-titulo.md`.
+- Las decisiones se registran en la misma sesión en que se toman, con la skill `/decision`, que también actualiza este resumen.
+- Una decisión aceptada **nunca se reescribe**: si cambia, se crea una nueva que la sustituye.
+
+**Estados:** ✅ `Aceptada` (la ha tomado o confirmado el autor) · 🟡 `Propuesta` (la propone la IA y espera confirmación) · ❌ `Rechazada` · ↪️ `Sustituida por NNNN`
+
+## Tecnología
+
+| Nº | Decisión | Estado | Resumen |
+|---|---|---|---|
+| [0002](docs/decisiones/0002-python-3-12.md) | Python 3.12 | ✅ Aceptada | Python por comodidad del autor y porque encaja con el temario. La versión 3.12 es la madura que ya está instalada (3.15 es demasiado nueva para algunas librerías). |
+| [0003](docs/decisiones/0003-pyxel-motor-de-juego.md) | Pyxel como motor | ✅ Aceptada | Pensado para pixel art: editor de sprites, mapas y sonido integrado y exportación a web, para que el tribunal juegue desde un enlace. Descartados Pygame-ce (más trabajo) y Arcade (más pesado). |
+| [0005](docs/decisiones/0005-uv-monorepo.md) | uv y monorepo | ✅ Aceptada | uv gestiona Python, entornos y dependencias con un lock reproducible. Un solo repositorio con `game/` y, más adelante, `server/`, para compartir las reglas del juego. |
+
+## Arquitectura
+
+| Nº | Decisión | Estado | Resumen |
+|---|---|---|---|
+| [0004](docs/decisiones/0004-clean-architecture.md) | Clean Architecture en cuatro capas | ✅ Aceptada | `domain` → `application` → `infrastructure`/`presentation`, con las dependencias siempre hacia dentro y Pyxel solo en `presentation`. Se verifica con import-linter. Así el dominio es testeable y el servidor puede reutilizar las reglas. |
+| [0017](docs/decisiones/0017-dos-bases-de-datos.md) | Dos bases de datos: local y repositorio de mundos | ✅ Aceptada | El juego siempre juega en local, contra una BD **SQLite** con los mundos descargados (offline-first). El **repositorio remoto** (PostgreSQL en Docker, accesible solo a través del backend FastAPI) guarda los mundos autorizados: validación automática y después moderación de un administrador. El cliente revalida lo que descarga. |
+| [0019](docs/decisiones/0019-api-rest-publica.md) | API REST pública en el servidor | ✅ Aceptada | Una única API REST (FastAPI, `/api/v1`) es la puerta de entrada al servidor. El cliente se conecta solo para descargar o publicar y se desconecta. La API está abierta a otras aplicaciones con los mismos endpoints y las mismas reglas, y todo exige cuenta. Los terceros usan tokens personales con ámbitos; el juego, un método de conexión propio que queda por decidir en la spec. La autenticación va detrás de una abstracción para poder cambiarla si cambian los estándares. Controles de OWASP API Security Top 10 2023. |
+
+## Alcance
+
+| Nº | Decisión | Estado | Resumen |
+|---|---|---|---|
+| [0006](docs/decisiones/0006-backend-fastapi.md) | Backend FastAPI (fase futura) | ✅ Aceptada | Cuentas, ranking y partidas en la nube para tener superficie real de OWASP (API Top 10, JWT, antitrampas). El NPC con IA queda como posible ampliación. |
+| [0008](docs/decisiones/0008-diseno-del-juego-aplazado.md) | Diseño del juego aplazado | ✅ Aceptada | Será un RPG por turnos, pero el diseño (historia, combate, personajes) tendrá su propia fase. Hasta entonces, solo base técnica. |
+| [0015](docs/decisiones/0015-generacion-con-ia-genkit.md) | Generación de contenido con IA (Genkit, BYOK) | ✅ Aceptada | El jugador pide en partida mundos, monstruos y más. Un prompt base (Dotprompt) se combina con su petición y la salida es estructurada. Genkit evita depender de un modelo, y el jugador usa su propia IA (BYOK), así que el coste es suyo, no del proyecto. Fase futura, después del concepto del juego. Riesgo: Genkit Python está en Beta. |
+
+## Proceso
+
+| Nº | Decisión | Estado | Resumen |
+|---|---|---|---|
+| [0001](docs/decisiones/0001-registro-de-decisiones.md) | Registro vivo de decisiones | ✅ Aceptada | Todas las decisiones importantes se registran, en formato ADR, en la misma sesión en que se toman, para que no se pierdan y para justificar la memoria. |
+| [0007](docs/decisiones/0007-plan-por-fases-abiertas.md) | Plan por fases abiertas | ✅ Aceptada | `plan/fase-NN-nombre/`. Las fases se crean cuando hacen falta, sin lista cerrada, y solo el autor las abre o cierra. Se empieza por la Fase 0 – Cimientos. |
+| [0009](docs/decisiones/0009-idiomas.md) | Idiomas | ✅ Aceptada | El código, en inglés (convención del sector). El plan, las specs, las decisiones y la documentación, en español (memoria y tribunal). |
+| [0010](docs/decisiones/0010-skills-en-el-proyecto.md) | Skills en el proyecto | ✅ Aceptada | Las skills viven en `.claude/skills/`, con sus plantillas dentro. El método forma parte del entregable y se versiona con el código. |
+| [0011](docs/decisiones/0011-flujo-de-trabajo.md) | Flujo de trabajo | ✅ Aceptada | `/estado` → plan → `/spec` → `/implementar` (TDD) → quality gate → revisiones → `/decision` → `/cierre`. Se confirma con el autor antes de instalar, hacer commits o borrar. |
+| [0012](docs/decisiones/0012-sdd-spec-anchored.md) | SDD spec-anchored (formato del máster) | ✅ Aceptada | Cada funcionalidad tiene `requirements.md` (criterios EARS), `design.md` y `tasks.md`, y el autor aprueba cada paso. La spec se mantiene viva junto al código. Trazabilidad con `<funcionalidad> R<n>.<m>`. |
+| [0014](docs/decisiones/0014-continuidad-entre-sesiones.md) | Punto de continuidad entre sesiones | ✅ Aceptada | `CONTINUIDAD.md` es el punto de entrada de cada sesión (dónde estamos, siguiente paso, pendientes, lecciones) y `/cierre` lo actualiza al terminar. El proyecto durará meses y cada sesión empieza sin memoria. |
+| [0018](docs/decisiones/0018-automatismos-de-documentacion.md) | Automatismos de documentación | ✅ Aceptada | Para que el autor no tenga que pedirlo: `CLAUDE.md` tiene reglas estables, una tabla de automatismos y una matriz de propagación; un hook `SessionStart` carga `CONTINUIDAD.md` también después de cada resumen automático; la bitácora se escribe por bloques; y la skill `/coherencia` comprueba que todo cuadre. |
+| [0020](docs/decisiones/0020-tdd-con-ia.md) | TDD con IA, ligado al SDD | ✅ Aceptada | El TDD tiene el mismo peso que el SDD: cada criterio EARS tiene al menos un test, escrito antes que el código (rojo → verde → refactor). Pirámide de tests por capas con *fakes* de los puertos. Cobertura del 80 % en líneas y ramas y del 100 % en `domain/`. Los tests unitarios se ejecutan en el pre-commit. La IA propone los tests, pero nunca modifica ni debilita uno para que pase: primero se corrige la spec. Alineado con el módulo 08.Calidad del máster. |
+| [0021](docs/decisiones/0021-autoria-con-usuario-de-git.md) | Autoría de los registros con el usuario de Git | ✅ Aceptada | Todos los registros indican quién pidió, decidió, hizo o aprobó cada cosa: la bitácora, las decisiones, el historial de sesiones, las tareas y las specs. El usuario sale de `git config user.name` (`rogermasias`, el mismo que en GitHub), y el hook `SessionStart` lo muestra en cada sesión. Solo el nombre de usuario, nunca el email, porque el repositorio irá a GitHub. |
+
+## Seguridad
+
+| Nº | Decisión | Estado | Resumen |
+|---|---|---|---|
+| [0013](docs/decisiones/0013-ssdlc.md) | SSDLC explícito | ✅ Aceptada | Seguridad en cada etapa: requisitos de seguridad en la spec, amenazas en el diseño, codificación segura, verificación (bandit, pip-audit, `/revision-seguridad`) y CI. *Shift-left*, no auditoría al final. |
+| [0016](docs/decisiones/0016-byok-en-el-cliente.md) | BYOK en el cliente (y Ollama en local) | ✅ Aceptada | La clave de IA del jugador se guarda en el almacén de credenciales del sistema operativo y nunca sale de su equipo ni llega a nuestro servidor. La generación corre en el cliente, todo lo generado se valida (esquema y reglas del dominio) y el servidor lo revalida. La IA es opcional, con un generador procedimental de respaldo. Ollama en local, sin clave y solo `localhost` por defecto, sirve para jugar, desarrollar y probar sin coste; el CI usa un generador falso. Controles de OWASP GenAI LLM Top 10 2026. |
+
+## Pendiente de confirmar por el autor
+
+Ninguna.
