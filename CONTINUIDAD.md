@@ -16,15 +16,15 @@
 ## Dónde estamos
 
 - **Fase actual: Fase 0 – Cimientos**, en curso. El autor quiere quedarse en ella un tiempo e ir poco a poco.
-- **Existen la documentación, el método y un repositorio Git local** (rama `main`, **sin commits ni remoto**; tarea 3, 2026-12-23). Todavía **no hay** código, ni entorno uv, ni `pyproject.toml`.
+- **Existen la documentación, el método y un repositorio Git local** (rama `main`, con el primer commit, `2303bc2`, que hizo el autor el 2026-12-23, y **sin remoto**; tarea 3). Todavía **no hay** código, ni entorno uv, ni `pyproject.toml`.
 - **Autoría (decisión 0021):** todos los registros llevan el usuario de Git (`rogermasias`), que el hook muestra al empezar. Solo el nombre, nunca el email.
 - **Hecho:**
   - `plan/` (índice y Fase 0);
   - `CLAUDE.md`, con "Reglas estables", "Automatismos" y "Matriz de propagación" (decisión 0018);
   - 10 skills en `.claude/skills/`: `estado`, `fase`, `spec`, `implementar`, `revision-arquitectura`, `revision-seguridad`, `decision`, `bitacora`, `coherencia`, `cierre`. Hay un índice con una línea por skill en `.claude/skills/README.md`;
   - `.claude/settings.json`, que de momento solo tiene el hook `SessionStart`: muestra el usuario de Git y carga este fichero (decisiones 0018 y 0021);
-  - Git local (tarea 3): `git init -b main`, `.gitignore` y `.gitattributes`. Sin commits ni remoto;
-  - registro de decisiones: el resumen está en `DECISIONES.md` y el detalle en `docs/decisiones/` (0001 a 0021, todas aceptadas). Las decisiones 0015 a 0017 y la 0019 son de fases futuras (ver "Ideas ya decididas para fases futuras"). La 0020 (TDD con IA, ligado al SDD) da al TDD el mismo peso que al SDD y se aplica desde las tareas 5 y 10. La 0021 añade el usuario de Git a todos los registros;
+  - Git local (tarea 3): `git init -b main`, `.gitignore` y `.gitattributes`. Primer commit (`2303bc2`), hecho por el autor. Sin remoto;
+  - registro de decisiones: el resumen está en `DECISIONES.md` y el detalle en `docs/decisiones/` (0001 a 0022, todas aceptadas). Las decisiones 0015 a 0017, la 0019 y la 0022 son de fases futuras (ver "Ideas ya decididas para fases futuras"). La 0020 (TDD con IA, ligado al SDD) da al TDD el mismo peso que al SDD y se aplica desde las tareas 5 y 10. La 0021 añade el usuario de Git a todos los registros. La 0022 fija cómo se trabaja el contrato OpenAPI de la API;
   - bitácora con tres entradas: la sesión 1 (2026-12-17), la sesión 2 (2026-12-21) y la sesión 3 (2026-12-23).
 - **Tareas de la Fase 0** (`plan/fase-00-cimientos/tareas.md`):
   - hechas: 1 (plan), 3 (Git local, 2026-12-23) y 8 (`CLAUDE.md`);
@@ -37,16 +37,15 @@ Propón estas opciones al autor, en este orden, y deja que elija:
 
 1. **Tarea 2**, completar `plan/00-global/`:
    - `vision.md`: objetivo, alcance y lo que queda fuera;
-   - `matriz-master.md`: tema del máster → fase y entregable que lo demuestra (ver "Material del máster"). Incluye ya los temas que cubren las decisiones 0015 a 0017, 0019 y 0020: IA generativa y prompting (módulo 05), modelos locales con Ollama (06), LLMOps (09), OWASP GenAI LLM (10.04), OWASP API (10.03) y TDD con IA, mapa de pruebas y refactor seguro (08.01 y 08.02);
+   - `matriz-master.md`: tema del máster → fase y entregable que lo demuestra (ver "Material del máster"). Incluye ya los temas que cubren las decisiones 0015 a 0017, 0019, 0020 y 0022: IA generativa y prompting (módulo 05), modelos locales con Ollama (06), LLMOps (09), OWASP GenAI LLM (10.04), OWASP API (10.03), TDD con IA, mapa de pruebas y refactor seguro (08.01 y 08.02), documentación de APIs con OpenAPI (08.06) y el proyecto backend con OpenAPI (11.05);
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).
 2. **Tarea 7**: `docs/arquitectura/README.md`, con el diagrama de capas en Mermaid.
-3. **Tareas 4 a 6** (uv, herramientas, CI): **solo cuando el autor diga que empieza la parte técnica**. Instalar uv necesita su confirmación. La tarea 3 (Git local) ya está hecha; el primer commit y GitHub, cuando el autor lo pida.
+3. **Tareas 4 a 6** (uv, herramientas, CI): **solo cuando el autor diga que empieza la parte técnica**. Instalar uv necesita su confirmación. La tarea 3 (Git local) ya está hecha, con el primer commit; GitHub, cuando el autor lo pida.
 4. **Tarea 10**: esqueleto andante con Pyxel, después de las tareas 4 y 5.
 
 ## Pendiente de respuesta del autor
 
-- ¿Cuándo se arranca el resto de la parte técnica (uv y código)? Git ya está inicializado; para lo demás, solo documentación hasta que lo diga.
-- **Primer commit:** cuando el autor lo pida. De momento todos los ficheros están sin añadir y el repositorio no tiene commits. Antes del primer commit, revisa con `git status` que no entra nada ignorable.
+- ¿Cuándo se arranca el resto de la parte técnica (uv y código)? Git ya está inicializado y tiene el primer commit; para lo demás, solo documentación hasta que lo diga.
 - Instalar uv con `winget install astral-sh.uv`: pendiente de confirmar.
 - Repositorio privado en GitHub, para conectar el Git local: pendiente, cuando el autor lo diga. `gh` no está instalado.
 - Excluir `.venv` y las cachés de la sincronización de Synology Drive: acción manual del autor, cuando exista el entorno.
@@ -77,6 +76,11 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
     - el juego usa un **método de conexión propio, que queda por decidir** en la spec de la fase del backend. Candidatos: OAuth 2.0 con PKCE y el navegador del sistema (RFC 8252), Device Authorization Grant (RFC 8628) o un inicio de sesión con contraseña, que el RFC 9700 desaconseja;
     - el método va detrás de una abstracción (identidad común en el servidor y un puerto en el cliente), para poder cambiarlo si cambian los estándares. Fue un requisito del autor.
   - Seguridad: **OWASP API Security Top 10 2023** (`../10.Seguridad/03.Owasp Top 10 API Security (2023)/`). La 0019 tiene la tabla de controles de API1 a API10.
+  - **Contrato OpenAPI** (decisión 0022):
+    - primero, un borrador en el `design.md` de la spec, que la IA revisa en busca de riesgos de API1, API3, API4 y API5;
+    - después, FastAPI genera la spec desde el código. Se versiona en `server/openapi.json` y un test de pytest comprueba que coincide;
+    - Swagger y ReDoc, solo en desarrollo. Para terceros, una página estática de ReDoc sin los endpoints de administración, que siguen en el inventario (API9);
+    - sin dependencias nuevas: el autor descartó oasdiff y Schemathesis porque no están en el máster y lo básico ya está cubierto. Si hicieran falta, se decide con una decisión nueva en la fase del backend.
 
 ## Cómo trabaja el autor
 
@@ -84,9 +88,10 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
 - **Aunque esté activo el modo plan**, el autor quiere que edites directamente los `.md` de `plan/`, `docs/`, `CLAUDE.md`, `CONTINUIDAD.md`, `DECISIONES.md` y `.claude/skills/`. Él aprueba cada fichero en la ventana de permisos. **No llames a ExitPlanMode**: lo rechaza siempre (cuatro veces o más en la sesión 1 y tres en la 2). El 2026-12-21 lo dijo así: "tienes permiso para modificar los md para reflejar todas las decisiones […] pero de momento no vamos a implementar nada". Desde la decisión 0018, esta regla también está en "Reglas estables" de `CLAUDE.md`, para que no se pierda tras un resumen automático.
 - **No quiere tener que pedir que se actualice la documentación.** Hay que seguir los "Automatismos" y la "Matriz de propagación" de `CLAUDE.md` sin esperar a que lo diga.
 - Lo que no se hace sin su visto bueno explícito: código, instalaciones, acciones fuera de la carpeta, commits, remotos y `push`. El `git init` lo aprobó el 2026-12-23.
+- **Los commits los hace él.** Para el primero (2026-12-23) pidió que la IA le preparara el mensaje, sin hacer el commit y sin la línea de coautor. Antes de cada commit, revisa con `git status` que no entra nada que se deba ignorar.
 - **Quiere saber quién pidió, decidió o hizo cada cosa** (sesión 3, decisión 0021): todos los registros llevan el usuario de Git (`rogermasias`), que carga el hook. Solo el nombre de usuario, **nunca el email**.
 - Valora que se le expliquen las opciones con una recomendación y que se le pregunte en lugar de suponer.
-- **Va trayendo ideas para fases futuras** (sesión 2: la IA generativa y las dos bases de datos; sesión 3: la API REST pública). Hay que registrarlas como decisiones con sus controles de seguridad, sin implementarlas ni entrar en el diseño del juego. Si la idea es ambigua, pregunta primero con opciones.
+- **Va trayendo ideas para fases futuras** (sesión 2: la IA generativa y las dos bases de datos; sesión 3: la API REST pública y su contrato OpenAPI). Hay que registrarlas como decisiones con sus controles de seguridad, sin implementarlas ni entrar en el diseño del juego. Si la idea es ambigua, pregunta primero con opciones.
 
 ## Contexto que no está en otros ficheros
 
@@ -102,6 +107,8 @@ Está en la carpeta superior (`../`), organizado por módulos del 01 al 11. Lo m
 | Calidad: testing, TDD, coverage, Sentry, ADR, OWASP aplicado | `08.Calidad/` |
 | TDD con IA (rojo → verde → refactor, *fake it*, triangulación) y "Setup + Mapa de pruebas" (pirámide y cobertura) | `08.Calidad/01.Testing/03.TDD-con-IA.pdf` y `02.Setup-Mapa-de-Pruebas-Front-vs.-Back.pdf` |
 | Refactor seguro con TDD (quality gates, complejidad, Boy Scout) | `08.Calidad/02.Code Smells, refactor y deuda/02.Refactor-Seguro-con-TDD.pdf` |
+| Documentación de APIs con OpenAPI (fuente única de verdad, generada desde el código) | `08.Calidad/06.Documentación con IA/02.APIs-y-componentes.pdf` |
+| Proyecto backend con OpenAPI (diseño primero: documento de diseño y `openapi.yaml`) | `11.Desarrollo potenciado por IA/05.Proyecto backend API con OpenAPI, Express y PostgreSQL/01.invoices-api.zip`. Contiene un `.env`: no lo leas |
 | DevOps, CI/CD, contenedores, cloud | `09.Infraestructura y Cloud/` |
 | OWASP Top 10 2025 | `10.Seguridad/02.OWASP Top 10 Web Security (2025)/` |
 | OWASP API 2023 (incluye una skill de referencia) | `10.Seguridad/03.Owasp Top 10 API Security (2023)/Skill.zip` |
@@ -132,6 +139,7 @@ Cómo leer el material:
 - **Una decisión aceptada no se reescribe**, ni siquiera si es de la misma sesión. Un cambio de nombre de una norma, aprobado por el autor, se puede aplicar, pero el contenido de la decisión no se toca. Mientras está en `Propuesta`, en cambio, sí se puede ampliar (así se hizo con la 0016 y Ollama).
 - Cuando añadas una tecnología al Stack, añade también la norma de seguridad que la acompaña (en la sesión 2, el autor pidió añadir OWASP GenAI LLM junto a Genkit).
 - **Lo que solo está en `CONTINUIDAD.md` se puede perder cuando la conversación se resume automáticamente.** En la sesión 2, después del resumen, se volvió a llamar a ExitPlanMode. Por eso las preferencias permanentes van también a `CLAUDE.md`, y el hook vuelve a cargar este fichero después de cada resumen (decisión 0018).
+- **Antes de recomendar una herramienta, comprueba si está en el máster y explica qué aporta.** En la sesión 3, la IA marcó oasdiff y Schemathesis como "Recomendado" sin explicarlas. El autor preguntó para qué servían, y se descartaron. Además, lo de que Schemathesis era "experimental" venía de una página antigua de su documentación: mira la versión y la fecha de lo que citas.
 - Más detalle en la [bitácora](docs/bitacora-ia/README.md).
 
 ## Historial de sesiones
@@ -140,4 +148,4 @@ Cómo leer el material:
 |---|---|---|---|---|
 | 1 | 2026-12-17 | `rogermasias` | Arranque del TFM: plan por fases (Fase 0), `CLAUDE.md`, skills, registro de decisiones 0001 a 0014, SDD con el formato del máster y SSDLC, punto de continuidad | [entrada](docs/bitacora-ia/2026-12-17-arranque-fase-0.md) |
 | 2 | 2026-12-21 | `rogermasias` | Ideas para fases futuras, registradas sin implementar: generación con IA con Genkit y BYOK u Ollama (0015, 0016), dos bases de datos (SQLite local y repositorio PostgreSQL con moderación, 0017) y OWASP GenAI LLM Top 10 2026 en `CLAUDE.md` y en las skills. Automatismos de documentación (0018): `CLAUDE.md` reorganizado, hook `SessionStart`, bitácora por bloques y skill `/coherencia` | [entrada](docs/bitacora-ia/2026-12-21-ia-generativa-y-bases-de-datos.md) |
-| 3 | 2026-12-23 | `rogermasias` | Idea para una fase futura, registrada sin implementar: API REST pública en el servidor (0019). El cliente se conecta y se desconecta; la API está abierta a terceros con las mismas reglas; todo exige cuenta; tokens personales para terceros y un método de conexión del juego intercambiable, por decidir; controles de OWASP API Security Top 10 2023. Revisión del TDD: estaba como práctica, pero no al nivel del SDD; se incluye con la decisión 0020 (TDD con IA, ligado al SDD), alineada con 08.Calidad. Autoría con el usuario de Git en todos los registros (0021), con el hook ampliado, y Git local inicializado (tarea 3: rama `main`, sin commits ni remoto) | [entrada](docs/bitacora-ia/2026-12-23-api-rest-publica.md) |
+| 3 | 2026-12-23 | `rogermasias` | Idea para una fase futura, registrada sin implementar: API REST pública en el servidor (0019). El cliente se conecta y se desconecta; la API está abierta a terceros con las mismas reglas; todo exige cuenta; tokens personales para terceros y un método de conexión del juego intercambiable, por decidir; controles de OWASP API Security Top 10 2023. Revisión del TDD: estaba como práctica, pero no al nivel del SDD; se incluye con la decisión 0020 (TDD con IA, ligado al SDD), alineada con 08.Calidad. Autoría con el usuario de Git en todos los registros (0021), con el hook ampliado, y Git local inicializado (tarea 3: rama `main`; el autor hizo el primer commit; sin remoto). Contrato OpenAPI de la API (0022): borrador en la spec, generado desde el código y comprobado con un test, sin dependencias nuevas | [entrada](docs/bitacora-ia/2026-12-23-api-rest-publica.md) |

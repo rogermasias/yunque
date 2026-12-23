@@ -32,7 +32,8 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] `git init -b main`: rama `main`, como en GitHub, aunque la configuración del equipo crea `master` (2026-12-23).
 - [x] `.gitignore`: `.venv`, `__pycache__`, `.env` (salvo `.env.example`), cachés, cobertura, `.claude/settings.local.json`, ficheros de Synology y del sistema operativo.
 - [x] `.gitattributes`: LF en el repositorio, CRLF para los scripts de Windows y binarios para los recursos de Pyxel.
-- Sin commits ni remoto, por decisión del autor. El primer commit y la conexión con GitHub (tarea 6), cuando él lo pida.
+- [x] Primer commit (`2303bc2`), hecho por el autor el 2026-12-23. La IA preparó el mensaje, como él pidió.
+- Sin remoto, por decisión del autor. La conexión con GitHub (tarea 6), cuando él lo pida.
 
 ### 4. uv y workspace — Pendiente
 - [ ] Instalar uv (`winget install astral-sh.uv`), **previa confirmación**.
@@ -58,6 +59,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0019 (API REST pública en el servidor, con OWASP API Security Top 10 2023), aceptada el 2026-12-23. Se implementa en la fase del backend.
 - [x] Decisión 0020 (TDD con IA, ligado al SDD), aceptada el 2026-12-23. Se aplica desde la tarea 5 (quality gates) y la tarea 10 (esqueleto andante).
 - [x] Decisión 0021 (autoría de los registros con el usuario de Git), aceptada el 2026-12-23. Se ha aplicado también a todos los registros anteriores.
+- [x] Decisión 0022 (OpenAPI como contrato y documentación de la API), aceptada el 2026-12-23. Se implementa en la fase del backend.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -75,6 +77,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Actualizado con las decisiones 0015 a 0017: Stack, mapa de carpetas, capas, reglas de seguridad (bases de datos y BYOK) y OWASP GenAI LLM Top 10 2026 (2026-12-21).
 - [x] Reorganizado con la decisión 0018: "Reglas estables", "Automatismos" y "Matriz de propagación" (2026-12-21).
 - [x] Procedimiento (paso 4) y comandos ampliados con la decisión 0020: TDD con IA, pirámide de tests, cobertura y la regla de no tocar los tests (2026-12-23).
+- [x] Stack, mapa de carpetas y reglas de seguridad de la API ampliados con la decisión 0022: contrato OpenAPI (2026-12-23).
 
 ### 9. Skills — En curso
 - [x] De gestión: `estado`, `fase`, `spec`, `decision`, `bitacora`, `cierre`.
@@ -85,6 +88,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Índice `.claude/skills/README.md`, con una línea por skill (2026-12-21).
 - [x] `implementar`, `spec` (con sus plantillas) y `coherencia` adaptadas a la decisión 0020: TDD con IA y trazabilidad criterio → test (2026-12-23).
 - [x] Autoría con el usuario de Git (decisión 0021): el hook `SessionStart` también muestra el usuario, y `bitacora`, `decision`, `cierre`, `spec`, `implementar`, `fase` y `coherencia` lo registran o lo comprueban (2026-12-23).
+- [x] `spec` (con su plantilla `design.md`) y `revision-seguridad` adaptadas a la decisión 0022: sección "Contrato de la API (OpenAPI)" y qué comprobar de API5, API8 y API9 (2026-12-23).
 - [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
 
 ### 10. Esqueleto andante — Pendiente

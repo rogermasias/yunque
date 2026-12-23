@@ -19,6 +19,18 @@ Requisitos: [requirements.md](requirements.md) · **Estado:** Borrador · Aproba
 
 <Secuencia principal. Puede ser un diagrama Mermaid.>
 
+## Contrato de la API (OpenAPI, decisión 0022)
+
+<Solo si la funcionalidad toca la API del servidor; si no, borra esta sección.>
+
+Borrador del contrato, que se aprueba con este diseño. Cuando exista el código, la fuente de verdad será `server/openapi.json`, y aquí solo quedarán las decisiones de diseño del contrato con un enlace a ese fichero.
+
+| Método y ruta | Ámbito o rol | Petición | Respuesta | Errores | Límites |
+|---|---|---|---|---|---|
+| `GET /api/v1/…` | … | esquema | esquema | 401, 403, 404… | paginación, tamaño máximo |
+
+Antes de aprobarlo, la IA lo revisa en busca de riesgos de API1, API3, API4 y API5.
+
 ## Seguridad (SSDLC)
 
 | Activo | Amenaza (categoría OWASP) | Control | Criterio o test |

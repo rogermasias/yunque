@@ -44,7 +44,9 @@ Los controles que se decidieron para cada riesgo están en la [decisión 0019](.
 - que todo endpoint exige cuenta;
 - que la autorización solo usa la identidad común (usuario, roles y ámbitos), sin depender del método de conexión;
 - que los tokens personales nunca llevan ámbitos de administración;
-- que el contrato OpenAPI del repositorio coincide con las rutas reales (API9).
+- que el contrato OpenAPI del repositorio (`server/openapi.json`) coincide con las rutas reales y que hay un test que lo comprueba (API9, [decisión 0022](../../../docs/decisiones/0022-openapi-contrato-y-documentacion.md));
+- que `/docs`, `/redoc` y `/openapi.json` no están disponibles fuera de desarrollo (API8, decisión 0022);
+- que la documentación pública no incluye los endpoints de administración, y que estos siguen protegidos por la autorización: ocultarlos no es un control (API5, decisión 0022).
 
 ## 4. OWASP GenAI LLM Top 10 2026 (solo si existe la generación con IA)
 

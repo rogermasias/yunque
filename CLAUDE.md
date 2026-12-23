@@ -65,16 +65,16 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `docs/` (resto) | `arquitectura/` y `seguridad/` | Se crean bajo demanda |
 | `.claude/skills/` | Skills del proyecto (gestión y desarrollo) con sus plantillas, y un índice de una línea por skill (`README.md`) | Existe |
 | `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Los permisos de calidad, con la tarea 5 | Existe |
-| `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, todavía sin commits ni remoto (tarea 3) | Existe |
+| `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits y todavía sin remoto (tarea 3) | Existe |
 | `game/` | Cliente Pyxel: `src/tfm_rpg/`, `tests/`, `assets/` | Fase 0, tarea 4 |
-| `server/` | Backend FastAPI: API REST pública (decisión 0019) y repositorio de mundos (PostgreSQL) | Fase futura |
+| `server/` | Backend FastAPI: API REST pública (decisión 0019), con su contrato `openapi.json` versionado (decisión 0022), y repositorio de mundos (PostgreSQL) | Fase futura |
 
 ## Stack
 
 Python 3.12 · Pyxel · uv (workspace) · pytest + pytest-cov · ruff · mypy strict · import-linter · bandit · pip-audit · pre-commit + detect-secrets · GitHub Actions.
 
 Más adelante:
-- FastAPI, con una API REST pública y versionada (decisión 0019). Seguridad con **OWASP API Security Top 10 2023**;
+- FastAPI, con una API REST pública y versionada (decisión 0019) y su contrato OpenAPI, generado desde el código (decisión 0022). Seguridad con **OWASP API Security Top 10 2023**;
 - SQLite en local, con los mundos descargados, y PostgreSQL como repositorio remoto de mundos (decisión 0017);
 - Genkit, para generar contenido con la IA del propio jugador (BYOK) u Ollama en local (decisiones 0015 y 0016). Seguridad con **OWASP GenAI LLM Top 10 2026**;
 - Docker y Sentry.
@@ -175,12 +175,13 @@ Reglas de codificación segura:
 - Errores: mensaje genérico para el jugador; el detalle, solo en logs y sin datos sensibles.
 - El cliente nunca es de confianza: cuando exista el backend, el servidor valida (antitrampas).
 - Bases de datos: solo consultas parametrizadas. El cliente nunca accede a la BD remota ni conoce sus credenciales: todo pasa por la API. Lo que se descarga se vuelve a validar en el cliente (decisión 0017).
-- API del servidor (decisión 0019):
+- API del servidor (decisiones 0019 y 0022):
   - cada endpoint cumple OWASP API Security Top 10 2023 y pasa el checklist por endpoint del máster;
   - todo exige cuenta, con las mismas reglas para nuestro juego y para las aplicaciones de terceros;
   - la autorización se decide en el servidor, solo con la identidad (usuario, roles y ámbitos);
   - el método de conexión va detrás de una abstracción, para poder cambiarlo;
-  - los tokens del jugador se guardan en el almacén de credenciales del sistema operativo.
+  - los tokens del jugador se guardan en el almacén de credenciales del sistema operativo;
+  - el contrato OpenAPI se diseña primero en la spec, después se genera desde el código y se versiona en `server/openapi.json`, y un test comprueba que coincide. `/docs`, `/redoc` y `/openapi.json` solo existen en desarrollo, y la documentación pública no sustituye a la autorización (decisión 0022).
 - La clave de IA del jugador (BYOK) solo se guarda en el almacén de credenciales del sistema operativo. Nunca va a ficheros, logs, prompts ni a nuestro servidor. Todo lo que genera la IA se valida contra el esquema y las reglas del dominio. Los tests y el CI no llaman a ninguna IA real (decisión 0016).
 - Referencias: OWASP Top 10 2025; con el backend, OWASP API Security Top 10 2023; con la generación con IA, **OWASP GenAI LLM Top 10 2026** (numeración del máster). Ver `/revision-seguridad`.
 

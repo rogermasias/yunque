@@ -30,12 +30,13 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Motor del juego | **Pyxel**: pixel art, editor de recursos integrado, export a web |
 | Parte online (para OWASP) | **Backend API con FastAPI**: cuentas, ranking, partidas en la nube y repositorio de mundos. Se hará en una fase futura |
 | API del servidor | **API REST pública** (FastAPI, `/api/v1`): el cliente se conecta y se desconecta; abierta a otras aplicaciones con las mismas reglas; todo exige cuenta; autenticación intercambiable; OWASP API Security Top 10 2023. Fase futura (0019) |
+| Contrato de la API | **OpenAPI**: primero, un borrador en la spec; después, generado desde el código por FastAPI, versionado y comprobado con un test. Swagger solo en desarrollo y documentación estática pública. Sin dependencias nuevas. Fase futura (0022) |
 | Persistencia | **Dos bases de datos**: SQLite en local (el juego siempre juega en local) y PostgreSQL como repositorio de mundos autorizados, con moderación. Fase futura (0017) |
 | Generación con IA | **Genkit** con la IA del jugador (BYOK) u **Ollama** en local; la clave nunca sale de su equipo. Fase futura (0015 y 0016) |
 | Tests | **TDD con IA, ligado al SDD**: rojo → verde → refactor, al menos un test por criterio EARS, pirámide de tests con *fakes* de los puertos, cobertura del 80 % en líneas y ramas y del 100 % en `domain/`, y tests unitarios en el pre-commit (0020) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
-| Control de versiones | **Git local**, rama `main`, sin commits ni remoto de momento. El primer commit y la conexión con GitHub, cuando el autor lo pida (tarea 3) |
+| Control de versiones | **Git local**, rama `main`, con el primer commit hecho por el autor (2026-12-23) y sin remoto. La conexión con GitHub, cuando el autor lo pida (tareas 3 y 6) |
 | Género | RPG por turnos; el diseño va en una fase futura |
 | Ubicación | Todo dentro de la carpeta `TFM/` |
 | Idiomas | Código en inglés; documentación y plan en español |
@@ -110,9 +111,9 @@ Resumen. El detalle y el estado de cada tarea están en [tareas.md](tareas.md).
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0021 se tomaron en esta fase. Ver el [resumen de decisiones](../../DECISIONES.md).
+Las decisiones 0001 a 0022 se tomaron en esta fase. Ver el [resumen de decisiones](../../DECISIONES.md).
 
-Las decisiones 0015 a 0017 (generación con IA, BYOK con Ollama y las dos bases de datos) y la 0019 (API REST pública) se planifican en la Fase 0, pero se implementan en fases futuras: la Fase 0 no cambia de alcance.
+Las decisiones 0015 a 0017 (generación con IA, BYOK con Ollama y las dos bases de datos), la 0019 (API REST pública) y la 0022 (su contrato OpenAPI) se planifican en la Fase 0, pero se implementan en fases futuras: la Fase 0 no cambia de alcance.
 
 ## Riesgo: la carpeta está en Synology Drive
 

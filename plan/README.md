@@ -25,7 +25,7 @@ Cada funcionalidad tiene su spec en `specs/<funcionalidad>/`. Se crea con `/spec
 | Fichero | Responde a | Contenido |
 |---|---|---|
 | `requirements.md` | QUÉ | Actores, glosario, puntos de duda y requisitos (historia de usuario + criterios **EARS**: "CUANDO…, EL Sistema DEBERÁ…") |
-| `design.md` | CÓMO | Capas, puertos, flujo, plan de tests y **seguridad (SSDLC)** |
+| `design.md` | CÓMO | Capas, puertos, flujo, plan de tests, **seguridad (SSDLC)** y, en el backend, el **contrato de la API** (OpenAPI, decisión 0022) |
 | `tasks.md` | PASOS | Checklist de implementación con TDD |
 
 La spec se mantiene viva: si cambia el comportamiento, primero se actualiza la spec y después el código.
@@ -66,6 +66,7 @@ Son ideas, no compromisos. Cada una se convertirá en una fase cuando llegue su 
   - Todo a través de una **API REST pública y versionada** (`/api/v1`), abierta a otras aplicaciones con las mismas reglas y con cuenta obligatoria (decisión 0019).
   - El cliente se conecta y se desconecta.
   - Terceros con tokens personales; el juego, con un método de conexión propio que se decide en la spec y que se puede cambiar.
+  - Contrato **OpenAPI** (decisión 0022): primero, un borrador en la spec; después, generado desde el código y comprobado con un test. Swagger solo en desarrollo y, para terceros, documentación estática.
   - Seguridad: OWASP API Security Top 10 2023.
 - Integración online y validación antitrampas en servidor.
 - Auditoría de seguridad: modelo de amenazas, OWASP, SAST/SCA.
