@@ -19,7 +19,8 @@ Este fichero tiene las **reglas estables** y se carga siempre, también después
 - **Ideas para fases futuras:** se registran como decisión, con sus controles de seguridad, pero **no se implementan** ni cambian el alcance de la fase actual.
 - **Ante una petición ambigua, pregunta primero**, con opciones y una recomendación. No supongas.
 - No uses comandos ni herramientas que aún no existan. `CONTINUIDAD.md` indica qué está creado e instalado.
-- Alinéate con **cómo lo enseña el máster** (SDD estilo Kiro, numeración OWASP del curso…) antes de proponer un formato propio.
+- Alinéate con **cómo lo enseña el máster** (SDD estilo Kiro, numeración OWASP del curso…) antes de proponer un formato propio. Es una referencia de trabajo, **no una justificación**: desde el 2026-12-24, ningún registro (decisiones, `DECISIONES.md`, bitácora, plan, tareas, specs ni `CONTINUIDAD.md`) cita el máster como motivo ni enlaza su material. Cada decisión se justifica por sí misma. Lo escrito antes no se toca. Las rutas al material están en la memoria del asistente.
+- **Coste mínimo, pero realista:** es un TFM y no hay presupuesto para servicios de pago. Ante cualquier servicio externo, di el coste mensual y prioriza las opciones gratuitas o muy baratas que sigan siendo realistas. Evita los planes gratuitos que se duermen, caducan o pueden desaparecer sin aviso.
 - **Autoría en todos los registros** (decisión 0021): la bitácora, las decisiones, el historial de sesiones, las tareas y las specs indican el usuario de Git que pidió, decidió, hizo o aprobó cada cosa. Solo el nombre de usuario, nunca el email. Ver "Convenciones".
 
 ## Automatismos: lo que haces sin que te lo pidan
@@ -77,7 +78,8 @@ Más adelante:
 - FastAPI, con una API REST pública y versionada (decisión 0019) y su contrato OpenAPI, generado desde el código (decisión 0022). Seguridad con **OWASP API Security Top 10 2023**;
 - SQLite en local, con los mundos descargados, y PostgreSQL como repositorio remoto de mundos (decisión 0017);
 - Genkit, para generar contenido con la IA del propio jugador (BYOK) u Ollama en local (decisiones 0015 y 0016). Seguridad con **OWASP GenAI LLM Top 10 2026**;
-- Docker y Sentry.
+- Docker y Sentry;
+- Railway para alojar juntos la API y PostgreSQL, con un VPS en la UE como plan B (decisión 0023). Despliegue solo para la demo y la defensa, con límite de gasto.
 
 ## Arquitectura (Clean Architecture)
 
@@ -182,6 +184,12 @@ Reglas de codificación segura:
   - el método de conexión va detrás de una abstracción, para poder cambiarlo;
   - los tokens del jugador se guardan en el almacén de credenciales del sistema operativo;
   - el contrato OpenAPI se diseña primero en la spec, después se genera desde el código y se versiona en `server/openapi.json`, y un test comprueba que coincide. `/docs`, `/redoc` y `/openapi.json` solo existen en desarrollo, y la documentación pública no sustituye a la autorización (decisión 0022).
+- Despliegue (decisión 0023):
+  - la base de datos solo es accesible desde la red privada del proveedor, nunca de forma pública;
+  - los secretos van en las variables del servicio y en los secretos de GitHub, nunca en el repositorio ni en la imagen Docker;
+  - solo HTTPS y modo debug apagado;
+  - `pip-audit` en verde antes de desplegar;
+  - límite de gasto y alertas en el proveedor.
 - La clave de IA del jugador (BYOK) solo se guarda en el almacén de credenciales del sistema operativo. Nunca va a ficheros, logs, prompts ni a nuestro servidor. Todo lo que genera la IA se valida contra el esquema y las reglas del dominio. Los tests y el CI no llaman a ninguna IA real (decisión 0016).
 - Referencias: OWASP Top 10 2025; con el backend, OWASP API Security Top 10 2023; con la generación con IA, **OWASP GenAI LLM Top 10 2026** (numeración del máster). Ver `/revision-seguridad`.
 

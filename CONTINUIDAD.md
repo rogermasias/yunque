@@ -3,7 +3,7 @@
 > **Punto de entrada para retomar el trabajo en una sesión nueva.**
 > El hook `SessionStart` (`.claude/settings.json`) lo carga solo al empezar, al retomar y después de cada resumen automático.
 > Se actualiza al cerrar cada bloque de trabajo y, al final de la sesión, con `/cierre` (decisión 0018).
-> **Última actualización:** 2026-12-23 (sesión 3).
+> **Última actualización:** 2026-12-24 (sesión 4).
 
 ## Cómo retomar (instrucciones para Claude)
 
@@ -24,8 +24,8 @@
   - 10 skills en `.claude/skills/`: `estado`, `fase`, `spec`, `implementar`, `revision-arquitectura`, `revision-seguridad`, `decision`, `bitacora`, `coherencia`, `cierre`. Hay un índice con una línea por skill en `.claude/skills/README.md`;
   - `.claude/settings.json`, que de momento solo tiene el hook `SessionStart`: muestra el usuario de Git y carga este fichero (decisiones 0018 y 0021);
   - Git local (tarea 3): `git init -b main`, `.gitignore` y `.gitattributes`. Primer commit (`2303bc2`), hecho por el autor. Sin remoto;
-  - registro de decisiones: el resumen está en `DECISIONES.md` y el detalle en `docs/decisiones/` (0001 a 0022, todas aceptadas). Las decisiones 0015 a 0017, la 0019 y la 0022 son de fases futuras (ver "Ideas ya decididas para fases futuras"). La 0020 (TDD con IA, ligado al SDD) da al TDD el mismo peso que al SDD y se aplica desde las tareas 5 y 10. La 0021 añade el usuario de Git a todos los registros. La 0022 fija cómo se trabaja el contrato OpenAPI de la API;
-  - bitácora con tres entradas: la sesión 1 (2026-12-17), la sesión 2 (2026-12-21) y la sesión 3 (2026-12-23).
+  - registro de decisiones: el resumen está en `DECISIONES.md` y el detalle en `docs/decisiones/` (0001 a 0023, todas aceptadas). Las decisiones 0015 a 0017, la 0019, la 0022 y la 0023 son de fases futuras (ver "Ideas ya decididas para fases futuras"). La 0020 (TDD con IA, ligado al SDD) da al TDD el mismo peso que al SDD y se aplica desde las tareas 5 y 10. La 0021 añade el usuario de Git a todos los registros. La 0022 fija cómo se trabaja el contrato OpenAPI de la API, y la 0023, dónde se aloja el servidor;
+  - bitácora con cuatro entradas: la sesión 1 (2026-12-17), la sesión 2 (2026-12-21), la sesión 3 (2026-12-23) y la sesión 4 (2026-12-24).
 - **Tareas de la Fase 0** (`plan/fase-00-cimientos/tareas.md`):
   - hechas: 1 (plan), 3 (Git local, 2026-12-23) y 8 (`CLAUDE.md`);
   - en curso: 2 (completar `plan/`), 7 (`docs/`; falta la arquitectura) y 9 (skills; faltan los permisos de calidad en `.claude/settings.json`, que llegan con la tarea 5);
@@ -37,7 +37,6 @@ Propón estas opciones al autor, en este orden, y deja que elija:
 
 1. **Tarea 2**, completar `plan/00-global/`:
    - `vision.md`: objetivo, alcance y lo que queda fuera;
-   - `matriz-master.md`: tema del máster → fase y entregable que lo demuestra (ver "Material del máster"). Incluye ya los temas que cubren las decisiones 0015 a 0017, 0019, 0020 y 0022: IA generativa y prompting (módulo 05), modelos locales con Ollama (06), LLMOps (09), OWASP GenAI LLM (10.04), OWASP API (10.03), TDD con IA, mapa de pruebas y refactor seguro (08.01 y 08.02), documentación de APIs con OpenAPI (08.06) y el proyecto backend con OpenAPI (11.05);
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).
 2. **Tarea 7**: `docs/arquitectura/README.md`, con el diagrama de capas en Mermaid.
 3. **Tareas 4 a 6** (uv, herramientas, CI): **solo cuando el autor diga que empieza la parte técnica**. Instalar uv necesita su confirmación. La tarea 3 (Git local) ya está hecha, con el primer commit; GitHub, cuando el autor lo pida.
@@ -81,6 +80,12 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
     - después, FastAPI genera la spec desde el código. Se versiona en `server/openapi.json` y un test de pytest comprueba que coincide;
     - Swagger y ReDoc, solo en desarrollo. Para terceros, una página estática de ReDoc sin los endpoints de administración, que siguen en el inventario (API9);
     - sin dependencias nuevas: el autor descartó oasdiff y Schemathesis porque no están en el máster y lo básico ya está cubierto. Si hicieran falta, se decide con una decisión nueva en la fase del backend.
+- **Alojamiento del servidor** (decisión 0023):
+  - la API y PostgreSQL, juntos en **Railway**, en la misma red privada y con la base de datos sin acceso público. Plan Free (5 $ de crédito al mes) o Hobby (5 $ al mes);
+  - plan B: un VPS en la UE con Docker Compose, por unos 5 a 7 € al mes;
+  - coste mínimo: todo en local con `docker compose` y despliegue solo para la demo y la defensa, con límite de gasto;
+  - lo más real posible: HTTPS, despliegue automático desde GitHub Actions, copias de seguridad con restauración probada, Sentry y región en la UE;
+  - al abrir la fase de despliegue, **comprueba de nuevo los precios y las condiciones** de Railway y del VPS, porque cambian a menudo.
 
 ## Cómo trabaja el autor
 
@@ -91,35 +96,11 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
 - **Los commits los hace él.** Para el primero (2026-12-23) pidió que la IA le preparara el mensaje, sin hacer el commit y sin la línea de coautor. Antes de cada commit, revisa con `git status` que no entra nada que se deba ignorar.
 - **Quiere saber quién pidió, decidió o hizo cada cosa** (sesión 3, decisión 0021): todos los registros llevan el usuario de Git (`rogermasias`), que carga el hook. Solo el nombre de usuario, **nunca el email**.
 - Valora que se le expliquen las opciones con una recomendación y que se le pregunte en lugar de suponer.
-- **Va trayendo ideas para fases futuras** (sesión 2: la IA generativa y las dos bases de datos; sesión 3: la API REST pública y su contrato OpenAPI). Hay que registrarlas como decisiones con sus controles de seguridad, sin implementarlas ni entrar en el diseño del juego. Si la idea es ambigua, pregunta primero con opciones.
+- **Coste mínimo, pero realista** (2026-12-24): es un TFM y no puede gastar mucho, pero quiere que el despliegue sea lo más real posible. Ante cualquier servicio externo, di el coste mensual y prioriza lo gratuito o muy barato que no se duerma, no caduque ni pueda desaparecer sin aviso.
+- **Cada decisión se justifica por sí misma** (2026-12-24). El material de referencia se revisa y sirve para alinearse, pero ningún registro lo cita como motivo ni enlaza sus ficheros. Lo escrito antes de esa fecha no se toca. Las rutas al material están en la memoria del asistente, fuera del repositorio.
+- **Va trayendo ideas para fases futuras** (sesión 2: la IA generativa y las dos bases de datos; sesión 3: la API REST pública y su contrato OpenAPI; sesión 4: el alojamiento del servidor). Hay que registrarlas como decisiones con sus controles de seguridad, sin implementarlas ni entrar en el diseño del juego. Si la idea es ambigua, pregunta primero con opciones.
 
 ## Contexto que no está en otros ficheros
-
-### Material del máster
-
-Está en la carpeta superior (`../`), organizado por módulos del 01 al 11. Lo más útil para el TFM:
-
-| Tema | Ruta (desde `../`) |
-|---|---|
-| SDD (Spec-Driven Development) | `03.Ingeniería de software/03.Spec Driven Development/`. El ejemplo de formato está en `04.requirements.zip` → `requirements.md` (QuickReserve) |
-| SOLID y patrones | `03.Ingeniería de software/05.Buenas Prácticas y Principios de Diseño/` |
-| Clean Architecture en Python | `04.Arquitectura de software/02.Ejemplo guiado préstamo de biblioteca/python/` |
-| Calidad: testing, TDD, coverage, Sentry, ADR, OWASP aplicado | `08.Calidad/` |
-| TDD con IA (rojo → verde → refactor, *fake it*, triangulación) y "Setup + Mapa de pruebas" (pirámide y cobertura) | `08.Calidad/01.Testing/03.TDD-con-IA.pdf` y `02.Setup-Mapa-de-Pruebas-Front-vs.-Back.pdf` |
-| Refactor seguro con TDD (quality gates, complejidad, Boy Scout) | `08.Calidad/02.Code Smells, refactor y deuda/02.Refactor-Seguro-con-TDD.pdf` |
-| Documentación de APIs con OpenAPI (fuente única de verdad, generada desde el código) | `08.Calidad/06.Documentación con IA/02.APIs-y-componentes.pdf` |
-| Proyecto backend con OpenAPI (diseño primero: documento de diseño y `openapi.yaml`) | `11.Desarrollo potenciado por IA/05.Proyecto backend API con OpenAPI, Express y PostgreSQL/01.invoices-api.zip`. Contiene un `.env`: no lo leas |
-| DevOps, CI/CD, contenedores, cloud | `09.Infraestructura y Cloud/` |
-| OWASP Top 10 2025 | `10.Seguridad/02.OWASP Top 10 Web Security (2025)/` |
-| OWASP API 2023 (incluye una skill de referencia) | `10.Seguridad/03.Owasp Top 10 API Security (2023)/Skill.zip` |
-| OWASP GenAI LLM Top 10 2026 (numeración propia del curso) | `10.Seguridad/04.OWASP GenAI LLM Top 10 (2026)/` |
-| SSDLC, DevSecOps, shift-left | `10.Seguridad/05.Metodologías de desarrollo seguro/` |
-| Skills, agentes y MCP (ejemplos del curso) | `07.Flujo de desarrollo con IA/02.Contexto, capacidades y extensiones para agentes/` |
-
-Cómo leer el material:
-- Los apuntes del autor están en `00.Apuntes.docx`. Se leen con `unzip -p "<fichero>" word/document.xml | sed -e 's/<\/w:p>/\n/g' -e 's/<[^>]*>//g'`.
-- Los PDF **sí** se pueden leer como texto desde Git Bash, con `pdftotext "<fichero>" -`, que viene con Git para Windows. No se pueden leer como imagen, porque falta `pdftoppm` (poppler).
-- `08.Calidad/01.Testing/00.Apuntes.docx` no es un `.docx` válido (`unzip` falla). Para ese tema, usa los PDF.
 
 ### Entorno del equipo
 

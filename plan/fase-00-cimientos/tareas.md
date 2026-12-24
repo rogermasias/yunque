@@ -5,7 +5,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | # | Tarea | Estado | Usuario |
 |---|---|---|---|
 | 1 | Guardar el plan en `plan/` como Fase 0 | Hecho (2026-12-17) | `rogermasias` |
-| 2 | Completar `plan/` (visión global, matriz del máster, requisitos transversales) | En curso | `rogermasias` |
+| 2 | Completar `plan/` (visión global y requisitos transversales) | En curso | `rogermasias` |
 | 3 | Git: repositorio, `.gitignore` y `.gitattributes` | Hecho (2026-12-23) | `rogermasias` |
 | 4 | uv y workspace | Pendiente | — |
 | 5 | Herramientas de calidad | Pendiente | — |
@@ -25,7 +25,6 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 ### 2. Completar `plan/` — En curso
 - [x] Plantillas: viven dentro de las skills (`fase`, `spec`, `decision`, `bitacora`), no en `plan/_plantillas/` (decisión [0010](../../docs/decisiones/0010-skills-en-el-proyecto.md)).
 - [ ] `plan/00-global/vision.md`: objetivo, alcance y lo que queda fuera.
-- [ ] `plan/00-global/matriz-master.md`: tema del máster → fase y entregable que lo demuestra.
 - [ ] `plan/00-global/requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato SDD/EARS (se citan como `global R<n>.<m>`).
 
 ### 3. Git — Hecho
@@ -60,6 +59,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0020 (TDD con IA, ligado al SDD), aceptada el 2026-12-23. Se aplica desde la tarea 5 (quality gates) y la tarea 10 (esqueleto andante).
 - [x] Decisión 0021 (autoría de los registros con el usuario de Git), aceptada el 2026-12-23. Se ha aplicado también a todos los registros anteriores.
 - [x] Decisión 0022 (OpenAPI como contrato y documentación de la API), aceptada el 2026-12-23. Se implementa en la fase del backend.
+- [x] Decisión 0023 (alojamiento del servidor: Railway, con un VPS como plan B), aceptada el 2026-12-24. Se implementa en la fase de despliegue.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -78,6 +78,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Reorganizado con la decisión 0018: "Reglas estables", "Automatismos" y "Matriz de propagación" (2026-12-21).
 - [x] Procedimiento (paso 4) y comandos ampliados con la decisión 0020: TDD con IA, pirámide de tests, cobertura y la regla de no tocar los tests (2026-12-23).
 - [x] Stack, mapa de carpetas y reglas de seguridad de la API ampliados con la decisión 0022: contrato OpenAPI (2026-12-23).
+- [x] Stack y reglas de seguridad del despliegue ampliados con la decisión 0023, y regla estable de coste mínimo pero realista (2026-12-24).
 
 ### 9. Skills — En curso
 - [x] De gestión: `estado`, `fase`, `spec`, `decision`, `bitacora`, `cierre`.
@@ -89,6 +90,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] `implementar`, `spec` (con sus plantillas) y `coherencia` adaptadas a la decisión 0020: TDD con IA y trazabilidad criterio → test (2026-12-23).
 - [x] Autoría con el usuario de Git (decisión 0021): el hook `SessionStart` también muestra el usuario, y `bitacora`, `decision`, `cierre`, `spec`, `implementar`, `fase` y `coherencia` lo registran o lo comprueban (2026-12-23).
 - [x] `spec` (con su plantilla `design.md`) y `revision-seguridad` adaptadas a la decisión 0022: sección "Contrato de la API (OpenAPI)" y qué comprobar de API5, API8 y API9 (2026-12-23).
+- [x] `revision-seguridad`: qué comprobar del despliegue en A02 (decisión 0023, 2026-12-24).
 - [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
 
 ### 10. Esqueleto andante — Pendiente

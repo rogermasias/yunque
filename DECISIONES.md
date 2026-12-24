@@ -16,6 +16,7 @@ Resumen **vivo** de las decisiones importantes del proyecto.
 | [0002](docs/decisiones/0002-python-3-12.md) | Python 3.12 | ✅ Aceptada | Python por comodidad del autor y porque encaja con el temario. La versión 3.12 es la madura que ya está instalada (3.15 es demasiado nueva para algunas librerías). |
 | [0003](docs/decisiones/0003-pyxel-motor-de-juego.md) | Pyxel como motor | ✅ Aceptada | Pensado para pixel art: editor de sprites, mapas y sonido integrado y exportación a web, para que el tribunal juegue desde un enlace. Descartados Pygame-ce (más trabajo) y Arcade (más pesado). |
 | [0005](docs/decisiones/0005-uv-monorepo.md) | uv y monorepo | ✅ Aceptada | uv gestiona Python, entornos y dependencias con un lock reproducible. Un solo repositorio con `game/` y, más adelante, `server/`, para compartir las reglas del juego. |
+| [0023](docs/decisiones/0023-alojamiento-del-servidor.md) | Alojamiento del servidor: Railway, con un VPS como plan B | ✅ Aceptada | La API REST y PostgreSQL se alojan juntos, en la misma red privada y con la base de datos sin acceso público. Railway (de 0 a 5 $ al mes) por coste mínimo y poco mantenimiento; un VPS en la UE si cambian sus condiciones. Imagen Docker portable, desarrollo en local con `docker compose` y despliegue solo para la demo y la defensa, con HTTPS, despliegue automático, copias de seguridad, Sentry y límite de gasto. |
 
 ## Arquitectura
 

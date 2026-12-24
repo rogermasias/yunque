@@ -71,4 +71,7 @@ Son ideas, no compromisos. Cada una se convertirá en una fase cuando llegue su 
 - Integración online y validación antitrampas en servidor.
 - Auditoría de seguridad: modelo de amenazas, OWASP, SAST/SCA.
 - Calidad y despliegue: Sentry, Docker, cloud, build web.
+  - Alojamiento del servidor (decisión 0023): la API y PostgreSQL juntos en **Railway**, en una red privada y con la base de datos sin acceso público, y un VPS en la UE como plan B.
+  - Coste mínimo: desarrollo en local con `docker compose` y despliegue solo para la demo y la defensa, con límite de gasto.
+  - Despliegue realista: HTTPS, despliegue automático desde GitHub Actions, copias de seguridad y Sentry.
 - Memoria y defensa del TFM.
