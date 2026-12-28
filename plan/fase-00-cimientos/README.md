@@ -65,7 +65,7 @@ TFM/
 ├── .pre-commit-config.yaml   ← quality gate local (equivalente a Husky)
 ├── .gitignore  .gitattributes  .env.example
 ├── .claude/
-│   ├── settings.json         ← hook SessionStart (usuario de Git y CONTINUIDAD.md) y, con la tarea 5, permisos de calidad
+│   ├── settings.json         ← hook SessionStart (usuario de Git y CONTINUIDAD.md), permisos de Git del bucle y, con la tarea 5, permisos de calidad
 │   ├── agents/               ← tester, generador, panel de evaluación y unificador (bucle de /implementar)
 │   └── skills/
 │       ├── README.md         ← índice: una línea por skill y por agente

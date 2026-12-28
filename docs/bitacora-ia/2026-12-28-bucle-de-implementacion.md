@@ -34,6 +34,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - al final, un agente **unificador** que una la rama con `main` cuando todo esté validado;
   - después, varios evaluadores con roles, criterios o criticidades distintos, para tener varios puntos de vista y poder determinar si un bug es real, aunque se gasten más tokens.
 - **Bloque 9**, pedido por `rogermasias` antes de empezar la spec: que todo lo reutilizable en el código Python, de UI o de otros niveles, vaya en una carpeta `shared/`, para poder reutilizar componentes en varios puntos.
+- **Bloque 10**, pedido por `rogermasias`: "adelante con los permisos del git", es decir, poner en `.claude/settings.json` los permisos de Git del bucle que fija la decisión 0030.
 
 ## Qué hizo la IA
 
@@ -126,6 +127,14 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - **una `shared/` por capa**: `core/.../shared/`, `application/shared/`, `infrastructure/shared/` y `presentation/shared/`, cada una con las reglas de su capa;
   - **lo genérico**: lo que no sabe quién lo usa (no importa nada del resto de su capa) y recibe por parámetros lo que cambia. Lo específico pasa a `shared/` cuando aparece su segundo uso.
 - **Registró la decisión 0032** y la propagó: "Arquitectura" y "Mapa de carpetas" de `CLAUDE.md`, los README de `core/` y `game/`, el plan (tabla de decisiones, estructura, regla de dependencias, criterio de salida de `lint-imports` y el contrato de import-linter de la tarea 5), `/revision-arquitectura`, el `evaluador-arquitectura`, la plantilla de la ficha y `CONTINUIDAD.md`. Añadió dos reglas que el autor no había pedido, para evitar el cajón de sastre: nada de `utils.py` ni `helpers.py`, y las carpetas se crean cuando hay algo que poner.
+- **Consultó la documentación oficial de los permisos de Claude Code** antes de escribir las reglas, con un subagente de consulta. Lo que cambió el diseño:
+  - prohibir gana a preguntar, y preguntar gana a permitir; y un `*` también abarca los espacios. Por eso la regla que permite `git push origin spec/*` también encajaría con `spec/x:main`, y hacía falta una regla de preguntar para todo push que contenga `main`;
+  - las reglas de `Bash` no cubren la herramienta `PowerShell`, así que cada regla se escribió dos veces;
+  - `git -C .` delante de `push` esquiva una regla que empiece por `git push`, así que las prohibiciones del push forzado tienen también esa variante;
+  - la propia documentación avisa de que estas reglas son frágiles y de que, si hace falta más, lo indicado es un hook `PreToolUse`.
+- **Escribió las reglas** (4 de permitir, 29 de preguntar y 24 de prohibir) y añadió, por coherencia con la decisión, `git pull`, `git rebase`, `git clean`, `--mirror`, el `+` en la rama y `core.hooksPath`. Claude Code avisó de que una regla, `git push *:*`, no funcionaba, porque acabar en `:*` es la sintaxis antigua de prefijo, y la IA la cambió por `*:spec/*`.
+- **Probó cada tipo de regla** con comandos que no hacen nada aunque se ejecuten (`--dry-run` y una rama inexistente): 12 prohibiciones bloqueadas en Bash y en PowerShell, la subida a una rama `spec/*` sin preguntar y 7 comandos que pidieron permiso. La IA no podía ver si salía el aviso, así que se lo preguntó al autor, que confirmó que salieron los 7.
+- Lo documentó en `docs/entorno/git-y-github.md` (reglas, pruebas y límites), `CLAUDE.md`, el plan y `CONTINUIDAD.md`.
 
 ## Decisiones tomadas
 
@@ -178,6 +187,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - la plantilla de `fase`;
   - el índice `.claude/skills/README.md`.
 - `plan/README.md`, `plan/fase-00-cimientos/README.md` y `plan/fase-00-cimientos/tareas.md`.
+- `.claude/settings.json`: los permisos de Git del bucle (decisión 0030).
 - `CONTINUIDAD.md` y `docs/bitacora-ia/README.md`.
 
 ## Aprendizajes y prompts útiles
@@ -191,6 +201,8 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Una herramienta cómoda pero no estándar se acepta si la salida está probada, no solo escrita.** Un documento de pasos se queda desfasado sin que nadie lo note; un job del CI que los ejecuta, no.
 - **Un agente no debe poder dar por bueno su propio trabajo y publicarlo.** El paso que cambia la versión buena del proyecto lo decide una persona, con un informe objetivo delante. El control se pone también en los permisos, para que no dependa de que la IA se acuerde.
 - **Más revisores no es más verdad.** Varios agentes del mismo modelo comparten puntos ciegos, y un agente al que se le pide buscar fallos tiende a encontrarlos. Lo que separa un bug real de un falso positivo es una prueba: un test que falla.
+- **Una regla de seguridad que no se ha probado no es una regla.** Una de las 57 estaba mal escrita y no habría hecho nada; solo se vio al escribirla y probarla. Las pruebas, con comandos inofensivos aunque la regla falle, no ponen nada en riesgo.
+- **Si la IA no puede ver el resultado, lo pregunta.** Que un comando se ejecute no dice si antes salió el aviso: eso solo lo sabe el autor.
 - **"Compartido" tiene que respetar las capas.** Una sola carpeta para todo lo reutilizable choca con la regla de que Pyxel solo vive en la presentación. Una `shared/` en cada capa da lo mismo al autor sin romper la arquitectura, y un criterio objetivo ("no importa nada del resto de su capa") lo puede comprobar una herramienta.
 - **Separar pronto lo que comparten el cliente y el servidor sale barato.** Hoy cuesta una carpeta y un README; hacerlo con código escrito obligaría a mover módulos y tests, y a rehacer los contratos de capas.
 
@@ -198,5 +210,4 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 
 - Tarea 4: instalar uv, con la confirmación del autor, y crear el workspace con los paquetes `core` y `game`, con un `pyproject.toml` estándar y `requirements-lock.txt`. Probar a mano los pasos de `docs/entorno/sin-uv.md`.
 - Probar el bucle por primera vez con la tarea 10 (esqueleto andante), con su spec pequeña en `specs/001-esqueleto-andante/`, cuando el autor arranque la parte técnica (tareas 4 y 5). Será también la primera rama `spec/001-esqueleto-andante`, el primer panel de evaluación y la primera medida de cuántos agentes actúan por tarea.
-- Permisos de Git del bucle en `.claude/settings.json` (decisión 0030), con la confirmación del autor.
 - Mientras tanto, seguir con la tarea 2 (visión y requisitos transversales) o la tarea 7 (arquitectura).

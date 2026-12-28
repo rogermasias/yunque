@@ -124,7 +124,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
   - `spec` (y su plantilla `tasks.md`), `coherencia`, `cierre`, `revision-arquitectura` y `revision-seguridad`, adaptadas.
 - [ ] Probar el bucle en la primera tarea con lógica (tarea 10), fuera del modo plan: que cada agente se lance con su modelo, que las instantáneas con `git write-tree` funcionen, que se respete la regla de no tocar los tests, que la rama, los commits y el push de `spec/*` funcionen y que el verificador filtre los falsos positivos. Medir cuántos agentes actúan por tarea (decisión 0031).
 - [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
-- [ ] Permisos de Git del bucle en `.claude/settings.json` (decisión 0030), **previa confirmación**: que el merge, el push a `main`, el borrado de ramas y `git reset --hard` pidan permiso siempre; que el push forzado y `--no-verify` estén prohibidos; y que el push de las ramas `spec/*` no pregunte. Probar cada regla antes de darla por buena.
+- [x] Permisos de Git del bucle en `.claude/settings.json` (decisión 0030), confirmados por `rogermasias` el 2026-12-28: el merge, el push a `main`, el borrado de ramas y `git reset --hard` piden permiso siempre; el push forzado y `--no-verify` están prohibidos; y el push de las ramas `spec/*` no pregunta. Reglas para Bash y para PowerShell, probadas una a una (`docs/entorno/git-y-github.md`).
 
 ### 10. Esqueleto andante — Pendiente
 - [ ] Ventana Pyxel con un sprite que se mueve por una cuadrícula. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
