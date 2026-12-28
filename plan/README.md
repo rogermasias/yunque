@@ -1,6 +1,6 @@
 # Plan del TFM
 
-Plan de trabajo del Trabajo Final de Máster (Máster de Desarrollo con IA, BIG School): un **videojuego pixel art, un RPG por turnos**, hecho en **Python + Pyxel**, con un backend **FastAPI** en fases futuras.
+Plan de trabajo del Trabajo Final de Máster (Máster de Desarrollo con IA, BIG School): un **videojuego pixel art, un RPG por turnos**, hecho en **Python + Pyxel**, con un backend **FastAPI** en fases futuras. Se llama **Realmsmith**; en el código, `yunque` (decisión 0028).
 
 > **Fase actual: Fase 0 – Cimientos** (en curso desde el 2026-12-17)
 

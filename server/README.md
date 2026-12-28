@@ -1,6 +1,6 @@
 # server — El webservice (fase futura)
 
-El backend del juego, con FastAPI (decisión 0006): la API REST pública y el repositorio de mundos en PostgreSQL. Usa las reglas del juego de `core/` para validarlo todo en el servidor (decisión 0026).
+El backend del juego, con FastAPI (decisión 0006). Su paquete se llamará `yunque_server` (decisión 0028). Contiene la API REST pública y el repositorio de mundos en PostgreSQL. Usa las reglas del juego de `core/` para validarlo todo en el servidor (decisión 0026).
 
 **Estado:** solo existe esta carpeta. Se implementa en una fase futura, cuando el autor la abra; hasta entonces no se adelanta trabajo.
 

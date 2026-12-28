@@ -41,6 +41,7 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
 | Control de versiones | **Git local**, rama `main`, con el primer commit hecho por el autor (2026-12-23) y sin remoto. La conexión con GitHub, cuando el autor lo pida (tareas 3 y 6) |
+| Nombre | **Realmsmith** (comercial, lo que ve el jugador) y **`yunque`** (interno, en los paquetes: `yunque`, `yunque_core` y `yunque_server`). No se mezclan: el comercial se puede cambiar sin tocar el código. Falta comprobar las marcas en TMview (0028) |
 | Género | RPG por turnos; el diseño va en una fase futura |
 | Ubicación | Todo dentro de la carpeta `TFM/` |
 | Idiomas | Código en inglés; documentación y plan en español |
@@ -74,10 +75,10 @@ TFM/
 │   ├── entorno/              ← instalar y ejecutar, también sin uv (plan de salida, decisión 0027)
 │   └── bitacora-ia/          ← registro de sesiones con IA (material para la memoria)
 ├── core/                     ← reglas del juego (domain), compartidas (paquete de uv, decisión 0026)
-│   ├── src/tfm_rpg_core/     ← reglas puras: sin dependencias, sin Pyxel ni E/S
+│   ├── src/yunque_core/      ← reglas puras: sin dependencias, sin Pyxel ni E/S
 │   └── tests/
 ├── game/                     ← cliente Pyxel (paquete de uv); depende de core
-│   ├── src/tfm_rpg/          ← nombre provisional hasta que el juego tenga nombre
+│   ├── src/yunque/           ← nombre interno del juego (decisión 0028)
 │   │   ├── application/      ← casos de uso y puertos (typing.Protocol)
 │   │   ├── infrastructure/   ← adaptadores: guardado, config/env y, más adelante, cliente HTTP
 │   │   ├── presentation/     ← Pyxel: escenas, input, render
@@ -139,7 +140,7 @@ Subagentes del bucle de `/implementar` (decisión 0024). Empiezan con el context
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0027 se tomaron en esta fase. Dos están sustituidas en parte:
+Las decisiones 0001 a 0028 se tomaron en esta fase. Dos están sustituidas en parte:
 - la 0004, por la 0026, que lleva el dominio a `core/`;
 - la 0007, por la 0025, que cambia dónde viven las specs.
 

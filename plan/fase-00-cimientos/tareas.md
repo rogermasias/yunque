@@ -39,7 +39,8 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Carpetas de los tres paquetes, solo con su `README.md`: `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura). Decisión [0026](../../docs/decisiones/0026-paquete-core-compartido.md), pedida por el autor (2026-12-28).
 - [ ] Instalar uv (`winget install astral-sh.uv`), **previa confirmación**.
 - [x] Plan de salida de uv, pedido por el autor: decisión [0027](../../docs/decisiones/0027-plan-de-salida-de-uv.md) y los pasos en [docs/entorno/sin-uv.md](../../docs/entorno/sin-uv.md) (2026-12-28).
-- [ ] `pyproject.toml` raíz con el workspace y los paquetes `core/` y `game/`, fijados a Python 3.12. `core/` sin dependencias; `game/` depende de `core/`. `server/` entra en el workspace en su fase.
+- [x] Nombre del juego, pedido por el autor: interno `yunque` y comercial Realmsmith (decisión [0028](../../docs/decisiones/0028-nombre-del-juego.md), 2026-12-28). Se decidió antes de crear los paquetes para no tener que renombrarlos.
+- [ ] `pyproject.toml` raíz con el workspace y los paquetes `core/` (`yunque_core`) y `game/` (`yunque`), fijados a Python 3.12. `core/` sin dependencias; `game/` depende de `core/`. `server/` entra en el workspace en su fase.
 - [ ] Los `pyproject.toml`, en formato estándar (decisión 0027): `[project]` (PEP 621), `[dependency-groups]` (PEP 735) y `hatchling` como sistema de empaquetado, **previa confirmación**. Lo único propio de uv: `[tool.uv.workspace]`, `[tool.uv.sources]` y `uv.lock`.
 - [ ] `requirements-lock.txt` exportado con hashes (`uv export`) y versionado junto a `uv.lock`.
 - [ ] Probar a mano los pasos de `docs/entorno/sin-uv.md` en un entorno limpio, y corregir el documento si algo no funciona tal como está escrito.
@@ -71,6 +72,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisiones 0024 (implementación en bucle: especificador, tester, generador y evaluador) y 0025 (carpeta `specs/`, que sustituye en parte a la 0007), aceptadas el 2026-12-28.
 - [x] Decisión 0026 (reglas del juego en el paquete compartido `core/`, que sustituye en parte a la 0004 y amplía la 0005), aceptada el 2026-12-28.
 - [x] Decisión 0027 (plan de salida de uv: el proyecto también se instala con pip) y `docs/entorno/sin-uv.md`, aceptada el 2026-12-28.
+- [x] Decisión 0028 (nombre del juego: interno `yunque` y comercial Realmsmith), aceptada el 2026-12-28.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -113,7 +115,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
 
 ### 10. Esqueleto andante — Pendiente
-- [ ] Ventana Pyxel con un sprite que se mueve por una cuadrícula.
+- [ ] Ventana Pyxel con un sprite que se mueve por una cuadrícula. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
 - [ ] Lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`.
 - [ ] La lógica del dominio y de `application` se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
 - [ ] Spec pequeña `specs/001-esqueleto-andante/`, para implementar esa lógica en bucle (decisión 0024). Es también la primera prueba real del bucle.

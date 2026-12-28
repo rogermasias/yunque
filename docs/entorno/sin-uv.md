@@ -49,7 +49,7 @@ Con el entorno activado:
 | Con uv | Sin uv |
 |---|---|
 | `uv sync` | Las dos instalaciones del apartado 1 |
-| `uv run --package game python -m tfm_rpg` | `python -m tfm_rpg` |
+| `uv run --package game python -m yunque` | `python -m yunque` |
 | `uv run pytest --cov` | `python -m pytest --cov` |
 | `uv run ruff check .` y `uv run ruff format --check .` | `ruff check .` y `ruff format --check .` |
 | `uv run mypy` | `mypy` |

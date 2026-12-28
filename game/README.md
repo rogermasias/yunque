@@ -1,6 +1,6 @@
 # game — El juego (cliente Pyxel)
 
-El juego: un RPG por turnos en pixel art, hecho con Pyxel (decisión 0003). Las reglas del juego no están aquí, sino en `core/` (decisión 0026).
+El juego, **Realmsmith**: un RPG por turnos en pixel art, hecho con Pyxel (decisión 0003). En el código, el paquete se llama `yunque`, el nombre interno (decisión 0028). Las reglas del juego no están aquí, sino en `core/` (decisión 0026).
 
 **Estado:** solo existe esta carpeta. El código y su `pyproject.toml` llegan con la tarea 4 (uv) y con el esqueleto andante (tarea 10). El diseño del juego tendrá su propia fase (decisión 0008).
 
@@ -17,6 +17,7 @@ El juego: un RPG por turnos en pixel art, hecho con Pyxel (decisión 0003). Las 
 ## Reglas
 
 - `pyxel` solo se importa en `presentation/` y en `main.py`.
+- El nombre comercial (Realmsmith) vive en una sola constante de `presentation/`, nunca en nombres de paquetes, módulos ni identificadores (decisión 0028).
 - No importa nada de `server/`: con el servidor solo habla por la API REST (decisión 0019).
 - Lo comprueba import-linter (tarea 5).
 
@@ -25,7 +26,7 @@ El juego: un RPG por turnos en pixel art, hecho con Pyxel (decisión 0003). Las 
 ```
 game/
 ├── pyproject.toml          ← miembro del workspace de uv; depende de core (tarea 4)
-├── src/tfm_rpg/            ← nombre provisional hasta que el juego tenga nombre
+├── src/yunque/             ← paquete yunque (nombre interno, decisión 0028)
 │   ├── application/
 │   ├── infrastructure/
 │   ├── presentation/

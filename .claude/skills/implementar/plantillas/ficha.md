@@ -16,8 +16,8 @@ Texto literal de `requirements.md`:
 
 | Capa | Fichero | Nuevo o existente | Qué cambia |
 |---|---|---|---|
-| `domain` | `core/src/tfm_rpg_core/….py` | Nuevo | … |
-| `application` | `game/src/tfm_rpg/application/….py` | Nuevo | … |
+| `domain` | `core/src/yunque_core/….py` | Nuevo | … |
+| `application` | `game/src/yunque/application/….py` | Nuevo | … |
 
 ## Interfaz
 

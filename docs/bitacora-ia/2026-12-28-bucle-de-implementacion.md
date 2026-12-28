@@ -22,6 +22,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Bloque 5**, pedido por `rogermasias`:
   - primero, dos preguntas: para qué hace falta instalar uv y si es mejor opción que `pip` y `venv`, que son más estándar;
   - después, dejar documentados los pasos para seguir si uv desapareciera: "no me gusta depender tanto de una herramienta que no es estándar, pero me parece buena opción a nivel de facilidad".
+- **Bloque 6**, pedido por `rogermasias`: poner nombre al juego, con un nombre interno y otro comercial. Propuso "RPGMakerworld" como comercial y pidió que el interno no lleve "TFM", para que el proyecto tenga continuidad.
 
 ## Qué hizo la IA
 
@@ -74,6 +75,13 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - qué hacer, paso a paso, si hubiera que dejar uv del todo.
 
   Lo propagó a `CLAUDE.md` (Stack, mapa de carpetas, regla de dependencias y comandos), a `/revision-seguridad` (A03), al plan (tareas 4, 5 y 6 y un criterio de salida) y a `CONTINUIDAD.md`, donde anotó la preferencia del autor por las herramientas estándar.
+- **Desaconsejó "RPGMakerworld"**: contiene "RPG Maker", una marca registrada muy conocida. Además, "maker" hace pensar en una herramienta y no en un juego. Pero rescató la idea de fondo (crear mundos) y propuso separar los dos nombres: el interno, en los paquetes, no cambia nunca; el comercial vive en una sola constante y se puede cambiar sin tocar el código. Y explicó que el interno corría prisa, porque la tarea 4 crea los paquetes.
+- **Comprobó los candidatos**, gratis:
+  - búsquedas en la web, Steam e itch.io: descartó Worldseed, porque ya existe un RPG llamado World Seed, y Pixelmundi, por genérico;
+  - la API de PyPI, para que ningún paquete nuestro se llame como uno ajeno (OWASP A03): `tesela`, `fragua`, `crisol`, `brasa` y `telar` estaban ocupados.
+
+  Las marcas registradas (TMview) no se pueden consultar de forma automática; quedan para el autor.
+- **El autor eligió Realmsmith** como nombre comercial y **`yunque`** como interno. La IA registró la decisión 0028, cambió `tfm_rpg` por `yunque` en todos los ficheros vivos (las decisiones aceptadas no se tocan) y añadió a `/coherencia` la búsqueda de restos de `tfm_rpg`.
 
 ## Decisiones tomadas
 
@@ -81,6 +89,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - [0025 — Specs en la carpeta `specs/`, una carpeta numerada por spec](../decisiones/0025-carpeta-specs.md). Aceptada. Sustituye en parte a la [0007](../decisiones/0007-plan-por-fases-abiertas.md): solo cambia dónde viven las specs. Desde ahora existe el estado "Sustituida en parte por NNNN".
 - [0026 — Paquete compartido `core/` con las reglas del juego](../decisiones/0026-paquete-core-compartido.md). Aceptada. Sustituye en parte a la [0004](../decisiones/0004-clean-architecture.md): la capa `domain` pasa del cliente a `core/`.
 - [0027 — Plan de salida de uv: el proyecto también se instala con pip](../decisiones/0027-plan-de-salida-de-uv.md). Aceptada. Mantiene la [0005](../decisiones/0005-uv-monorepo.md) y la completa.
+- [0028 — Nombre del juego: interno `yunque` y comercial Realmsmith](../decisiones/0028-nombre-del-juego.md). Aceptada. Concreta los nombres de paquete que la 0026 dejó como provisionales.
 
 ## Correcciones del autor
 
@@ -90,7 +99,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 ## Ficheros creados o modificados
 
 - Nuevos:
-  - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md`, `0026-paquete-core-compartido.md` y `0027-plan-de-salida-de-uv.md`;
+  - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md`, `0026-paquete-core-compartido.md`, `0027-plan-de-salida-de-uv.md` y `0028-nombre-del-juego.md`;
   - `docs/entorno/sin-uv.md`;
   - `.claude/agents/tester.md`, `generador.md` y `evaluador.md`;
   - `.claude/skills/implementar/plantillas/ficha.md`;
@@ -98,7 +107,8 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - `core/README.md`, `game/README.md` y `server/README.md`;
   - esta entrada.
 - `docs/decisiones/0004-clean-architecture.md` y `0007-plan-por-fases-abiertas.md`: solo el estado.
-- `DECISIONES.md`: la 0004, la 0007, de la 0024 a la 0027 y la leyenda de estados.
+- `DECISIONES.md`: la 0004, la 0007, de la 0024 a la 0028 y la leyenda de estados.
+- Nombre de los paquetes (`tfm_rpg` → `yunque`): `CLAUDE.md`, los README de `core/`, `game/` y `server/`, `docs/entorno/sin-uv.md`, la plantilla de la ficha, `/coherencia` y el plan.
 - `CLAUDE.md`:
   - "Reglas estables" (modo plan);
   - "Automatismos" y "Matriz de propagación";
@@ -122,6 +132,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **El contexto limpio es una ventaja para revisar.** Un subagente que no ha visto el razonamiento del generador no hereda sus suposiciones. Por eso el tester y el evaluador reciben solo la ficha y el diff.
 - **Lo que se puede comprobar no se pide, se comprueba.** La regla de no tocar los tests se controla en el diff de cada vuelta, y el especificador deshace el cambio.
 - **Cuando el autor añade algo a mitad de turno, hay que parar y preguntar.** Las dos peticiones nuevas (el especificador y la carpeta `specs/`) cambiaban decisiones del diseño y una decisión aceptada.
+- **Un nombre se elige antes de que el código lo use.** Separar el nombre interno del comercial permite cambiar el segundo cuando haga falta, por una marca o por el diseño, sin tocar el código.
 - **Una herramienta cómoda pero no estándar se acepta si la salida está probada, no solo escrita.** Un documento de pasos se queda desfasado sin que nadie lo note; un job del CI que los ejecuta, no.
 - **Separar pronto lo que comparten el cliente y el servidor sale barato.** Hoy cuesta una carpeta y un README; hacerlo con código escrito obligaría a mover módulos y tests, y a rehacer los contratos de capas.
 

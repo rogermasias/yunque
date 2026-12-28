@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Guía para Claude Code en este repositorio.
-Proyecto: **TFM del Máster de Desarrollo con IA (BIG School)**: videojuego **RPG por turnos en pixel art** con Python + Pyxel, y backend FastAPI en fases futuras.
+Proyecto: **TFM del Máster de Desarrollo con IA (BIG School)**: videojuego **RPG por turnos en pixel art** con Python + Pyxel, y backend FastAPI en fases futuras. Nombre comercial: **Realmsmith**; nombre interno: **`yunque`** (decisión 0028).
 
 Este fichero tiene las **reglas estables** y se carga siempre, también después de que la conversación se resuma. El **estado** del proyecto está en [CONTINUIDAD.md](CONTINUIDAD.md), y las **decisiones** en [DECISIONES.md](DECISIONES.md).
 
@@ -72,7 +72,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Los permisos de calidad, con la tarea 5 | Existe |
 | `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits y todavía sin remoto (tarea 3) | Existe |
 | `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026) | Solo el README; el código, con las tareas 4 y 10 |
-| `game/` | Cliente Pyxel: `src/tfm_rpg/`, `tests/`, `assets/`. Depende de `core/` | Solo el README; el código, con las tareas 4 y 10 |
+| `game/` | Cliente Pyxel: `src/yunque/`, `tests/`, `assets/`. Depende de `core/` | Solo el README; el código, con las tareas 4 y 10 |
 | `server/` | Backend FastAPI: API REST pública (decisión 0019), con su contrato `openapi.json` versionado (decisión 0022), y repositorio de mundos (PostgreSQL). Depende de `core/` | Solo el README; fase futura |
 
 ## Stack
@@ -90,8 +90,8 @@ Más adelante:
 
 Tres paquetes en el workspace de uv (decisión 0026): `core/` (las reglas del juego), `game/` (el cliente) y `server/` (el backend, fase futura). Capas, de dentro hacia fuera:
 
-- **`domain`, en `core/src/tfm_rpg_core/`:** entidades, value objects y reglas del juego, compartidas por el juego y el servidor. Python puro: **sin dependencias externas, sin Pyxel, sin E/S y sin usar directamente `datetime.now()` ni `random`**. El reloj y la aleatoriedad se inyectan, con semilla, para que el combate sea reproducible y testeable.
-- **El cliente, en `game/src/tfm_rpg/`:**
+- **`domain`, en `core/src/yunque_core/`:** entidades, value objects y reglas del juego, compartidas por el juego y el servidor. Python puro: **sin dependencias externas, sin Pyxel, sin E/S y sin usar directamente `datetime.now()` ni `random`**. El reloj y la aleatoriedad se inyectan, con semilla, para que el combate sea reproducible y testeable.
+- **El cliente, en `game/src/yunque/`:**
   - `application/`: casos de uso y **puertos** (`typing.Protocol`). Solo depende de `core`.
   - `infrastructure/`: adaptadores que implementan los puertos (guardado, configuración, HTTP y, más adelante, la BD local SQLite, la sesión con la API del servidor y la generación con IA mediante Genkit). El método de conexión con el servidor es un adaptador intercambiable (decisión 0019).
   - `presentation/`: Pyxel (escenas, input, render). Convierte el input en llamadas a casos de uso y el estado en dibujo. Sin reglas de juego.
@@ -166,6 +166,7 @@ Es un registro **vivo** de las decisiones importantes del proyecto, en formato A
 - Value objects inmutables (`@dataclass(frozen=True)`).
 - **Commits**: Conventional Commits (`feat:`, `fix:`, `test:`, `refactor:`, `docs:`, `chore:`) con la descripción en español y, en el cuerpo, `Refs: <funcionalidad> R<n>.<m>` o el número de tarea.
 - **Referencias SDD**: `<funcionalidad> R<n>.<m>` es el requisito n, criterio m, de la spec de esa funcionalidad. Los requisitos transversales se citan como `global R<n>.<m>`. Ver [plan/README.md](plan/README.md).
+- **Nombres del juego (decisión 0028)**: el nombre interno, `yunque`, va en los paquetes (`yunque`, `yunque_core` y `yunque_server`) y no cambia nunca. El comercial, **Realmsmith**, solo aparece en los textos que ve el jugador y, en el código, en una sola constante de `presentation/`; nunca en nombres de paquetes, módulos ni identificadores.
 - **Nombres canónicos**: "OWASP Top 10 2025", "OWASP API Security Top 10 2023" y "OWASP GenAI LLM Top 10 2026" (con la numeración del máster).
 - **Autoría (decisión 0021)**: el usuario es el de `git config user.name` (hoy, `rogermasias`), y lo muestra el hook al empezar. Se registra:
   - en la bitácora: "Usuarios" en la cabecera, "pedido por" en cada bloque y la columna del índice;
@@ -218,7 +219,7 @@ Reglas de codificación segura:
 
 ```bash
 uv sync                                    # instalar dependencias
-uv run --package game python -m tfm_rpg    # ejecutar el juego
+uv run --package game python -m yunque     # ejecutar el juego
 uv run pytest --cov                        # tests y cobertura (≥ 80 % de líneas y ramas; 100 % en el dominio, core/)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy

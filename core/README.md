@@ -24,6 +24,6 @@ Paquete compartido con las **reglas del juego**: la capa `domain` de la Clean Ar
 ```
 core/
 ├── pyproject.toml        ← miembro del workspace de uv (tarea 4)
-├── src/tfm_rpg_core/     ← nombre provisional hasta que el juego tenga nombre
+├── src/yunque_core/      ← paquete yunque_core (nombre interno, decisión 0028)
 └── tests/                ← tests unitarios
 ```

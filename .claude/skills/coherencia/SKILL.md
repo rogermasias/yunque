@@ -47,7 +47,8 @@ Alcance: `$ARGUMENTS`. Si está vacío, todo el proyecto (sin `.venv` ni cachés
    - `OWASP LLM Top 10` sin "GenAI" (el nombre canónico es "OWASP GenAI LLM Top 10 2026");
    - `docs/adr`, `/requisito` o `F00-R`, que son formatos antiguos;
    - `docs/decisiones/README.md` usado como resumen (el resumen es `DECISIONES.md`);
-   - specs dentro de las fases (`plan/fase-…/specs/`): desde la decisión 0025 viven en `specs/NNN-<funcionalidad>/`.
+   - specs dentro de las fases (`plan/fase-…/specs/`): desde la decisión 0025 viven en `specs/NNN-<funcionalidad>/`;
+   - los nombres provisionales de los paquetes (`tfm_rpg`): desde la decisión 0028 son `yunque`, `yunque_core` y `yunque_server`.
 8. **Matriz de propagación** (`CLAUDE.md`): por cada cambio de la sesión, comprueba que se actualizaron todos los ficheros que indica la matriz.
 9. **Autoría** (decisión 0021):
    - cada decisión tiene su fila "Usuario";
