@@ -19,6 +19,9 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Bloque 4**, pedido por `rogermasias`:
   - primero, una pregunta: qué es la tarea 10, "Esqueleto andante";
   - después, crear de momento dos carpetas, una para el juego en Python y otra para el webservice, y saber si la IA tenía una idea mejor.
+- **Bloque 5**, pedido por `rogermasias`:
+  - primero, dos preguntas: para qué hace falta instalar uv y si es mejor opción que `pip` y `venv`, que son más estándar;
+  - después, dejar documentados los pasos para seguir si uv desapareciera: "no me gusta depender tanto de una herramienta que no es estándar, pero me parece buena opción a nivel de facilidad".
 
 ## Qué hizo la IA
 
@@ -57,12 +60,27 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - el plan, con la tarea 4 en curso, y `CONTINUIDAD.md`.
 
   La 0004 queda "Sustituida en parte por 0026", porque la capa `domain` cambia de sitio: sale del cliente y pasa a `core/`. La pregunta al autor hablaba de "ampliar" la 0004; la IA lo registró como sustitución parcial, porque una decisión aceptada no se reescribe, y se lo explicó.
+- **Comparó uv con `pip` y `venv`**, con los argumentos de los dos lados:
+  - a favor de los estándar: vienen con Python, los conoce todo el mundo y no dependen de ninguna empresa;
+  - a favor de uv: con `pip` y `venv` harían falta además `pip-tools` y scripts para fijar las versiones con hashes y para el workspace de tres paquetes;
+  - uv usa los formatos estándar (`pyproject.toml`, `.venv` y los paquetes de PyPI), así que la dependencia es baja. Solo `uv.lock` es propio.
+
+  Corrigió también una ventaja que había dado antes: en Windows, `py -3.12` ya elige la versión de Python, así que eso uv lo aporta poco.
+- **Preguntó qué nivel de protección quería el autor.** Eligió el más alto: un lock estándar siempre al día y una prueba en el CI.
+- **Registró la decisión 0027 y escribió los pasos** en `docs/entorno/sin-uv.md`:
+  - un `pyproject.toml` estándar (PEP 621 y 735, con `hatchling` en lugar del empaquetado propio de uv);
+  - `requirements-lock.txt`, exportado por uv con hashes y regenerado por un hook de pre-commit;
+  - un job del CI que instala el proyecto sin uv y pasa los tests;
+  - qué hacer, paso a paso, si hubiera que dejar uv del todo.
+
+  Lo propagó a `CLAUDE.md` (Stack, mapa de carpetas, regla de dependencias y comandos), a `/revision-seguridad` (A03), al plan (tareas 4, 5 y 6 y un criterio de salida) y a `CONTINUIDAD.md`, donde anotó la preferencia del autor por las herramientas estándar.
 
 ## Decisiones tomadas
 
 - [0024 — Implementación en bucle: especificador, tester, generador y evaluador](../decisiones/0024-implementacion-en-bucle.md). Aceptada.
 - [0025 — Specs en la carpeta `specs/`, una carpeta numerada por spec](../decisiones/0025-carpeta-specs.md). Aceptada. Sustituye en parte a la [0007](../decisiones/0007-plan-por-fases-abiertas.md): solo cambia dónde viven las specs. Desde ahora existe el estado "Sustituida en parte por NNNN".
 - [0026 — Paquete compartido `core/` con las reglas del juego](../decisiones/0026-paquete-core-compartido.md). Aceptada. Sustituye en parte a la [0004](../decisiones/0004-clean-architecture.md): la capa `domain` pasa del cliente a `core/`.
+- [0027 — Plan de salida de uv: el proyecto también se instala con pip](../decisiones/0027-plan-de-salida-de-uv.md). Aceptada. Mantiene la [0005](../decisiones/0005-uv-monorepo.md) y la completa.
 
 ## Correcciones del autor
 
@@ -72,18 +90,19 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 ## Ficheros creados o modificados
 
 - Nuevos:
-  - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md` y `0026-paquete-core-compartido.md`;
+  - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md`, `0026-paquete-core-compartido.md` y `0027-plan-de-salida-de-uv.md`;
+  - `docs/entorno/sin-uv.md`;
   - `.claude/agents/tester.md`, `generador.md` y `evaluador.md`;
   - `.claude/skills/implementar/plantillas/ficha.md`;
   - `specs/README.md`;
   - `core/README.md`, `game/README.md` y `server/README.md`;
   - esta entrada.
 - `docs/decisiones/0004-clean-architecture.md` y `0007-plan-por-fases-abiertas.md`: solo el estado.
-- `DECISIONES.md`: la 0004, la 0007, la 0024, la 0025, la 0026 y la leyenda de estados.
+- `DECISIONES.md`: la 0004, la 0007, de la 0024 a la 0027 y la leyenda de estados.
 - `CLAUDE.md`:
   - "Reglas estables" (modo plan);
   - "Automatismos" y "Matriz de propagación";
-  - "Mapa de carpetas", "Arquitectura" y "Comandos";
+  - "Mapa de carpetas", "Stack", "Arquitectura", "Comandos" y la regla de dependencias de "Seguridad";
   - "Procedimiento de trabajo" (pasos 3, 4 y 6);
   - los estados de las decisiones;
   - las tablas de skills y de agentes.
@@ -103,10 +122,11 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **El contexto limpio es una ventaja para revisar.** Un subagente que no ha visto el razonamiento del generador no hereda sus suposiciones. Por eso el tester y el evaluador reciben solo la ficha y el diff.
 - **Lo que se puede comprobar no se pide, se comprueba.** La regla de no tocar los tests se controla en el diff de cada vuelta, y el especificador deshace el cambio.
 - **Cuando el autor añade algo a mitad de turno, hay que parar y preguntar.** Las dos peticiones nuevas (el especificador y la carpeta `specs/`) cambiaban decisiones del diseño y una decisión aceptada.
+- **Una herramienta cómoda pero no estándar se acepta si la salida está probada, no solo escrita.** Un documento de pasos se queda desfasado sin que nadie lo note; un job del CI que los ejecuta, no.
 - **Separar pronto lo que comparten el cliente y el servidor sale barato.** Hoy cuesta una carpeta y un README; hacerlo con código escrito obligaría a mover módulos y tests, y a rehacer los contratos de capas.
 
 ## Siguiente paso
 
-- Tarea 4: instalar uv, con la confirmación del autor, y crear el workspace con los paquetes `core` y `game`.
+- Tarea 4: instalar uv, con la confirmación del autor, y crear el workspace con los paquetes `core` y `game`, con un `pyproject.toml` estándar y `requirements-lock.txt`. Probar a mano los pasos de `docs/entorno/sin-uv.md`.
 - Probar el bucle por primera vez con la tarea 10 (esqueleto andante), con su spec pequeña en `specs/001-esqueleto-andante/`, cuando el autor arranque la parte técnica (tareas 4 y 5).
 - Mientras tanto, seguir con la tarea 2 (visión y requisitos transversales) o la tarea 7 (arquitectura).

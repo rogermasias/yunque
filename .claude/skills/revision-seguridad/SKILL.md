@@ -26,7 +26,7 @@ Ejecuta las herramientas que estén instaladas e incluye su resultado; si falta 
 |---|---|
 | A01 Broken Access Control | (backend) Cada partida, puntuación, perfil o mundo solo lo modifica su dueño. Solo un administrador aprueba mundos para el repositorio (decisión 0017). El cliente no decide permisos. |
 | A02 Security Misconfiguration | Modo debug desactivado en las entregas. Configuración separada por entorno. Ningún valor por defecto inseguro. (Despliegue, decisión 0023) La base de datos no tiene acceso público, solo HTTPS, los secretos van en las variables del servicio y no en la imagen Docker, y hay límite de gasto y alertas en el proveedor. |
-| A03 Software Supply Chain Failures | Dependencias fijadas en `uv.lock`. `pip-audit` limpio. Cada dependencia nueva, justificada. SBOM al desplegar. |
+| A03 Software Supply Chain Failures | Dependencias fijadas en `uv.lock`, y `requirements-lock.txt` exportado con hashes y al día (decisión 0027). `pip-audit` limpio. Cada dependencia nueva, justificada. SBOM al desplegar. |
 | A04 Cryptographic Failures | Nada de MD5 ni SHA-1 para seguridad. En el backend, contraseñas con un hash robusto (bcrypt o argon2). Las claves, fuera del código. |
 | A05 Injection | Nada de `eval` ni `exec`. No se construyen consultas, comandos ni rutas concatenando texto del usuario: en SQLite y PostgreSQL, solo consultas parametrizadas (decisión 0017). Protección contra path traversal al cargar ficheros. |
 | A06 Insecure Design | Antitrampas: el servidor valida los resultados. Límites a lo que puede enviar el cliente. Flujos de juego que no se pueden saltar. |

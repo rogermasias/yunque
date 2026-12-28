@@ -65,6 +65,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe, todavía sin specs |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
+| `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv: el plan de salida (`sin-uv.md`, decisión 0027) | Existe |
 | `docs/` (resto) | `arquitectura/` y `seguridad/` | Se crean bajo demanda |
 | `.claude/skills/` | Skills del proyecto (gestión y desarrollo) con sus plantillas, y un índice de una línea por skill y por agente (`README.md`) | Existe |
 | `.claude/agents/` | Subagentes del bucle de implementación: `tester`, `generador` y `evaluador` (decisión 0024) | Existe |
@@ -76,7 +77,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 
 ## Stack
 
-Python 3.12 · Pyxel · uv (workspace) · pytest + pytest-cov · ruff · mypy strict · import-linter · bandit · pip-audit · pre-commit + detect-secrets · GitHub Actions.
+Python 3.12 · Pyxel · uv (workspace, con plan de salida a `venv` + `pip`: decisión 0027) · pytest + pytest-cov · ruff · mypy strict · import-linter · bandit · pip-audit · pre-commit + detect-secrets · GitHub Actions.
 
 Más adelante:
 - FastAPI, con una API REST pública y versionada (decisión 0019) y su contrato OpenAPI, generado desde el código (decisión 0022). Seguridad con **OWASP API Security Top 10 2023**;
@@ -191,7 +192,7 @@ Reglas de codificación segura:
 - Ningún secreto en el repositorio: las variables van en `.env` (ignorado) y se documentan en `.env.example`.
 - Nunca `pickle`, `eval`, `exec` ni `yaml.load` inseguro para cargar datos. Partidas y configuración en JSON validado contra un esquema.
 - Toda entrada externa (ficheros de guardado, configuración, red) se valida. Las rutas de fichero se protegen contra path traversal.
-- Dependencias fijadas en `uv.lock` y auditadas con `pip-audit`.
+- Dependencias fijadas en `uv.lock`, exportadas con sus hashes a `requirements-lock.txt` (decisión 0027) y auditadas con `pip-audit`.
 - Errores: mensaje genérico para el jugador; el detalle, solo en logs y sin datos sensibles.
 - El cliente nunca es de confianza: cuando exista el backend, el servidor valida (antitrampas).
 - Bases de datos: solo consultas parametrizadas. El cliente nunca accede a la BD remota ni conoce sus credenciales: todo pasa por la API. Lo que se descarga se vuelve a validar en el cliente (decisión 0017).
@@ -225,6 +226,8 @@ uv run lint-imports                        # contratos de capas
 uv run bandit -r core/src game/src && uv run pip-audit
 uv run pre-commit run --all-files          # quality gate local: lint, tipos, secretos y tests unitarios
 ```
+
+Sin uv, con `venv` y `pip`: ver [docs/entorno/sin-uv.md](docs/entorno/sin-uv.md) (decisión 0027).
 
 ## Skills del proyecto
 

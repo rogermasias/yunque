@@ -26,7 +26,7 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Tema | Decisión |
 |---|---|
 | Lenguaje | Python **3.12** (instalado; tiene wheels para Pyxel y FastAPI; 3.15 es demasiado nuevo) |
-| Gestor de entorno y dependencias | **uv** (no está instalado: `winget install astral-sh.uv`, previa confirmación) |
+| Gestor de entorno y dependencias | **uv** (no está instalado: `winget install astral-sh.uv`, previa confirmación), **con plan de salida**: el proyecto también se instala con `venv` y `pip`, desde un `requirements-lock.txt` con hashes que se mantiene al día solo, y el CI lo comprueba (0005 y 0027) |
 | Motor del juego | **Pyxel**: pixel art, editor de recursos integrado, export a web |
 | Parte online (para OWASP) | **Backend API con FastAPI**: cuentas, ranking, partidas en la nube y repositorio de mundos. Se hará en una fase futura |
 | API del servidor | **API REST pública** (FastAPI, `/api/v1`): el cliente se conecta y se desconecta; abierta a otras aplicaciones con las mismas reglas; todo exige cuenta; autenticación intercambiable; OWASP API Security Top 10 2023. Fase futura (0019) |
@@ -54,6 +54,8 @@ TFM/
 ├── DECISIONES.md             ← resumen de todas las decisiones
 ├── README.md                 ← cómo instalar y ejecutar
 ├── pyproject.toml            ← workspace de uv y configuración de las herramientas
+├── uv.lock                   ← versiones exactas, para uv
+├── requirements-lock.txt     ← las mismas, con hashes, para pip (exportado; decisión 0027)
 ├── .pre-commit-config.yaml   ← quality gate local (equivalente a Husky)
 ├── .gitignore  .gitattributes  .env.example
 ├── .claude/
@@ -69,6 +71,7 @@ TFM/
 │   ├── decisiones/           ← detalle de cada decisión (formato ADR)
 │   ├── arquitectura/         ← capas y diagramas (Mermaid)
 │   ├── seguridad/            ← modelo de amenazas y matriz OWASP
+│   ├── entorno/              ← instalar y ejecutar, también sin uv (plan de salida, decisión 0027)
 │   └── bitacora-ia/          ← registro de sesiones con IA (material para la memoria)
 ├── core/                     ← reglas del juego (domain), compartidas (paquete de uv, decisión 0026)
 │   ├── src/tfm_rpg_core/     ← reglas puras: sin dependencias, sin Pyxel ni E/S
@@ -136,7 +139,7 @@ Subagentes del bucle de `/implementar` (decisión 0024). Empiezan con el context
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0026 se tomaron en esta fase. Dos están sustituidas en parte:
+Las decisiones 0001 a 0027 se tomaron en esta fase. Dos están sustituidas en parte:
 - la 0004, por la 0026, que lleva el dominio a `core/`;
 - la 0007, por la 0025, que cambia dónde viven las specs.
 
@@ -157,6 +160,7 @@ La carpeta `.git` también se sincroniza. Si dos equipos trabajan a la vez sobre
 - [ ] `uv run lint-imports` en verde. Para comprobar que los contratos funcionan, importar `pyxel` a propósito en `core` o en `application` debe hacerlo fallar.
 - [ ] `bandit` y `pip-audit` sin hallazgos.
 - [ ] `pre-commit run --all-files` en verde.
+- [ ] El proyecto se instala sin uv, con `venv` y `pip` desde `requirements-lock.txt`, y pasa los tests: lo comprueba un job del CI (decisión 0027).
 - [ ] El esqueleto andante abre la ventana de Pyxel y el sprite se mueve.
 - [ ] La lógica del esqueleto andante se ha hecho con TDD (rojo → verde → refactor), en bucle (decisión 0024) y a partir de su spec en `specs/`. Sus fichas y la bitácora lo recogen.
 - [ ] Las skills y los agentes aparecen en Claude Code (`/agents` muestra el `tester`, el `generador` y el `evaluador`). `/estado` resume correctamente el plan.

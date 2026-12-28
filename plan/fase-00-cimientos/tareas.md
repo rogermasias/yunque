@@ -38,7 +38,11 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 ### 4. uv y workspace — En curso
 - [x] Carpetas de los tres paquetes, solo con su `README.md`: `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura). Decisión [0026](../../docs/decisiones/0026-paquete-core-compartido.md), pedida por el autor (2026-12-28).
 - [ ] Instalar uv (`winget install astral-sh.uv`), **previa confirmación**.
+- [x] Plan de salida de uv, pedido por el autor: decisión [0027](../../docs/decisiones/0027-plan-de-salida-de-uv.md) y los pasos en [docs/entorno/sin-uv.md](../../docs/entorno/sin-uv.md) (2026-12-28).
 - [ ] `pyproject.toml` raíz con el workspace y los paquetes `core/` y `game/`, fijados a Python 3.12. `core/` sin dependencias; `game/` depende de `core/`. `server/` entra en el workspace en su fase.
+- [ ] Los `pyproject.toml`, en formato estándar (decisión 0027): `[project]` (PEP 621), `[dependency-groups]` (PEP 735) y `hatchling` como sistema de empaquetado, **previa confirmación**. Lo único propio de uv: `[tool.uv.workspace]`, `[tool.uv.sources]` y `uv.lock`.
+- [ ] `requirements-lock.txt` exportado con hashes (`uv export`) y versionado junto a `uv.lock`.
+- [ ] Probar a mano los pasos de `docs/entorno/sin-uv.md` en un entorno limpio, y corregir el documento si algo no funciona tal como está escrito.
 - [ ] Dependencias de `game/`: `pyxel`.
 - [ ] Dependencias de desarrollo: `pytest`, `pytest-cov`, `ruff`, `mypy`, `import-linter`, `bandit`, `pip-audit`, `pre-commit`, `detect-secrets`.
 
@@ -48,9 +52,11 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [ ] pytest con cobertura de líneas y ramas: mínimo del 80 % global y del 100 % en el dominio, `core/` (decisiones 0020 y 0026).
 - [ ] import-linter: contrato de capas de `game/`; `core` sin imports de `game`, `server` ni librerías externas; `game` y `server` independientes entre sí; y `pyxel` prohibido en `core` y en `application` (decisión 0026).
 - [ ] `.pre-commit-config.yaml` con ruff, mypy, detect-secrets y los tests unitarios. La suite completa con cobertura, en el pre-push y en el CI (decisión 0020).
+- [ ] Hook `uv-export` en el pre-commit, que regenera `requirements-lock.txt` cada vez que cambia `uv.lock` (decisión 0027), **previa confirmación**.
 
 ### 6. CI — Pendiente
 - [ ] `.github/workflows/ci.yml` con el quality gate, bandit y pip-audit.
+- [ ] Job "sin uv" en el CI: Python 3.12, `venv`, `pip install --require-hashes -r requirements-lock.txt`, los paquetes locales en modo editable y los tests, como en `docs/entorno/sin-uv.md` (decisión 0027).
 - [ ] (Opcional, **previa confirmación**) Repositorio privado en GitHub. `gh` no está instalado.
 
 ### 7. `docs/` — En curso
@@ -64,6 +70,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0023 (alojamiento del servidor: Railway, con un VPS como plan B), aceptada el 2026-12-24. Se implementa en la fase de despliegue.
 - [x] Decisiones 0024 (implementación en bucle: especificador, tester, generador y evaluador) y 0025 (carpeta `specs/`, que sustituye en parte a la 0007), aceptadas el 2026-12-28.
 - [x] Decisión 0026 (reglas del juego en el paquete compartido `core/`, que sustituye en parte a la 0004 y amplía la 0005), aceptada el 2026-12-28.
+- [x] Decisión 0027 (plan de salida de uv: el proyecto también se instala con pip) y `docs/entorno/sin-uv.md`, aceptada el 2026-12-28.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
