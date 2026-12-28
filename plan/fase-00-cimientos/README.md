@@ -34,8 +34,9 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Persistencia | **Dos bases de datos**: SQLite en local (el juego siempre juega en local) y PostgreSQL como repositorio de mundos autorizados, con moderación. Fase futura (0017) |
 | Alojamiento del servidor | **Railway**, con la API y PostgreSQL juntos en una red privada, y un VPS en la UE como plan B. Coste mínimo: desarrollo en local con `docker compose` y despliegue solo para la demo y la defensa. Fase futura (0023) |
 | Generación con IA | **Genkit** con la IA del jugador (BYOK) u **Ollama** en local; la clave nunca sale de su equipo. Fase futura (0015 y 0016) |
-| Tests | **TDD con IA, ligado al SDD**: rojo → verde → refactor, al menos un test por criterio EARS, pirámide de tests con *fakes* de los puertos, cobertura del 80 % en líneas y ramas y del 100 % en `domain/`, y tests unitarios en el pre-commit (0020) |
+| Tests | **TDD con IA, ligado al SDD**: rojo → verde → refactor, al menos un test por criterio EARS, pirámide de tests con *fakes* de los puertos, cobertura del 80 % en líneas y ramas y del 100 % en el dominio, `core/` (0020 y 0026), y tests unitarios en el pre-commit |
 | Implementación | **En bucle**: el agente principal especifica cada tarea en una ficha; el tester (Sonnet) escribe los tests en rojo, el generador (Sonnet) escribe el código y el evaluador (Opus) revisa. Solo se revisa el último cambio, con la suite entera, y hay un máximo de tres vueltas de corrección por tarea (0024) |
+| Paquetes | **Tres paquetes en el workspace**: `core/` (las reglas del juego, en Python puro y sin dependencias), `game/` (el cliente Pyxel) y `server/` (el backend). Los dos últimos dependen de `core/` y no se importan entre sí, así que el servidor valida con las mismas reglas sin instalar Pyxel (0026) |
 | Specs | **Carpeta `specs/` en la raíz**, con una carpeta numerada por spec (y sus fichas) y un índice con el estado de cada una: hechas, en curso, aplazadas o descartadas (0025) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
@@ -69,19 +70,28 @@ TFM/
 │   ├── arquitectura/         ← capas y diagramas (Mermaid)
 │   ├── seguridad/            ← modelo de amenazas y matriz OWASP
 │   └── bitacora-ia/          ← registro de sesiones con IA (material para la memoria)
-├── game/                     ← cliente Pyxel (paquete de uv)
+├── core/                     ← reglas del juego (domain), compartidas (paquete de uv, decisión 0026)
+│   ├── src/tfm_rpg_core/     ← reglas puras: sin dependencias, sin Pyxel ni E/S
+│   └── tests/
+├── game/                     ← cliente Pyxel (paquete de uv); depende de core
 │   ├── src/tfm_rpg/          ← nombre provisional hasta que el juego tenga nombre
-│   │   ├── domain/           ← reglas puras: sin Pyxel ni E/S
 │   │   ├── application/      ← casos de uso y puertos (typing.Protocol)
 │   │   ├── infrastructure/   ← adaptadores: guardado, config/env y, más adelante, cliente HTTP
 │   │   ├── presentation/     ← Pyxel: escenas, input, render
 │   │   └── main.py           ← composition root (inyección de dependencias)
 │   ├── assets/               ← .pyxres (sprites, mapas, sonido)
 │   └── tests/{unit,integration}/
-└── server/                   ← backend FastAPI (fase futura, no en la Fase 0)
+└── server/                   ← backend FastAPI; depende de core (fase futura, no en la Fase 0)
 ```
 
-**Regla de dependencias (Clean Architecture):** `domain` no depende de nada; `application` depende solo de `domain`; `infrastructure` y `presentation` dependen de `application` y `domain`. Pyxel solo puede aparecer en `presentation`.
+Hoy, `core/`, `game/` y `server/` solo tienen su `README.md`. El resto llega con las tareas 4 y 10, y `server/` con su fase.
+
+**Regla de dependencias (Clean Architecture):**
+- el dominio (`core`) no depende de nada;
+- `application` depende solo de `core`;
+- `infrastructure` y `presentation` dependen de `application` y de `core`;
+- `game` y `server` no se importan entre sí;
+- Pyxel solo puede aparecer en `presentation`, y el servidor nunca lo instala.
 
 ## Tareas
 
@@ -126,7 +136,11 @@ Subagentes del bucle de `/implementar` (decisión 0024). Empiezan con el context
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0025 se tomaron en esta fase. La 0007 está sustituida en parte por la 0025, que cambia dónde viven las specs. Ver el [resumen de decisiones](../../DECISIONES.md).
+Las decisiones 0001 a 0026 se tomaron en esta fase. Dos están sustituidas en parte:
+- la 0004, por la 0026, que lleva el dominio a `core/`;
+- la 0007, por la 0025, que cambia dónde viven las specs.
+
+Ver el [resumen de decisiones](../../DECISIONES.md).
 
 Las decisiones 0015 a 0017 (generación con IA, BYOK con Ollama y las dos bases de datos), la 0019 (API REST pública), la 0022 (su contrato OpenAPI) y la 0023 (alojamiento del servidor) se planifican en la Fase 0, pero se implementan en fases futuras: la Fase 0 no cambia de alcance.
 
@@ -138,9 +152,9 @@ La carpeta `.git` también se sincroniza. Si dos equipos trabajan a la vez sobre
 
 ## Criterios de salida
 
-- [ ] `uv run pytest --cov` en verde, con cobertura ≥ 80 % de líneas y ramas y del 100 % en `domain/` (decisión 0020).
+- [ ] `uv run pytest --cov` en verde, con cobertura ≥ 80 % de líneas y ramas y del 100 % en el dominio, `core/` (decisiones 0020 y 0026).
 - [ ] `ruff check`, `ruff format --check` y `mypy` sin errores.
-- [ ] `uv run lint-imports` en verde. Para comprobar que el contrato funciona, importar `pyxel` a propósito en `domain` debe hacerlo fallar.
+- [ ] `uv run lint-imports` en verde. Para comprobar que los contratos funcionan, importar `pyxel` a propósito en `core` o en `application` debe hacerlo fallar.
 - [ ] `bandit` y `pip-audit` sin hallazgos.
 - [ ] `pre-commit run --all-files` en verde.
 - [ ] El esqueleto andante abre la ventana de Pyxel y el sprite se mueve.

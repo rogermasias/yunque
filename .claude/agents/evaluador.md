@@ -44,7 +44,7 @@ Antes de empezar, lee `CLAUDE.md` y la ficha. De la spec, lee solo lo que cite l
   - `uv run ruff format --check .`;
   - `uv run mypy`;
   - `uv run lint-imports`;
-  - `uv run bandit -r game/src`.
+  - `uv run bandit -r core/src game/src`.
 - Si alguna herramienta todavía no existe, dilo.
 - No ejecutes nada que modifique ficheros, como `ruff check --fix` o `ruff format` sin `--check`.
 

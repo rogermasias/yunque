@@ -15,7 +15,7 @@ Alcance: `$ARGUMENTS`. Si está vacío, todo el proyecto.
 ## 1. Herramientas
 
 Ejecuta las herramientas que estén instaladas e incluye su resultado; si falta alguna, indícalo.
-- `uv run bandit -r game/src` (y `server/`, si existe): análisis estático (SAST).
+- `uv run bandit -r core/src game/src` (y `server/`, si tiene código): análisis estático (SAST).
 - `uv run pip-audit`: dependencias con vulnerabilidades conocidas.
 - `uv run detect-secrets scan`: secretos en el código.
 - Comprueba también que `.env` está en `.gitignore` y que `.env.example` no contiene valores reales.

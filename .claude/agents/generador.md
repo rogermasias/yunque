@@ -25,8 +25,8 @@ Antes de empezar, lee `CLAUDE.md` y la ficha. De `CLAUDE.md` necesitas las capas
 ## Modo VERDE
 
 1. Escribe el código mínimo para que pasen los tests indicados, en la capa que dice la ficha:
-   - el dominio es puro: sin Pyxel, sin E/S y sin `datetime.now()` ni `random` directos;
-   - los puertos van en `application`;
+   - el dominio vive en `core/` (decisión 0026) y es puro: sin dependencias, sin Pyxel, sin E/S y sin `datetime.now()` ni `random` directos;
+   - los puertos van en `application`, dentro de `game/` (o de `server/`);
    - Pyxel, solo en `presentation`.
 2. Si ayuda, usa *fake it till you make it* y deja que la triangulación (más casos) obligue a generalizar.
 3. Con los tests en verde, refactoriza:

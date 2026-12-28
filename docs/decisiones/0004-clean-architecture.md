@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Aceptada |
+| **Estado** | Sustituida en parte por [0026](0026-paquete-core-compartido.md) (la capa `domain` vive en `core/`) |
 | **Fecha** | 2026-12-17 |
 | **Tipo** | Arquitectura |
 | **Fase** | Fase 0 – Cimientos |

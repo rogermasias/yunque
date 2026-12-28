@@ -70,8 +70,9 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `.claude/agents/` | Subagentes del bucle de implementación: `tester`, `generador` y `evaluador` (decisión 0024) | Existe |
 | `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Los permisos de calidad, con la tarea 5 | Existe |
 | `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits y todavía sin remoto (tarea 3) | Existe |
-| `game/` | Cliente Pyxel: `src/tfm_rpg/`, `tests/`, `assets/` | Fase 0, tarea 4 |
-| `server/` | Backend FastAPI: API REST pública (decisión 0019), con su contrato `openapi.json` versionado (decisión 0022), y repositorio de mundos (PostgreSQL) | Fase futura |
+| `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026) | Solo el README; el código, con las tareas 4 y 10 |
+| `game/` | Cliente Pyxel: `src/tfm_rpg/`, `tests/`, `assets/`. Depende de `core/` | Solo el README; el código, con las tareas 4 y 10 |
+| `server/` | Backend FastAPI: API REST pública (decisión 0019), con su contrato `openapi.json` versionado (decisión 0022), y repositorio de mundos (PostgreSQL). Depende de `core/` | Solo el README; fase futura |
 
 ## Stack
 
@@ -86,15 +87,23 @@ Más adelante:
 
 ## Arquitectura (Clean Architecture)
 
-Capas de `game/src/tfm_rpg/`, de dentro hacia fuera:
+Tres paquetes en el workspace de uv (decisión 0026): `core/` (las reglas del juego), `game/` (el cliente) y `server/` (el backend, fase futura). Capas, de dentro hacia fuera:
 
-- `domain/`: entidades, value objects y reglas del juego. Python puro: **sin Pyxel, sin E/S y sin usar directamente `datetime.now()` ni `random`**. El reloj y la aleatoriedad se inyectan, con semilla, para que el combate sea reproducible y testeable.
-- `application/`: casos de uso y **puertos** (`typing.Protocol`). Solo depende de `domain`.
-- `infrastructure/`: adaptadores que implementan los puertos (guardado, configuración, HTTP y, más adelante, la BD local SQLite, la sesión con la API del servidor y la generación con IA mediante Genkit). El método de conexión con el servidor es un adaptador intercambiable (decisión 0019).
-- `presentation/`: Pyxel (escenas, input, render). Convierte el input en llamadas a casos de uso y el estado en dibujo. Sin reglas de juego.
-- `main.py`: composition root, el único sitio que crea y conecta los adaptadores.
+- **`domain`, en `core/src/tfm_rpg_core/`:** entidades, value objects y reglas del juego, compartidas por el juego y el servidor. Python puro: **sin dependencias externas, sin Pyxel, sin E/S y sin usar directamente `datetime.now()` ni `random`**. El reloj y la aleatoriedad se inyectan, con semilla, para que el combate sea reproducible y testeable.
+- **El cliente, en `game/src/tfm_rpg/`:**
+  - `application/`: casos de uso y **puertos** (`typing.Protocol`). Solo depende de `core`.
+  - `infrastructure/`: adaptadores que implementan los puertos (guardado, configuración, HTTP y, más adelante, la BD local SQLite, la sesión con la API del servidor y la generación con IA mediante Genkit). El método de conexión con el servidor es un adaptador intercambiable (decisión 0019).
+  - `presentation/`: Pyxel (escenas, input, render). Convierte el input en llamadas a casos de uso y el estado en dibujo. Sin reglas de juego.
+  - `main.py`: composition root, el único sitio que crea y conecta los adaptadores.
+- **El servidor, en `server/`** (fase futura): el backend FastAPI, con sus propias capas, que también depende de `core`.
 
-**Regla de dependencias:** las dependencias apuntan siempre hacia dentro. `pyxel` solo se importa en `presentation/` y en `main.py`. Se verificará con `import-linter`.
+**Regla de dependencias:**
+- las dependencias apuntan siempre hacia dentro;
+- `core` no importa nada de `game` ni de `server`;
+- `game` y `server` no se importan entre sí: se hablan solo por la API REST;
+- `pyxel` solo se importa en `presentation/` y en `main.py`, y el servidor nunca lo instala.
+
+Se verificará con `import-linter`.
 
 Principios: SOLID, DRY, KISS, YAGNI. Composición antes que herencia. Sin singletons ni estado global fuera de `presentation/`.
 
@@ -209,11 +218,11 @@ Reglas de codificación segura:
 ```bash
 uv sync                                    # instalar dependencias
 uv run --package game python -m tfm_rpg    # ejecutar el juego
-uv run pytest --cov                        # tests y cobertura (≥ 80 % de líneas y ramas; 100 % en domain)
+uv run pytest --cov                        # tests y cobertura (≥ 80 % de líneas y ramas; 100 % en el dominio, core/)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy
 uv run lint-imports                        # contratos de capas
-uv run bandit -r game/src && uv run pip-audit
+uv run bandit -r core/src game/src && uv run pip-audit
 uv run pre-commit run --all-files          # quality gate local: lint, tipos, secretos y tests unitarios
 ```
 

@@ -1,7 +1,7 @@
 ---
 name: revision-arquitectura
 description: Revisa que el código del TFM cumple Clean Architecture (regla de dependencias, dominio puro, puertos y adaptadores) y los principios SOLID, DRY, KISS y YAGNI. Úsala después de implementar un requisito relevante, antes de cerrar una fase, o cuando el autor pregunte si el diseño o la arquitectura son correctos.
-argument-hint: [ruta o funcionalidad; por defecto, todo game/src]
+argument-hint: [ruta o funcionalidad; por defecto, core/src y game/src]
 ---
 
 # Revisión de arquitectura
@@ -10,7 +10,7 @@ Skill de **solo lectura**: informa, no corrige. Las correcciones se hacen despu�
 
 En el bucle de `/implementar` (decisión 0024), el subagente `evaluador` aplica los apartados 2 y 3 al diff de cada vuelta. Esta skill hace la revisión **completa**: al terminar una funcionalidad relevante y antes de cerrar una fase.
 
-Alcance: `$ARGUMENTS`. Si está vacío, todo `game/src/`, y también `server/` si existe.
+Alcance: `$ARGUMENTS`. Si está vacío, `core/src/` y `game/src/`, y también `server/` si tiene código. El dominio vive en `core/` (decisión 0026).
 
 ## 1. Comprobación automática
 
@@ -18,9 +18,10 @@ Si existe la configuración de import-linter, ejecuta `uv run lint-imports` e in
 
 ## 2. Checklist de Clean Architecture
 
-- [ ] `domain/` no importa nada de `application/`, `infrastructure/` ni `presentation/`, ni librerías de E/S o de juego (`pyxel`, `json`, `pathlib`, `requests`, `httpx`…).
-- [ ] `domain/` no usa directamente `datetime.now()`, `time`, `random` ni variables de entorno: se inyectan (el reloj, y la aleatoriedad como generador con semilla).
-- [ ] `application/` solo depende de `domain/`. Los puertos son `typing.Protocol` definidos en `application/`.
+- [ ] El dominio (`core/`) no importa nada de `game/` ni de `server/`, ni librerías externas, de E/S o de juego (`pyxel`, `fastapi`, `json`, `pathlib`, `requests`, `httpx`…). Su `pyproject.toml` no tiene dependencias.
+- [ ] El dominio no usa directamente `datetime.now()`, `time`, `random` ni variables de entorno: se inyectan (el reloj, y la aleatoriedad como generador con semilla).
+- [ ] `game/` y `server/` no se importan entre sí: se hablan solo por la API REST. El servidor no instala Pyxel.
+- [ ] `application/` solo depende de `core`. Los puertos son `typing.Protocol` definidos en `application/`.
 - [ ] `infrastructure/` implementa los puertos y no contiene reglas de juego.
 - [ ] `presentation/` solo convierte el input en casos de uso y el estado en dibujo. No decide reglas (daño, turnos, victoria…).
 - [ ] Solo `main.py` crea y conecta los adaptadores (composition root). No hay singletons ni estado global fuera de `presentation/`.

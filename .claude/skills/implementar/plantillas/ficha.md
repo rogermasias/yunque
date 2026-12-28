@@ -16,7 +16,8 @@ Texto literal de `requirements.md`:
 
 | Capa | Fichero | Nuevo o existente | Qué cambia |
 |---|---|---|---|
-| `domain` | `game/src/tfm_rpg/domain/….py` | Nuevo | … |
+| `domain` | `core/src/tfm_rpg_core/….py` | Nuevo | … |
+| `application` | `game/src/tfm_rpg/application/….py` | Nuevo | … |
 
 ## Interfaz
 

@@ -7,7 +7,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 1 | Guardar el plan en `plan/` como Fase 0 | Hecho (2026-12-17) | `rogermasias` |
 | 2 | Completar `plan/` (visión global y requisitos transversales) | En curso | `rogermasias` |
 | 3 | Git: repositorio, `.gitignore` y `.gitattributes` | Hecho (2026-12-23) | `rogermasias` |
-| 4 | uv y workspace | Pendiente | — |
+| 4 | uv y workspace | En curso | `rogermasias` |
 | 5 | Herramientas de calidad | Pendiente | — |
 | 6 | CI con GitHub Actions | Pendiente | — |
 | 7 | `docs/`: decisiones, arquitectura y bitácora | En curso | `rogermasias` |
@@ -35,17 +35,18 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Primer commit (`2303bc2`), hecho por el autor el 2026-12-23. La IA preparó el mensaje, como él pidió.
 - Sin remoto, por decisión del autor. La conexión con GitHub (tarea 6), cuando él lo pida.
 
-### 4. uv y workspace — Pendiente
+### 4. uv y workspace — En curso
+- [x] Carpetas de los tres paquetes, solo con su `README.md`: `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura). Decisión [0026](../../docs/decisiones/0026-paquete-core-compartido.md), pedida por el autor (2026-12-28).
 - [ ] Instalar uv (`winget install astral-sh.uv`), **previa confirmación**.
-- [ ] `pyproject.toml` raíz con el workspace y el paquete `game/` fijado a Python 3.12.
-- [ ] Dependencias: `pyxel`.
+- [ ] `pyproject.toml` raíz con el workspace y los paquetes `core/` y `game/`, fijados a Python 3.12. `core/` sin dependencias; `game/` depende de `core/`. `server/` entra en el workspace en su fase.
+- [ ] Dependencias de `game/`: `pyxel`.
 - [ ] Dependencias de desarrollo: `pytest`, `pytest-cov`, `ruff`, `mypy`, `import-linter`, `bandit`, `pip-audit`, `pre-commit`, `detect-secrets`.
 
 ### 5. Herramientas de calidad — Pendiente
 - [ ] ruff (lint y formato), con la regla de complejidad C901 y un máximo de 10 (decisión 0020).
 - [ ] mypy en modo `strict`.
-- [ ] pytest con cobertura de líneas y ramas: mínimo del 80 % global y del 100 % en `domain/` (decisión 0020).
-- [ ] import-linter: contrato de capas y contrato que prohíbe `pyxel` en domain/application.
+- [ ] pytest con cobertura de líneas y ramas: mínimo del 80 % global y del 100 % en el dominio, `core/` (decisiones 0020 y 0026).
+- [ ] import-linter: contrato de capas de `game/`; `core` sin imports de `game`, `server` ni librerías externas; `game` y `server` independientes entre sí; y `pyxel` prohibido en `core` y en `application` (decisión 0026).
 - [ ] `.pre-commit-config.yaml` con ruff, mypy, detect-secrets y los tests unitarios. La suite completa con cobertura, en el pre-push y en el CI (decisión 0020).
 
 ### 6. CI — Pendiente
@@ -62,6 +63,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0022 (OpenAPI como contrato y documentación de la API), aceptada el 2026-12-23. Se implementa en la fase del backend.
 - [x] Decisión 0023 (alojamiento del servidor: Railway, con un VPS como plan B), aceptada el 2026-12-24. Se implementa en la fase de despliegue.
 - [x] Decisiones 0024 (implementación en bucle: especificador, tester, generador y evaluador) y 0025 (carpeta `specs/`, que sustituye en parte a la 0007), aceptadas el 2026-12-28.
+- [x] Decisión 0026 (reglas del juego en el paquete compartido `core/`, que sustituye en parte a la 0004 y amplía la 0005), aceptada el 2026-12-28.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -83,6 +85,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Stack, mapa de carpetas y reglas de seguridad de la API ampliados con la decisión 0022: contrato OpenAPI (2026-12-23).
 - [x] Stack y reglas de seguridad del despliegue ampliados con la decisión 0023, y regla estable de coste mínimo pero realista (2026-12-24).
 - [x] Procedimiento (pasos 3, 4 y 6), mapa de carpetas (`specs/` y `.claude/agents/`), automatismos, matriz y tablas de skills y agentes, con las decisiones 0024 y 0025 (2026-12-28).
+- [x] "Arquitectura", mapa de carpetas (`core/`, `game/` y `server/`) y comandos, con la decisión 0026 (2026-12-28).
 
 ### 9. Skills y agentes — En curso
 - [x] De gestión: `estado`, `fase`, `spec`, `decision`, `bitacora`, `cierre`.
@@ -104,8 +107,8 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 
 ### 10. Esqueleto andante — Pendiente
 - [ ] Ventana Pyxel con un sprite que se mueve por una cuadrícula.
-- [ ] Lógica en `domain` y `application`; render e input en `presentation`; unión en `main.py`.
-- [ ] La lógica de `domain` y `application` se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `domain` (decisión 0020). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
+- [ ] Lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`.
+- [ ] La lógica del dominio y de `application` se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
 - [ ] Spec pequeña `specs/001-esqueleto-andante/`, para implementar esa lógica en bucle (decisión 0024). Es también la primera prueba real del bucle.
 
 ### 11. Cierre de la Fase 0 — Pendiente

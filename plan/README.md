@@ -44,7 +44,7 @@ El TDD tiene el mismo peso que la spec (decisión 0020). La spec dice **qué** d
 - **Ciclo rojo → verde → refactor.** El test se escribe antes que el código y se ve fallar por el motivo correcto. Después se escribe el código mínimo y, por último, se refactoriza con los tests en verde. También se aplica al código sin spec.
 - **Cada criterio EARS tiene al menos un test** que lo cita (`<funcionalidad> R<n>.<m>`). Al cerrar una funcionalidad se comprueba que no falta ninguno.
 - **Pirámide de tests:** unitarios en `domain` y `application`, con *fakes* de los puertos; integración en `infrastructure`; pocos E2E, para los flujos críticos; y tests negativos de seguridad.
-- **Cobertura:** 80 % de líneas y ramas, y 100 % en `domain/`.
+- **Cobertura:** 80 % de líneas y ramas, y 100 % en el dominio (`core/`, decisión 0026).
 - **Quality gates:** el pre-commit ejecuta lint, tipos, secretos y tests unitarios; el pre-push y el CI, la suite completa.
 - **Con IA:** la IA propone los tests a partir de los criterios y el autor los revisa. Nunca se modifica ni se debilita un test para que pase: si está mal, primero se corrige la spec.
 
@@ -80,6 +80,7 @@ Son ideas, no compromisos. Cada una se convertirá en una fase cuando llegue su 
 - Generación de contenido con IA en tiempo real: mundos, monstruos y más, con Genkit y la IA del propio jugador (BYOK) u Ollama en local, cubriendo OWASP GenAI LLM Top 10 2026. Va después del concepto del juego (decisiones 0015 y 0016).
 - Backend con FastAPI: cuentas, JWT, ranking, partidas en la nube y **repositorio de mundos** en PostgreSQL, con validación automática, moderación de un administrador y descarga al cliente (decisión 0017).
   - Todo a través de una **API REST pública y versionada** (`/api/v1`), abierta a otras aplicaciones con las mismas reglas y con cuenta obligatoria (decisión 0019).
+  - El servidor valida con las mismas reglas del juego que el cliente, las del paquete compartido `core/`, sin instalar Pyxel (decisión 0026).
   - El cliente se conecta y se desconecta.
   - Terceros con tokens personales; el juego, con un método de conexión propio que se decide en la spec y que se puede cambiar.
   - Contrato **OpenAPI** (decisión 0022): primero, un borrador en la spec; después, generado desde el código y comprobado con un test. Swagger solo en desarrollo y, para terceros, documentación estática.

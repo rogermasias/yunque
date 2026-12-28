@@ -16,7 +16,7 @@
 ## Dónde estamos
 
 - **Fase actual: Fase 0 – Cimientos**, en curso. El autor quiere quedarse en ella un tiempo e ir poco a poco.
-- **Existen la documentación, el método y un repositorio Git local** (rama `main`, con el primer commit, `2303bc2`, que hizo el autor el 2026-12-23, y **sin remoto**; tarea 3). Todavía **no hay** código, ni entorno uv, ni `pyproject.toml`.
+- **Existen la documentación, el método y un repositorio Git local** (rama `main`, con el primer commit, `2303bc2`, que hizo el autor el 2026-12-23, y **sin remoto**; tarea 3). Existen las carpetas de los tres paquetes, `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura), **solo con su README** (decisión 0026). Todavía **no hay** código, ni entorno uv, ni `pyproject.toml`.
 - **Autoría (decisión 0021):** todos los registros llevan el usuario de Git (`rogermasias`), que el hook muestra al empezar. Solo el nombre, nunca el email.
 - **Hecho:**
   - `plan/` (índice y Fase 0);
@@ -27,12 +27,12 @@
   - un índice con una línea por skill y por agente en `.claude/skills/README.md`;
   - `.claude/settings.json`, que de momento solo tiene el hook `SessionStart`: muestra el usuario de Git y carga este fichero (decisiones 0018 y 0021);
   - Git local (tarea 3): `git init -b main`, `.gitignore` y `.gitattributes`. Primer commit (`2303bc2`), hecho por el autor. Sin remoto;
-  - registro de decisiones: el resumen está en `DECISIONES.md` y el detalle en `docs/decisiones/` (0001 a 0025; todas aceptadas, salvo la 0007, que está sustituida en parte por la 0025). Las decisiones 0015 a 0017, la 0019, la 0022 y la 0023 son de fases futuras (ver "Ideas ya decididas para fases futuras"). La 0020 (TDD con IA, ligado al SDD) da al TDD el mismo peso que al SDD y se aplica desde las tareas 5 y 10. La 0021 añade el usuario de Git a todos los registros. La 0022 fija cómo se trabaja el contrato OpenAPI de la API, y la 0023, dónde se aloja el servidor. La 0024 implementa cada spec en bucle (especificador, tester, generador y evaluador), y la 0025 junta todas las specs en `specs/`, con su estado;
+  - registro de decisiones: el resumen está en `DECISIONES.md` y el detalle en `docs/decisiones/` (0001 a 0026; todas aceptadas, salvo dos sustituidas en parte: la 0004, por la 0026, y la 0007, por la 0025). Las decisiones 0015 a 0017, la 0019, la 0022 y la 0023 son de fases futuras (ver "Ideas ya decididas para fases futuras"). La 0020 (TDD con IA, ligado al SDD) da al TDD el mismo peso que al SDD y se aplica desde las tareas 5 y 10. La 0021 añade el usuario de Git a todos los registros. La 0022 fija cómo se trabaja el contrato OpenAPI de la API, y la 0023, dónde se aloja el servidor. La 0024 implementa cada spec en bucle (especificador, tester, generador y evaluador), y la 0025 junta todas las specs en `specs/`, con su estado. La 0026 pone las reglas del juego en un paquete compartido, `core/`, del que dependen `game/` y `server/`, para que el servidor valide con las mismas reglas sin instalar Pyxel;
   - bitácora con cinco entradas: la sesión 1 (2026-12-17), la sesión 2 (2026-12-21), la sesión 3 (2026-12-23), la sesión 4 (2026-12-24) y la sesión 5 (2026-12-28).
 - **Tareas de la Fase 0** (`plan/fase-00-cimientos/tareas.md`):
   - hechas: 1 (plan), 3 (Git local, 2026-12-23) y 8 (`CLAUDE.md`);
-  - en curso: 2 (completar `plan/`), 7 (`docs/`; falta la arquitectura) y 9 (skills y agentes; faltan los permisos de calidad en `.claude/settings.json`, que llegan con la tarea 5, y probar el bucle en la tarea 10);
-  - pendientes: 4 (uv), 5 (herramientas de calidad), 6 (CI), 10 (esqueleto andante) y 11 (cierre de fase).
+  - en curso: 2 (completar `plan/`), 4 (las carpetas `core/`, `game/` y `server/` ya existen; falta instalar uv, con confirmación, y crear el workspace), 7 (`docs/`; falta la arquitectura) y 9 (skills y agentes; faltan los permisos de calidad en `.claude/settings.json`, que llegan con la tarea 5, y probar el bucle en la tarea 10);
+  - pendientes: 5 (herramientas de calidad), 6 (CI), 10 (esqueleto andante) y 11 (cierre de fase).
 
 ## Siguiente paso recomendado
 
@@ -51,7 +51,7 @@ Propón estas opciones al autor, en este orden, y deja que elija:
 - Instalar uv con `winget install astral-sh.uv`: pendiente de confirmar.
 - Repositorio privado en GitHub, para conectar el Git local: pendiente, cuando el autor lo diga. `gh` no está instalado.
 - Excluir `.venv` y las cachés de la sincronización de Synology Drive: acción manual del autor, cuando exista el entorno.
-- Nombre del juego: el paquete se llama provisionalmente `tfm_rpg`.
+- Nombre del juego: los paquetes se llaman provisionalmente `tfm_rpg` (el juego), `tfm_rpg_core` (las reglas) y `tfm_rpg_server` (el servidor).
 - **Diseño del juego (RPG por turnos): aplazado** (decisión 0008). No propongas nada de diseño hasta que el autor abra su fase.
 
 ## Ideas ya decididas para fases futuras

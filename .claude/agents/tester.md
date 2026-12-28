@@ -38,7 +38,7 @@ Antes de empezar, lee `CLAUDE.md` (capas y convenciones) y la ficha. De la spec,
 3. Busca lo que los tests de la ficha no cubren: casos límite, entradas inválidas, errores y casos negativos de seguridad.
    - Escribe tests nuevos para esos casos.
    - Si un test nuevo falla, es un hallazgo para el generador, y el test se queda.
-4. Comprueba la cobertura del cambio: 100 % en `domain/` y al menos un 80 % de líneas y ramas en el resto.
+4. Comprueba la cobertura del cambio: 100 % en el dominio (`core/`, decisión 0026) y al menos un 80 % de líneas y ramas en el resto.
 
 ## Reglas
 
