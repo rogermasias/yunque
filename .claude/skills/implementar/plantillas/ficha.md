@@ -19,6 +19,8 @@ Texto literal de `requirements.md`:
 | `domain` | `core/src/yunque_core/….py` | Nuevo | … |
 | `application` | `game/src/yunque/application/….py` | Nuevo | … |
 
+Lo genérico y reutilizable (un componente de UI, una utilidad de E/S…) va en la `shared/` de su capa, y lo que ya existe en otro sitio y gana aquí su segundo uso se mueve allí (decisión 0032).
+
 ## Interfaz
 
 Firmas públicas que crea o usa la tarea, con sus tipos. Si son nuevas, el generador las crea sin lógica antes del rojo.

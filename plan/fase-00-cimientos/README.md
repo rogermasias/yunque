@@ -39,6 +39,7 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Evaluación | **Panel**: el evaluador funcional (Opus) siempre, y los de arquitectura (Sonnet) y seguridad (Opus) según el riesgo de la tarea. Un verificador (Opus) intenta refutar cada hallazgo, y solo los confirmados vuelven al generador, si se puede con un test de regresión en rojo. Al final de la spec, el panel completo (0031) |
 | Ramas | **Una rama por spec**, `spec/NNN-<funcionalidad>`, y una sola abierta a la vez. Claude hace un commit por tarea en la rama, sin coautor, y la sube a GitHub. El unificador comprueba la lista de integración, y el merge a `main` solo se hace cuando el autor dice "integra" (0030) |
 | Paquetes | **Tres paquetes en el workspace**: `core/` (las reglas del juego, en Python puro y sin dependencias), `game/` (el cliente Pyxel) y `server/` (el backend). Los dos últimos dependen de `core/` y no se importan entre sí, así que el servidor valida con las mismas reglas sin instalar Pyxel (0026) |
+| Código reutilizable | **Una carpeta `shared/` por capa**: los componentes de UI con Pyxel en `presentation/shared/`, las utilidades de E/S en `infrastructure/shared/`, lo común de los casos de uso en `application/shared/` y lo común del dominio en `core/.../shared/`. Va allí lo genérico, que no importa nada del resto de su capa, y lo específico pasa allí con su segundo uso. Lo comprueba import-linter (0032) |
 | Specs | **Carpeta `specs/` en la raíz**, con una carpeta numerada por spec (y sus fichas) y un índice con el estado de cada una: hechas, en curso, aplazadas o descartadas (0025) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
@@ -80,12 +81,16 @@ TFM/
 │   └── bitacora-ia/          ← registro de sesiones con IA (material para la memoria)
 ├── core/                     ← reglas del juego (domain), compartidas (paquete de uv, decisión 0026)
 │   ├── src/yunque_core/      ← reglas puras: sin dependencias, sin Pyxel ni E/S
+│   │   └── shared/           ← lo común a varios módulos del dominio (decisión 0032)
 │   └── tests/
 ├── game/                     ← cliente Pyxel (paquete de uv); depende de core
 │   ├── src/yunque/           ← nombre interno del juego (decisión 0028)
 │   │   ├── application/      ← casos de uso y puertos (typing.Protocol)
+│   │   │   └── shared/       ← lo común a varios casos de uso (decisión 0032)
 │   │   ├── infrastructure/   ← adaptadores: guardado, config/env y, más adelante, cliente HTTP
+│   │   │   └── shared/       ← rutas seguras, JSON validado… (decisión 0032)
 │   │   ├── presentation/     ← Pyxel: escenas, input, render
+│   │   │   └── shared/       ← componentes de UI: botón, panel, menú… (decisión 0032)
 │   │   └── main.py           ← composition root (inyección de dependencias)
 │   ├── assets/               ← .pyxres (sprites, mapas, sonido)
 │   └── tests/{unit,integration}/
@@ -99,7 +104,8 @@ Hoy, `core/`, `game/` y `server/` solo tienen su `README.md`. El resto llega con
 - `application` depende solo de `core`;
 - `infrastructure` y `presentation` dependen de `application` y de `core`;
 - `game` y `server` no se importan entre sí;
-- Pyxel solo puede aparecer en `presentation`, y el servidor nunca lo instala.
+- Pyxel solo puede aparecer en `presentation`, y el servidor nunca lo instala;
+- dentro de cada capa, `shared/` no importa nada del resto de su capa: el resto de la capa usa `shared/`, y no al revés (decisión 0032). Las carpetas `shared/` se crean cuando hay algo que poner.
 
 ## Tareas
 
@@ -148,7 +154,7 @@ Subagentes del bucle de `/implementar` (decisiones 0024, 0030 y 0031). Empiezan 
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0031 se tomaron en esta fase. Tres están sustituidas en parte:
+Las decisiones 0001 a 0032 se tomaron en esta fase. Tres están sustituidas en parte:
 - la 0004, por la 0026, que lleva el dominio a `core/`;
 - la 0007, por la 0025, que cambia dónde viven las specs;
 - la 0024, por la 0030, que añade la rama por spec, los commits del bucle y la integración, y por la 0031, que cambia el evaluador único por un panel.
@@ -167,7 +173,7 @@ La carpeta `.git` también se sincroniza. Si dos equipos trabajan a la vez sobre
 
 - [ ] `uv run pytest --cov` en verde, con cobertura ≥ 80 % de líneas y ramas y del 100 % en el dominio, `core/` (decisiones 0020 y 0026).
 - [ ] `ruff check`, `ruff format --check` y `mypy` sin errores.
-- [ ] `uv run lint-imports` en verde. Para comprobar que los contratos funcionan, importar `pyxel` a propósito en `core` o en `application` debe hacerlo fallar.
+- [ ] `uv run lint-imports` en verde. Para comprobar que los contratos funcionan, importar `pyxel` a propósito en `core` o en `application` debe hacerlo fallar, y también importar una escena desde `presentation/shared/` (decisión 0032).
 - [ ] `bandit` y `pip-audit` sin hallazgos.
 - [ ] `pre-commit run --all-files` en verde.
 - [ ] El proyecto se instala sin uv, con `venv` y `pip` desde `requirements-lock.txt`, y pasa los tests: lo comprueba un job del CI (decisión 0027).

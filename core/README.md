@@ -18,6 +18,7 @@ Paquete compartido con las **reglas del juego**: la capa `domain` de la Clean Ar
 - Sin `datetime.now()` ni `random` directos: el reloj y la aleatoriedad se inyectan, con semilla, para que todo sea reproducible y testeable.
 - No importa nada de `game/` ni de `server/`. Lo comprueba import-linter (tarea 5).
 - Cobertura del 100 % (decisión 0020).
+- Lo que comparten varios módulos del dominio (coordenadas, identificadores, rangos de valores…) va en `shared/`, que no importa nada del resto de `yunque_core` (decisión 0032). Solo lo genérico, y la carpeta se crea cuando haya algo que poner.
 
 ## Estructura prevista
 
@@ -25,5 +26,6 @@ Paquete compartido con las **reglas del juego**: la capa `domain` de la Clean Ar
 core/
 ├── pyproject.toml        ← miembro del workspace de uv (tarea 4)
 ├── src/yunque_core/      ← paquete yunque_core (nombre interno, decisión 0028)
+│   └── shared/           ← lo común a varios módulos del dominio (decisión 0032)
 └── tests/                ← tests unitarios
 ```

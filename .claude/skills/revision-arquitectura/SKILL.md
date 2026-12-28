@@ -26,6 +26,7 @@ Si existe la configuración de import-linter, ejecuta `uv run lint-imports` e in
 - [ ] `presentation/` solo convierte el input en casos de uso y el estado en dibujo. No decide reglas (daño, turnos, victoria…).
 - [ ] Solo `main.py` crea y conecta los adaptadores (composition root). No hay singletons ni estado global fuera de `presentation/`.
 - [ ] Los tests de `domain` y `application` no necesitan Pyxel ni ficheros reales.
+- [ ] Código reutilizable (decisión 0032): lo genérico está en la `shared/` de su capa, y cada `shared/` no importa nada del resto de su capa (ni escenas, ni casos de uso, ni adaptadores concretos). No hay en `shared/` código que solo use un sitio y dependa de él, ni módulos cajón de sastre (`utils.py`, `helpers.py`, `common.py`). Lo que ya se usa en dos sitios no está duplicado fuera de `shared/`.
 
 ## 3. Principios
 

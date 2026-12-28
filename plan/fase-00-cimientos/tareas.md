@@ -51,7 +51,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [ ] ruff (lint y formato), con la regla de complejidad C901 y un máximo de 10 (decisión 0020).
 - [ ] mypy en modo `strict`.
 - [ ] pytest con cobertura de líneas y ramas: mínimo del 80 % global y del 100 % en el dominio, `core/` (decisiones 0020 y 0026).
-- [ ] import-linter: contrato de capas de `game/`; `core` sin imports de `game`, `server` ni librerías externas; `game` y `server` independientes entre sí; y `pyxel` prohibido en `core` y en `application` (decisión 0026).
+- [ ] import-linter: contrato de capas de `game/`; `core` sin imports de `game`, `server` ni librerías externas; `game` y `server` independientes entre sí; y `pyxel` prohibido en `core` y en `application` (decisión 0026). Además, en cada capa, `shared/` sin imports del resto de su capa (decisión 0032).
 - [ ] `.pre-commit-config.yaml` con ruff, mypy, detect-secrets y los tests unitarios. La suite completa con cobertura, en el pre-push y en el CI (decisión 0020).
 - [ ] Hook `uv-export` en el pre-commit, que regenera `requirements-lock.txt` cada vez que cambia `uv.lock` (decisión 0027), **previa confirmación**.
 
@@ -78,6 +78,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0028 (nombre del juego: interno `yunque` y comercial Realmsmith), aceptada el 2026-12-28.
 - [x] Decisión 0029 (repositorio `yunque` en la cuenta `rogermasias`, licencia AGPL-3.0 y SHA-1) y `docs/entorno/git-y-github.md`, aceptada el 2026-12-28.
 - [x] Decisiones 0030 (una rama por spec, commits del bucle e integración con el unificador) y 0031 (panel de evaluación con verificador de hallazgos), que sustituyen en parte a la 0024, aceptadas el 2026-12-28.
+- [x] Decisión 0032 (código reutilizable en una carpeta `shared/` por capa), aceptada el 2026-12-28. Se aplica desde la tarea 10.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.

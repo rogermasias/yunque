@@ -20,7 +20,7 @@ Antes de empezar, lee las secciones "Arquitectura" y "Convenciones" de `CLAUDE.m
 
 1. La checklist de Clean Architecture (apartado 2) de `.claude/skills/revision-arquitectura/SKILL.md`.
 2. Los principios (apartado 3) de la misma skill: SOLID, DRY, KISS y YAGNI.
-3. Que cada fichero nuevo está en la capa y en la ruta que dice la ficha.
+3. Que cada fichero nuevo está en la capa y en la ruta que dice la ficha y, si es genérico y reutilizable, en la `shared/` de su capa (decisión 0032).
 
 ## Comprobaciones automáticas
 

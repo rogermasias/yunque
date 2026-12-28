@@ -14,11 +14,25 @@ El juego, **Realmsmith**: un RPG por turnos en pixel art, hecho con Pyxel (decis
 | `presentation/` | Pyxel: escenas, input y render. Sin reglas de juego |
 | `main.py` | El composition root: el único sitio que crea y conecta los adaptadores |
 
+## Código reutilizable: una `shared/` por capa (decisión 0032)
+
+| Carpeta | Qué contiene |
+|---|---|
+| `application/shared/` | Lo común a varios casos de uso: tipos de resultado, errores de aplicación y puertos que usan varios |
+| `infrastructure/shared/` | Utilidades comunes de los adaptadores: resolución de rutas segura (contra path traversal), lectura de JSON validado contra un esquema… |
+| `presentation/shared/` | Componentes de interfaz reutilizables, con Pyxel: botón, panel, menú, caja de texto, ventana de diálogo, cursor… |
+
+- Va a `shared/` lo **genérico**: lo que no sabe quién lo usa (no importa escenas, casos de uso ni adaptadores concretos) y recibe por parámetros lo que cambia (textos, posiciones, colores, acciones).
+- Lo que nace específico pasa a `shared/` cuando aparece su segundo uso, con un refactor y los tests en verde.
+- Los módulos se llaman por lo que hacen (`button.py`, `safe_paths.py`), nunca `utils.py`, `helpers.py` ni `common.py`.
+- Las carpetas se crean cuando hay algo que poner.
+
 ## Reglas
 
 - `pyxel` solo se importa en `presentation/` y en `main.py`.
 - El nombre comercial (Realmsmith) vive en una sola constante de `presentation/`, nunca en nombres de paquetes, módulos ni identificadores (decisión 0028).
 - No importa nada de `server/`: con el servidor solo habla por la API REST (decisión 0019).
+- En cada capa, `shared/` no importa nada del resto de su capa: el resto de la capa usa `shared/`, y no al revés (decisión 0032).
 - Lo comprueba import-linter (tarea 5).
 
 ## Estructura prevista
@@ -28,8 +42,11 @@ game/
 ├── pyproject.toml          ← miembro del workspace de uv; depende de core (tarea 4)
 ├── src/yunque/             ← paquete yunque (nombre interno, decisión 0028)
 │   ├── application/
+│   │   └── shared/         ← lo común a varios casos de uso (decisión 0032)
 │   ├── infrastructure/
+│   │   └── shared/         ← rutas seguras, JSON validado…
 │   ├── presentation/
+│   │   └── shared/         ← componentes de UI: botón, panel, menú…
 │   └── main.py
 ├── assets/                 ← recursos de Pyxel (.pyxres): sprites, mapas y sonido
 └── tests/{unit,integration}/

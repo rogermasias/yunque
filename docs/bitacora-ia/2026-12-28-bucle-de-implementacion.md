@@ -33,6 +33,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - una rama por spec, con el mismo nombre que la spec, para hacer en ella el bucle;
   - al final, un agente **unificador** que una la rama con `main` cuando todo esté validado;
   - después, varios evaluadores con roles, criterios o criticidades distintos, para tener varios puntos de vista y poder determinar si un bug es real, aunque se gasten más tokens.
+- **Bloque 9**, pedido por `rogermasias` antes de empezar la spec: que todo lo reutilizable en el código Python, de UI o de otros niveles, vaya en una carpeta `shared/`, para poder reutilizar componentes en varios puntos.
 
 ## Qué hizo la IA
 
@@ -121,6 +122,10 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - actualizó la plantilla de la ficha (sección "Evaluación" y veredictos del verificador), `/spec` y su plantilla `tasks.md`, `/coherencia`, `/cierre` y las dos revisiones;
   - actualizó `CLAUDE.md` (regla estable de los commits, automatismos, mapa de carpetas, procedimiento, "Confirmar antes de", convenciones y tablas), el plan, `specs/README.md`, `docs/entorno/git-y-github.md` (sección "Ramas de las specs") y `CONTINUIDAD.md`.
   - Los permisos de Git de `.claude/settings.json` quedan anotados en la tarea 9, para hacerlos con la confirmación del autor.
+- **Explicó el riesgo de una sola carpeta `shared/`** para todo: mezclaría los componentes de UI, que usan Pyxel, con utilidades que deben poder usar el dominio y los casos de uso, y Pyxel solo puede aparecer en `presentation/`. Además, una carpeta compartida sin criterio se convierte en un cajón de sastre. Preguntó dónde ponerla y qué meter en ella. El autor eligió:
+  - **una `shared/` por capa**: `core/.../shared/`, `application/shared/`, `infrastructure/shared/` y `presentation/shared/`, cada una con las reglas de su capa;
+  - **lo genérico**: lo que no sabe quién lo usa (no importa nada del resto de su capa) y recibe por parámetros lo que cambia. Lo específico pasa a `shared/` cuando aparece su segundo uso.
+- **Registró la decisión 0032** y la propagó: "Arquitectura" y "Mapa de carpetas" de `CLAUDE.md`, los README de `core/` y `game/`, el plan (tabla de decisiones, estructura, regla de dependencias, criterio de salida de `lint-imports` y el contrato de import-linter de la tarea 5), `/revision-arquitectura`, el `evaluador-arquitectura`, la plantilla de la ficha y `CONTINUIDAD.md`. Añadió dos reglas que el autor no había pedido, para evitar el cajón de sastre: nada de `utils.py` ni `helpers.py`, y las carpetas se crean cuando hay algo que poner.
 
 ## Decisiones tomadas
 
@@ -132,6 +137,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - [0029 — Repositorio en GitHub: cuenta `rogermasias`, licencia AGPL-3.0 y SHA-1](../decisiones/0029-repositorio-licencia-e-identidad.md). Aceptada.
 - [0030 — Una rama por spec, commits del bucle e integración con el unificador](../decisiones/0030-ramas-por-spec-e-integracion.md). Aceptada. Sustituye en parte a la [0024](../decisiones/0024-implementacion-en-bucle.md): los commits y el cierre de la funcionalidad.
 - [0031 — Panel de evaluación: evaluadores especialistas y verificador de hallazgos](../decisiones/0031-panel-de-evaluacion.md). Aceptada. Sustituye en parte a la 0024: el evaluador único.
+- [0032 — Código reutilizable en una carpeta `shared/` por capa](../decisiones/0032-carpetas-shared-por-capa.md). Aceptada. Completa la [0004](../decisiones/0004-clean-architecture.md) y la [0026](../decisiones/0026-paquete-core-compartido.md).
 
 ## Correcciones del autor
 
@@ -147,7 +153,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md`, `0026-paquete-core-compartido.md`, `0027-plan-de-salida-de-uv.md`, `0028-nombre-del-juego.md` y `0029-repositorio-licencia-e-identidad.md`;
   - `docs/entorno/sin-uv.md` y `docs/entorno/git-y-github.md`;
   - `README.md` y `LICENSE`, en la raíz;
-  - `docs/decisiones/0030-ramas-por-spec-e-integracion.md` y `0031-panel-de-evaluacion.md`;
+  - `docs/decisiones/0030-ramas-por-spec-e-integracion.md`, `0031-panel-de-evaluacion.md` y `0032-carpetas-shared-por-capa.md`;
   - `.claude/agents/tester.md`, `generador.md` y `evaluador.md`;
   - `.claude/agents/evaluador-arquitectura.md`, `evaluador-seguridad.md`, `verificador.md` y `unificador.md`;
   - `.claude/skills/implementar/plantillas/ficha.md`;
@@ -185,6 +191,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Una herramienta cómoda pero no estándar se acepta si la salida está probada, no solo escrita.** Un documento de pasos se queda desfasado sin que nadie lo note; un job del CI que los ejecuta, no.
 - **Un agente no debe poder dar por bueno su propio trabajo y publicarlo.** El paso que cambia la versión buena del proyecto lo decide una persona, con un informe objetivo delante. El control se pone también en los permisos, para que no dependa de que la IA se acuerde.
 - **Más revisores no es más verdad.** Varios agentes del mismo modelo comparten puntos ciegos, y un agente al que se le pide buscar fallos tiende a encontrarlos. Lo que separa un bug real de un falso positivo es una prueba: un test que falla.
+- **"Compartido" tiene que respetar las capas.** Una sola carpeta para todo lo reutilizable choca con la regla de que Pyxel solo vive en la presentación. Una `shared/` en cada capa da lo mismo al autor sin romper la arquitectura, y un criterio objetivo ("no importa nada del resto de su capa") lo puede comprobar una herramienta.
 - **Separar pronto lo que comparten el cliente y el servidor sale barato.** Hoy cuesta una carpeta y un README; hacerlo con código escrito obligaría a mover módulos y tests, y a rehacer los contratos de capas.
 
 ## Siguiente paso
