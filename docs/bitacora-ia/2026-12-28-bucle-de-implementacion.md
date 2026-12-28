@@ -23,6 +23,12 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - primero, dos preguntas: para qué hace falta instalar uv y si es mejor opción que `pip` y `venv`, que son más estándar;
   - después, dejar documentados los pasos para seguir si uv desapareciera: "no me gusta depender tanto de una herramienta que no es estándar, pero me parece buena opción a nivel de facilidad".
 - **Bloque 6**, pedido por `rogermasias`: poner nombre al juego, con un nombre interno y otro comercial. Propuso "RPGMakerworld" como comercial y pidió que el interno no lleve "TFM", para que el proyecto tenga continuidad.
+- **Bloque 7**, pedido por `rogermasias` mientras creaba el repositorio en GitHub:
+  - qué le parecía a la IA `yunque_project` como nombre del repositorio;
+  - qué licencia elegir;
+  - si convenía tener el repositorio en una cuenta personal y firmar los commits con otro correo;
+  - qué algoritmo de hash elegir;
+  - una descripción para el repositorio.
 
 ## Qué hizo la IA
 
@@ -82,6 +88,14 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 
   Las marcas registradas (TMview) no se pueden consultar de forma automática; quedan para el autor.
 - **El autor eligió Realmsmith** como nombre comercial y **`yunque`** como interno. La IA registró la decisión 0028, cambió `tfm_rpg` por `yunque` en todos los ficheros vivos (las decisiones aceptadas no se tocan) y añadió a `/coherencia` la búsqueda de restos de `tfm_rpg`.
+- **Respondió a las preguntas del repositorio:**
+  - `yunque`, sin "_project", para que coincida con el paquete;
+  - **AGPL-3.0** para el código, frente a MIT, GPL-3.0 o ninguna licencia. Es abierta, pero nadie puede cerrar el código ni ofrecerlo como servicio sin publicar sus cambios. Los recursos del juego y el nombre quedan fuera;
+  - **SHA-1**, porque el repositorio local ya lo usa y el remoto tiene que coincidir;
+  - crear el repositorio vacío, porque el repositorio local ya tiene historia y un commit creado por GitHub haría fallar el primer push.
+- **Planteó los riesgos de firmar con un correo y publicar en otra cuenta** (propiedad, continuidad y privacidad) y propuso la dirección privada de GitHub, corrigiendo los commits anteriores antes del primer push. El autor lo aceptó, pero cambió de idea antes de que la IA terminara de registrarlo (ver "Correcciones del autor").
+- **Registró la decisión 0029** y escribió los pasos en `docs/entorno/git-y-github.md`: crear el repositorio, la identidad de los commits y el primer push. Lo propagó a `CLAUDE.md` (mapa de carpetas y convenciones de commits y licencia), al plan (la tarea 6 pasa a "En curso") y a `CONTINUIDAD.md`.
+- **Propuso una descripción para el repositorio**, en español y en inglés, y unas etiquetas.
 
 ## Decisiones tomadas
 
@@ -90,24 +104,26 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - [0026 — Paquete compartido `core/` con las reglas del juego](../decisiones/0026-paquete-core-compartido.md). Aceptada. Sustituye en parte a la [0004](../decisiones/0004-clean-architecture.md): la capa `domain` pasa del cliente a `core/`.
 - [0027 — Plan de salida de uv: el proyecto también se instala con pip](../decisiones/0027-plan-de-salida-de-uv.md). Aceptada. Mantiene la [0005](../decisiones/0005-uv-monorepo.md) y la completa.
 - [0028 — Nombre del juego: interno `yunque` y comercial Realmsmith](../decisiones/0028-nombre-del-juego.md). Aceptada. Concreta los nombres de paquete que la 0026 dejó como provisionales.
+- [0029 — Repositorio en GitHub: cuenta `rogermasias`, licencia AGPL-3.0 y SHA-1](../decisiones/0029-repositorio-licencia-e-identidad.md). Aceptada.
 
 ## Correcciones del autor
 
 - **Un rol más al principio.** La primera propuesta empezaba por los tests. El autor añadió el especificador para que el desarrollo quede concretado antes de que actúe nadie. La IA propuso que fuera el agente principal y que dejara una ficha por tarea.
 - **Las specs, separadas y a la vista.** La IA había previsto guardar la ficha dentro de `tasks.md` y mantener las specs dentro de cada fase. El autor rechazó la primera versión de la decisión y pidió una carpeta `specs/` con cada spec bien separada. La IA vio que eso contradecía la 0007, aceptada, y preguntó cómo registrarlo antes de seguir.
+- **Una sola identidad para el TFM.** El autor aceptó primero la dirección privada de GitHub y la corrección de los commits anteriores. Mientras la IA lo registraba, decidió seguir con su cuenta y su correo de siempre, porque todo el TFM está registrado con ellos y quiere que el tribunal lo identifique sin dudas. Como la decisión 0029 todavía no estaba cerrada, la IA la ajustó en lugar de crear otra que la sustituyera, y dejó constancia del cambio en su contexto y en sus alternativas. Avisó también de que no hay que activar en GitHub el bloqueo de pushes que exponen el correo.
 
 ## Ficheros creados o modificados
 
 - Nuevos:
-  - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md`, `0026-paquete-core-compartido.md`, `0027-plan-de-salida-de-uv.md` y `0028-nombre-del-juego.md`;
-  - `docs/entorno/sin-uv.md`;
+  - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md`, `0026-paquete-core-compartido.md`, `0027-plan-de-salida-de-uv.md`, `0028-nombre-del-juego.md` y `0029-repositorio-licencia-e-identidad.md`;
+  - `docs/entorno/sin-uv.md` y `docs/entorno/git-y-github.md`;
   - `.claude/agents/tester.md`, `generador.md` y `evaluador.md`;
   - `.claude/skills/implementar/plantillas/ficha.md`;
   - `specs/README.md`;
   - `core/README.md`, `game/README.md` y `server/README.md`;
   - esta entrada.
 - `docs/decisiones/0004-clean-architecture.md` y `0007-plan-por-fases-abiertas.md`: solo el estado.
-- `DECISIONES.md`: la 0004, la 0007, de la 0024 a la 0028 y la leyenda de estados.
+- `DECISIONES.md`: la 0004, la 0007, de la 0024 a la 0029 y la leyenda de estados.
 - Nombre de los paquetes (`tfm_rpg` → `yunque`): `CLAUDE.md`, los README de `core/`, `game/` y `server/`, `docs/entorno/sin-uv.md`, la plantilla de la ficha, `/coherencia` y el plan.
 - `CLAUDE.md`:
   - "Reglas estables" (modo plan);
@@ -132,6 +148,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **El contexto limpio es una ventaja para revisar.** Un subagente que no ha visto el razonamiento del generador no hereda sus suposiciones. Por eso el tester y el evaluador reciben solo la ficha y el diff.
 - **Lo que se puede comprobar no se pide, se comprueba.** La regla de no tocar los tests se controla en el diff de cada vuelta, y el especificador deshace el cambio.
 - **Cuando el autor añade algo a mitad de turno, hay que parar y preguntar.** Las dos peticiones nuevas (el especificador y la carpeta `specs/`) cambiaban decisiones del diseño y una decisión aceptada.
+- **Lo que no se puede deshacer, se decide antes del primer push**: el algoritmo de hash, la licencia y la historia de los commits. Después, cambiarlos es caro o imposible.
 - **Un nombre se elige antes de que el código lo use.** Separar el nombre interno del comercial permite cambiar el segundo cuando haga falta, por una marca o por el diseño, sin tocar el código.
 - **Una herramienta cómoda pero no estándar se acepta si la salida está probada, no solo escrita.** Un documento de pasos se queda desfasado sin que nadie lo note; un job del CI que los ejecuta, no.
 - **Separar pronto lo que comparten el cliente y el servidor sale barato.** Hoy cuesta una carpeta y un README; hacerlo con código escrito obligaría a mover módulos y tests, y a rehacer los contratos de capas.

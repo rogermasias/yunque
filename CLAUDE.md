@@ -65,12 +65,12 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe, todavía sin specs |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
-| `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv: el plan de salida (`sin-uv.md`, decisión 0027) | Existe |
+| `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv (`sin-uv.md`, decisión 0027), y el repositorio de GitHub y la identidad de los commits (`git-y-github.md`, decisión 0029) | Existe |
 | `docs/` (resto) | `arquitectura/` y `seguridad/` | Se crean bajo demanda |
 | `.claude/skills/` | Skills del proyecto (gestión y desarrollo) con sus plantillas, y un índice de una línea por skill y por agente (`README.md`) | Existe |
 | `.claude/agents/` | Subagentes del bucle de implementación: `tester`, `generador` y `evaluador` (decisión 0024) | Existe |
 | `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Los permisos de calidad, con la tarea 5 | Existe |
-| `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits y todavía sin remoto (tarea 3) | Existe |
+| `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits. Remoto previsto: el repositorio privado `yunque` de la cuenta `rogermasias`, en GitHub (decisión 0029; tarea 6) | Existe |
 | `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026) | Solo el README; el código, con las tareas 4 y 10 |
 | `game/` | Cliente Pyxel: `src/yunque/`, `tests/`, `assets/`. Depende de `core/` | Solo el README; el código, con las tareas 4 y 10 |
 | `server/` | Backend FastAPI: API REST pública (decisión 0019), con su contrato `openapi.json` versionado (decisión 0022), y repositorio de mundos (PostgreSQL). Depende de `core/` | Solo el README; fase futura |
@@ -175,6 +175,8 @@ Es un registro **vivo** de las decisiones importantes del proyecto, en formato A
   - en las specs: "Aprobado por" en cada fichero.
 
   Nunca se registra el email.
+- **Commits (decisión 0029)**: se firman con el correo de la cuenta de GitHub del autor (`rogermasias`), el de la configuración global de Git. No se cambia ni se reescribe la historia. Ver `docs/entorno/git-y-github.md`.
+- **Licencia (decisión 0029)**: el código, con AGPL-3.0; los recursos del juego y el nombre Realmsmith, con todos los derechos reservados. Cada dependencia o recurso de terceros nuevo debe tener una licencia compatible.
 
 ## Seguridad (SSDLC)
 

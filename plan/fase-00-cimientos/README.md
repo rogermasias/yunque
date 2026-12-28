@@ -40,7 +40,8 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Specs | **Carpeta `specs/` en la raíz**, con una carpeta numerada por spec (y sus fichas) y un índice con el estado de cada una: hechas, en curso, aplazadas o descartadas (0025) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
-| Control de versiones | **Git local**, rama `main`, con el primer commit hecho por el autor (2026-12-23) y sin remoto. La conexión con GitHub, cuando el autor lo pida (tareas 3 y 6) |
+| Control de versiones | **Git local**, rama `main`, con el primer commit hecho por el autor (2026-12-23). Remoto: el repositorio **privado `yunque`** de la cuenta `rogermasias`, creado vacío y con SHA-1. Los commits siguen con el correo de esa cuenta (tareas 3 y 6; 0029) |
+| Licencia | **AGPL-3.0** para el código; los recursos del juego y el nombre Realmsmith, con todos los derechos reservados (0029) |
 | Nombre | **Realmsmith** (comercial, lo que ve el jugador) y **`yunque`** (interno, en los paquetes: `yunque`, `yunque_core` y `yunque_server`). No se mezclan: el comercial se puede cambiar sin tocar el código. Falta comprobar las marcas en TMview (0028) |
 | Género | RPG por turnos; el diseño va en una fase futura |
 | Ubicación | Todo dentro de la carpeta `TFM/` |
@@ -53,7 +54,8 @@ TFM/
 ├── CLAUDE.md                 ← contexto y reglas para el agente
 ├── CONTINUIDAD.md            ← punto de continuidad entre sesiones (/cierre)
 ├── DECISIONES.md             ← resumen de todas las decisiones
-├── README.md                 ← cómo instalar y ejecutar
+├── README.md                 ← qué es, cómo instalar y ejecutar, y la licencia de los recursos
+├── LICENSE                   ← AGPL-3.0, texto oficial (decisión 0029)
 ├── pyproject.toml            ← workspace de uv y configuración de las herramientas
 ├── uv.lock                   ← versiones exactas, para uv
 ├── requirements-lock.txt     ← las mismas, con hashes, para pip (exportado; decisión 0027)
@@ -72,7 +74,7 @@ TFM/
 │   ├── decisiones/           ← detalle de cada decisión (formato ADR)
 │   ├── arquitectura/         ← capas y diagramas (Mermaid)
 │   ├── seguridad/            ← modelo de amenazas y matriz OWASP
-│   ├── entorno/              ← instalar y ejecutar, también sin uv (plan de salida, decisión 0027)
+│   ├── entorno/              ← instalar y ejecutar sin uv (0027); Git y GitHub (0029)
 │   └── bitacora-ia/          ← registro de sesiones con IA (material para la memoria)
 ├── core/                     ← reglas del juego (domain), compartidas (paquete de uv, decisión 0026)
 │   ├── src/yunque_core/      ← reglas puras: sin dependencias, sin Pyxel ni E/S
@@ -106,7 +108,7 @@ Resumen. El detalle y el estado de cada tarea están en [tareas.md](tareas.md).
 3. Git: repositorio, `.gitignore` y `.gitattributes`.
 4. uv y workspace con Python 3.12 y dependencias.
 5. Herramientas de calidad: ruff, mypy, pytest-cov, import-linter, pre-commit.
-6. CI con GitHub Actions.
+6. Repositorio en GitHub y CI con GitHub Actions.
 7. `docs/`: registro de decisiones, arquitectura y bitácora de IA.
 8. `CLAUDE.md`.
 9. Skills y agentes del proyecto, y `.claude/settings.json`.
@@ -140,7 +142,7 @@ Subagentes del bucle de `/implementar` (decisión 0024). Empiezan con el context
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0028 se tomaron en esta fase. Dos están sustituidas en parte:
+Las decisiones 0001 a 0029 se tomaron en esta fase. Dos están sustituidas en parte:
 - la 0004, por la 0026, que lleva el dominio a `core/`;
 - la 0007, por la 0025, que cambia dónde viven las specs.
 

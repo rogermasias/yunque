@@ -9,7 +9,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 3 | Git: repositorio, `.gitignore` y `.gitattributes` | Hecho (2026-12-23) | `rogermasias` |
 | 4 | uv y workspace | En curso | `rogermasias` |
 | 5 | Herramientas de calidad | Pendiente | — |
-| 6 | CI con GitHub Actions | Pendiente | — |
+| 6 | Repositorio en GitHub y CI con GitHub Actions | En curso | `rogermasias` |
 | 7 | `docs/`: decisiones, arquitectura y bitácora | En curso | `rogermasias` |
 | 8 | `CLAUDE.md` | Hecho (2026-12-17) | `rogermasias` |
 | 9 | Skills y agentes del proyecto | En curso | `rogermasias` |
@@ -33,7 +33,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] `.gitignore`: `.venv`, `__pycache__`, `.env` (salvo `.env.example`), cachés, cobertura, `.claude/settings.local.json`, ficheros de Synology y del sistema operativo.
 - [x] `.gitattributes`: LF en el repositorio, CRLF para los scripts de Windows y binarios para los recursos de Pyxel.
 - [x] Primer commit (`2303bc2`), hecho por el autor el 2026-12-23. La IA preparó el mensaje, como él pidió.
-- Sin remoto, por decisión del autor. La conexión con GitHub (tarea 6), cuando él lo pida.
+- Sin remoto hasta el 2026-12-28. La conexión con GitHub va en la tarea 6 (decisión 0029).
 
 ### 4. uv y workspace — En curso
 - [x] Carpetas de los tres paquetes, solo con su `README.md`: `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura). Decisión [0026](../../docs/decisiones/0026-paquete-core-compartido.md), pedida por el autor (2026-12-28).
@@ -55,10 +55,12 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [ ] `.pre-commit-config.yaml` con ruff, mypy, detect-secrets y los tests unitarios. La suite completa con cobertura, en el pre-push y en el CI (decisión 0020).
 - [ ] Hook `uv-export` en el pre-commit, que regenera `requirements-lock.txt` cada vez que cambia `uv.lock` (decisión 0027), **previa confirmación**.
 
-### 6. CI — Pendiente
+### 6. Repositorio en GitHub y CI — En curso
+- [x] Repositorio, licencia e identidad de los commits, pedido por el autor: decisión [0029](../../docs/decisiones/0029-repositorio-licencia-e-identidad.md) y los pasos en [docs/entorno/git-y-github.md](../../docs/entorno/git-y-github.md) (2026-12-28).
+- [ ] `LICENSE` con el texto oficial de la AGPL-3.0 y un `README.md` en la raíz que diga qué es Realmsmith, cómo instalarlo y que los recursos y el nombre quedan fuera de la licencia, **previa confirmación**.
+- [ ] Repositorio privado `yunque` en la cuenta `rogermasias`, vacío y con SHA-1; remoto `origin` y primer push. Lo hace el autor.
 - [ ] `.github/workflows/ci.yml` con el quality gate, bandit y pip-audit.
 - [ ] Job "sin uv" en el CI: Python 3.12, `venv`, `pip install --require-hashes -r requirements-lock.txt`, los paquetes locales en modo editable y los tests, como en `docs/entorno/sin-uv.md` (decisión 0027).
-- [ ] (Opcional, **previa confirmación**) Repositorio privado en GitHub. `gh` no está instalado.
 
 ### 7. `docs/` — En curso
 - [x] Registro de decisiones `docs/decisiones/` con su resumen y las decisiones 0001 a 0014 (sesión 1, 2026-12-17).
@@ -73,6 +75,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0026 (reglas del juego en el paquete compartido `core/`, que sustituye en parte a la 0004 y amplía la 0005), aceptada el 2026-12-28.
 - [x] Decisión 0027 (plan de salida de uv: el proyecto también se instala con pip) y `docs/entorno/sin-uv.md`, aceptada el 2026-12-28.
 - [x] Decisión 0028 (nombre del juego: interno `yunque` y comercial Realmsmith), aceptada el 2026-12-28.
+- [x] Decisión 0029 (repositorio `yunque` en la cuenta `rogermasias`, licencia AGPL-3.0 y SHA-1) y `docs/entorno/git-y-github.md`, aceptada el 2026-12-28.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
