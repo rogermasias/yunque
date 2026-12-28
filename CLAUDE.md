@@ -13,7 +13,7 @@ Este fichero tiene las **reglas estables** y se carga siempre, también después
 
 ## Reglas estables
 
-- **Modo plan:** aunque esté activo, edita directamente los `.md` de documentación (`plan/`, `docs/`, `CLAUDE.md`, `CONTINUIDAD.md`, `DECISIONES.md`, `.claude/skills/`). El autor aprueba cada fichero en la ventana de permisos. **No llames a ExitPlanMode**: el autor lo rechaza siempre. Usa AskUserQuestion solo para dudas reales.
+- **Modo plan:** aunque esté activo, edita directamente los `.md` de documentación (`plan/`, `specs/`, `docs/`, `CLAUDE.md`, `CONTINUIDAD.md`, `DECISIONES.md`, `.claude/skills/`, `.claude/agents/`). El autor aprueba cada fichero en la ventana de permisos. **No llames a ExitPlanMode**: el autor lo rechaza siempre. Usa AskUserQuestion solo para dudas reales.
 - **Sin visto bueno explícito del autor, no se hace:** código de producto, `git init`, instalaciones, acciones fuera de esta carpeta ni commits (ver "Confirmar antes de").
 - El **diseño del juego** (historia, combate, personajes, qué contiene un mundo…) **no se toca** hasta que el autor abra su fase (decisión 0008). Si surge una idea, se anota y se sigue.
 - **Ideas para fases futuras:** se registran como decisión, con sus controles de seguridad, pero **no se implementan** ni cambian el alcance de la fase actual.
@@ -31,7 +31,7 @@ Este fichero tiene las **reglas estables** y se carga siempre, también después
 | Se toma, confirma, cambia o descarta una decisión | `/decision`, que incluye la propagación (matriz de abajo), la bitácora y `/coherencia` |
 | Se cierra un **bloque de trabajo**: una o varias decisiones, una tarea, una spec aprobada o un cambio de método | Actualiza `tareas.md`, añade el bloque a la bitácora del día (`/bitacora`) y actualiza "Dónde estamos" en `CONTINUIDAD.md` |
 | Se añade una tecnología o una dependencia | Stack de este fichero **y la norma de seguridad que la acompaña**. Es una decisión, y si es una instalación, se confirma antes |
-| Se crea o cambia una skill | Tabla de skills de este fichero, la del README de la fase, el índice `.claude/skills/README.md` y el recuento de `CONTINUIDAD.md` |
+| Se crea o cambia una skill o un agente | Tablas de skills y de agentes de este fichero, las del README de la fase, el índice `.claude/skills/README.md` y el recuento de `CONTINUIDAD.md` |
 | El autor expresa una preferencia permanente | "Reglas estables" de este fichero y "Cómo trabaja el autor" de `CONTINUIDAD.md` |
 | Termina cualquier cambio de documentación | `/coherencia` y corrige lo que salga |
 | Termina un requisito de código (fases con código) | Quality gate, `/revision-arquitectura` y `/revision-seguridad` |
@@ -50,7 +50,8 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | … de arquitectura o de carpetas | Además: "Arquitectura" y "Mapa de carpetas" de este fichero y `docs/arquitectura/` (cuando exista) |
 | … de proceso | Además: "Procedimiento de trabajo" y "Automatismos" de este fichero y las skills afectadas |
 | Estado de una tarea | `tareas.md` (tabla y detalle) y "Dónde estamos" de `CONTINUIDAD.md` |
-| Skill nueva o modificada | La tabla de skills de este fichero, la del README de la fase, el índice `.claude/skills/README.md` y el recuento de `CONTINUIDAD.md` |
+| Spec nueva o cambio de estado | `specs/README.md`, la fila "Spec NNN" del `tareas.md` de la fase y "Dónde estamos" de `CONTINUIDAD.md` |
+| Skill o agente nuevo o modificado | Las tablas de skills y de agentes de este fichero, las del README de la fase, el índice `.claude/skills/README.md` y el recuento de `CONTINUIDAD.md` |
 | Nombre canónico de una norma o un término | Todos los `.md`, salvo decisiones aceptadas anteriores y entradas antiguas de la bitácora |
 | Preferencia del autor | "Reglas estables" (si es permanente), `CONTINUIDAD.md` y la memoria del asistente |
 
@@ -60,11 +61,13 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 |---|---|---|
 | `CONTINUIDAD.md` | **Estado y punto de continuidad entre sesiones** (lo carga el hook; se actualiza por bloques y con `/cierre`) | Existe |
 | `DECISIONES.md` | **Resumen de todas las decisiones** (qué y por qué) | Existe |
-| `plan/` | Qué y cuándo: fases, specs SDD (`specs/<funcionalidad>/`), tareas | Existe |
+| `plan/` | Qué y cuándo: fases y tareas | Existe |
+| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe, todavía sin specs |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
 | `docs/` (resto) | `arquitectura/` y `seguridad/` | Se crean bajo demanda |
-| `.claude/skills/` | Skills del proyecto (gestión y desarrollo) con sus plantillas, y un índice de una línea por skill (`README.md`) | Existe |
+| `.claude/skills/` | Skills del proyecto (gestión y desarrollo) con sus plantillas, y un índice de una línea por skill y por agente (`README.md`) | Existe |
+| `.claude/agents/` | Subagentes del bucle de implementación: `tester`, `generador` y `evaluador` (decisión 0024) | Existe |
 | `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Los permisos de calidad, con la tarea 5 | Existe |
 | `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits y todavía sin remoto (tarea 3) | Existe |
 | `game/` | Cliente Pyxel: `src/tfm_rpg/`, `tests/`, `assets/` | Fase 0, tarea 4 |
@@ -100,20 +103,26 @@ Principios: SOLID, DRY, KISS, YAGNI. Composición antes que herencia. Sin single
 1. **Arranque**: ver "Al empezar cada sesión".
 2. **Todo sale del plan**: cada trabajo corresponde a una tarea de la fase actual. Si aparece algo nuevo, primero se añade a `tareas.md` (o se crea su spec) y después se hace.
 3. **SDD spec-anchored, en el formato del máster (estilo Kiro): sin spec no hay código de producto.**
-   - `/spec` crea `specs/<funcionalidad>/` con tres ficheros, en este orden y con la aprobación del autor en cada paso:
+   - `/spec`, en modo plan, crea `specs/NNN-<funcionalidad>/` (decisión 0025) con tres ficheros, en este orden y con la aprobación del autor en cada paso:
      - `requirements.md`: actores, glosario, puntos de duda y criterios **EARS** ("CUANDO…, EL Sistema DEBERÁ…");
      - `design.md`;
      - `tasks.md`.
-   - Después, `/implementar`.
+   - Cada spec tiene su fila y su estado en `specs/README.md`: `Borrador`, `Aprobada`, `En curso`, `Implementada`, `Aplazada` o `Descartada`.
+   - Después, fuera del modo plan, `/implementar` (paso 4).
    - La spec acompaña al código toda su vida: si cambia el comportamiento, **primero se actualiza la spec**.
-   - Las tareas de infraestructura de la Fase 0 no necesitan spec; se citan por su número de tarea.
+   - Las tareas de infraestructura de la Fase 0 sin lógica no necesitan spec; se citan por su número de tarea. Si tienen lógica, como el esqueleto andante, llevan una spec pequeña para usar el bucle (decisión 0024).
 4. **TDD con IA, ligado al SDD (decisión 0020)**: el mismo peso que la spec.
    - Ciclo rojo → verde → refactor: el test se escribe antes que el código y se ve fallar por el motivo correcto; después, el código mínimo; después, el refactor con los tests en verde. También en el código sin spec.
+   - **En bucle (decisión 0024)**, dirigido por `/implementar`. Por cada tarea:
+     - el agente principal hace de **especificador** y escribe la ficha de la tarea (`fichas/tarea-NN.md`);
+     - el `tester` (Sonnet) escribe los tests en rojo, el `generador` (Sonnet) escribe el código mínimo y refactoriza, el `tester` verifica y el `evaluador` (Opus) revisa;
+     - los hallazgos vuelven al generador. El tester y el evaluador solo revisan el último cambio, pero pytest y el quality gate se ejecutan enteros;
+     - como máximo, tres vueltas de corrección por tarea; después, decide el autor.
    - Cada criterio EARS tiene al menos un test, que lo cita en su docstring (`<funcionalidad> R<n>.<m>`).
    - Pirámide de tests: unitarios en `domain` y `application`, con *fakes* de los puertos; integración en `infrastructure`; pocos E2E; tests negativos de seguridad.
    - **Nunca se modifica, borra, salta ni debilita un test para que pase.** Si el test está mal, primero se corrige la spec, con el autor.
 5. **Quality gate** antes de dar algo por hecho (ver Comandos). Sin quality gate en verde no hay "Hecho".
-6. **Revisiones**: `/revision-arquitectura` y `/revision-seguridad` al terminar un requisito relevante y siempre antes de cerrar una fase.
+6. **Revisiones**: `/revision-arquitectura` y `/revision-seguridad` al terminar un requisito relevante y siempre antes de cerrar una fase. Son revisiones completas; el evaluador del bucle solo revisa el diff de cada vuelta.
 7. **Documentación al día, por bloques**: decisiones con `/decision`, bitácora por bloques y `/coherencia` (ver "Automatismos" y "Matriz de propagación").
 8. **Cierre de sesión**: `/cierre`. Remata `tareas.md`, las specs, las decisiones, la bitácora y `CONTINUIDAD.md`, y termina con `/coherencia`.
 9. **Fases**: solo el autor decide abrir o cerrar una fase (`/fase`). No se salta de fase ni se adelanta trabajo de fases futuras.
@@ -136,7 +145,7 @@ Es un registro **vivo** de las decisiones importantes del proyecto, en formato A
   - `Aceptada`: la ha tomado o confirmado el autor.
   - `Propuesta`: la propone la IA y espera la confirmación del autor. Mientras está así, se puede ampliar.
   - `Rechazada`: también se registra, porque el porqué de no hacer algo también sirve.
-  - `Sustituida por NNNN`.
+  - `Sustituida por NNNN`, o `Sustituida en parte por NNNN` si la nueva solo cambia una parte y el resto sigue vigente.
 - **Nunca se reescribe** una decisión aceptada. Si cambia, se crea una nueva que la sustituye. Solo se admite cambiar el nombre de una norma o un término, si el autor lo aprueba.
 - **Antes de proponer** algo, consulta el índice: no contradigas decisiones aceptadas sin decirlo.
 
@@ -214,14 +223,24 @@ uv run pre-commit run --all-files          # quality gate local: lint, tipos, se
 |---|---|
 | `/estado` | Resumen del plan: qué está hecho, qué está en curso, qué sigue y qué bloquea |
 | `/fase` | Abrir, actualizar o cerrar una fase (solo a petición del autor) |
-| `/spec` | Crear o actualizar la spec SDD de una funcionalidad: `requirements.md` (EARS), `design.md` y `tasks.md` |
-| `/implementar` | Implementar una funcionalidad o tarea: spec → TDD → quality gate → actualizar el plan |
+| `/spec` | Crear o actualizar la spec SDD de una funcionalidad en `specs/NNN-<funcionalidad>/`: `requirements.md` (EARS), `design.md` y `tasks.md`, y su fila en `specs/README.md` |
+| `/implementar` | Implementar una spec en bucle (decisión 0024): ficha de cada tarea → tester, generador y evaluador → quality gate → plan al día |
 | `/revision-arquitectura` | Revisión de Clean Architecture y SOLID |
 | `/revision-seguridad` | Revisión OWASP (Top 10 2025, API 2023 y GenAI LLM 2026) con bandit, pip-audit y detect-secrets |
 | `/decision` | Registrar una decisión en `docs/decisiones/` y propagarla según la matriz |
 | `/bitacora` | Registrar en la bitácora, por bloques, el trabajo con IA (material para la memoria del TFM) |
-| `/coherencia` | Comprobar que la documentación es coherente y está al día (enlaces, rangos, estados, nombres, sesión del día) |
+| `/coherencia` | Comprobar que la documentación es coherente y está al día (enlaces, rangos, estados, skills y agentes, specs, nombres, sesión del día) |
 | `/cierre` | Cerrar la sesión: plan, decisiones, bitácora, `CONTINUIDAD.md` y `/coherencia` |
+
+## Agentes del proyecto
+
+Subagentes de `.claude/agents/` (decisión 0024). Solo los lanza `/implementar`, empiezan con el contexto limpio y solo revisan el último cambio.
+
+| Agente | Modelo | Para qué |
+|---|---|---|
+| `tester` | Sonnet | Escribir los tests en rojo de la ficha y verificar el cambio del generador: suite entera, casos límite y casos negativos |
+| `generador` | Sonnet | Crear la interfaz, escribir el código mínimo hasta el verde, refactorizar y corregir solo los hallazgos que recibe. Nunca toca los tests |
+| `evaluador` | Opus | Revisar el diff de la vuelta contra la ficha y la spec: tests, capas, SOLID, seguridad y calidad. Solo lee; no corrige |
 
 ## Entorno
 

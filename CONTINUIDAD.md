@@ -3,7 +3,7 @@
 > **Punto de entrada para retomar el trabajo en una sesión nueva.**
 > El hook `SessionStart` (`.claude/settings.json`) lo carga solo al empezar, al retomar y después de cada resumen automático.
 > Se actualiza al cerrar cada bloque de trabajo y, al final de la sesión, con `/cierre` (decisión 0018).
-> **Última actualización:** 2026-12-24 (sesión 4).
+> **Última actualización:** 2026-12-28 (sesión 5).
 
 ## Cómo retomar (instrucciones para Claude)
 
@@ -20,15 +20,18 @@
 - **Autoría (decisión 0021):** todos los registros llevan el usuario de Git (`rogermasias`), que el hook muestra al empezar. Solo el nombre, nunca el email.
 - **Hecho:**
   - `plan/` (índice y Fase 0);
+  - `specs/` en la raíz, con su índice `specs/README.md` y todavía sin specs (decisión 0025);
   - `CLAUDE.md`, con "Reglas estables", "Automatismos" y "Matriz de propagación" (decisión 0018);
-  - 10 skills en `.claude/skills/`: `estado`, `fase`, `spec`, `implementar`, `revision-arquitectura`, `revision-seguridad`, `decision`, `bitacora`, `coherencia`, `cierre`. Hay un índice con una línea por skill en `.claude/skills/README.md`;
+  - 10 skills en `.claude/skills/`: `estado`, `fase`, `spec`, `implementar`, `revision-arquitectura`, `revision-seguridad`, `decision`, `bitacora`, `coherencia`, `cierre`;
+  - 3 agentes en `.claude/agents/` para el bucle de `/implementar` (decisión 0024): `tester` y `generador`, con Sonnet, y `evaluador`, con Opus. Claude Code ya los reconoce, pero el bucle todavía no se ha probado;
+  - un índice con una línea por skill y por agente en `.claude/skills/README.md`;
   - `.claude/settings.json`, que de momento solo tiene el hook `SessionStart`: muestra el usuario de Git y carga este fichero (decisiones 0018 y 0021);
   - Git local (tarea 3): `git init -b main`, `.gitignore` y `.gitattributes`. Primer commit (`2303bc2`), hecho por el autor. Sin remoto;
-  - registro de decisiones: el resumen está en `DECISIONES.md` y el detalle en `docs/decisiones/` (0001 a 0023, todas aceptadas). Las decisiones 0015 a 0017, la 0019, la 0022 y la 0023 son de fases futuras (ver "Ideas ya decididas para fases futuras"). La 0020 (TDD con IA, ligado al SDD) da al TDD el mismo peso que al SDD y se aplica desde las tareas 5 y 10. La 0021 añade el usuario de Git a todos los registros. La 0022 fija cómo se trabaja el contrato OpenAPI de la API, y la 0023, dónde se aloja el servidor;
-  - bitácora con cuatro entradas: la sesión 1 (2026-12-17), la sesión 2 (2026-12-21), la sesión 3 (2026-12-23) y la sesión 4 (2026-12-24).
+  - registro de decisiones: el resumen está en `DECISIONES.md` y el detalle en `docs/decisiones/` (0001 a 0025; todas aceptadas, salvo la 0007, que está sustituida en parte por la 0025). Las decisiones 0015 a 0017, la 0019, la 0022 y la 0023 son de fases futuras (ver "Ideas ya decididas para fases futuras"). La 0020 (TDD con IA, ligado al SDD) da al TDD el mismo peso que al SDD y se aplica desde las tareas 5 y 10. La 0021 añade el usuario de Git a todos los registros. La 0022 fija cómo se trabaja el contrato OpenAPI de la API, y la 0023, dónde se aloja el servidor. La 0024 implementa cada spec en bucle (especificador, tester, generador y evaluador), y la 0025 junta todas las specs en `specs/`, con su estado;
+  - bitácora con cinco entradas: la sesión 1 (2026-12-17), la sesión 2 (2026-12-21), la sesión 3 (2026-12-23), la sesión 4 (2026-12-24) y la sesión 5 (2026-12-28).
 - **Tareas de la Fase 0** (`plan/fase-00-cimientos/tareas.md`):
   - hechas: 1 (plan), 3 (Git local, 2026-12-23) y 8 (`CLAUDE.md`);
-  - en curso: 2 (completar `plan/`), 7 (`docs/`; falta la arquitectura) y 9 (skills; faltan los permisos de calidad en `.claude/settings.json`, que llegan con la tarea 5);
+  - en curso: 2 (completar `plan/`), 7 (`docs/`; falta la arquitectura) y 9 (skills y agentes; faltan los permisos de calidad en `.claude/settings.json`, que llegan con la tarea 5, y probar el bucle en la tarea 10);
   - pendientes: 4 (uv), 5 (herramientas de calidad), 6 (CI), 10 (esqueleto andante) y 11 (cierre de fase).
 
 ## Siguiente paso recomendado
@@ -40,7 +43,7 @@ Propón estas opciones al autor, en este orden, y deja que elija:
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).
 2. **Tarea 7**: `docs/arquitectura/README.md`, con el diagrama de capas en Mermaid.
 3. **Tareas 4 a 6** (uv, herramientas, CI): **solo cuando el autor diga que empieza la parte técnica**. Instalar uv necesita su confirmación. La tarea 3 (Git local) ya está hecha, con el primer commit; GitHub, cuando el autor lo pida.
-4. **Tarea 10**: esqueleto andante con Pyxel, después de las tareas 4 y 5.
+4. **Tarea 10**: esqueleto andante con Pyxel, después de las tareas 4 y 5. Primero, su spec pequeña (`specs/001-esqueleto-andante/`, en modo plan); después, la primera prueba real del bucle de `/implementar` (decisión 0024), fuera del modo plan.
 
 ## Pendiente de respuesta del autor
 
@@ -90,7 +93,7 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
 ## Cómo trabaja el autor
 
 - Habla en español y quiere avanzar poco a poco, con entregables concretos guardados en la carpeta.
-- **Aunque esté activo el modo plan**, el autor quiere que edites directamente los `.md` de `plan/`, `docs/`, `CLAUDE.md`, `CONTINUIDAD.md`, `DECISIONES.md` y `.claude/skills/`. Él aprueba cada fichero en la ventana de permisos. **No llames a ExitPlanMode**: lo rechaza siempre (cuatro veces o más en la sesión 1 y tres en la 2). El 2026-12-21 lo dijo así: "tienes permiso para modificar los md para reflejar todas las decisiones […] pero de momento no vamos a implementar nada". Desde la decisión 0018, esta regla también está en "Reglas estables" de `CLAUDE.md`, para que no se pierda tras un resumen automático.
+- **Aunque esté activo el modo plan**, el autor quiere que edites directamente los `.md` de `plan/`, `specs/`, `docs/`, `CLAUDE.md`, `CONTINUIDAD.md`, `DECISIONES.md`, `.claude/skills/` y `.claude/agents/`. Él aprueba cada fichero en la ventana de permisos. **No llames a ExitPlanMode**: lo rechaza siempre (cuatro veces o más en la sesión 1 y tres en la 2). El 2026-12-21 lo dijo así: "tienes permiso para modificar los md para reflejar todas las decisiones […] pero de momento no vamos a implementar nada". Desde la decisión 0018, esta regla también está en "Reglas estables" de `CLAUDE.md`, para que no se pierda tras un resumen automático.
 - **No quiere tener que pedir que se actualice la documentación.** Hay que seguir los "Automatismos" y la "Matriz de propagación" de `CLAUDE.md` sin esperar a que lo diga.
 - Lo que no se hace sin su visto bueno explícito: código, instalaciones, acciones fuera de la carpeta, commits, remotos y `push`. El `git init` lo aprobó el 2026-12-23.
 - **Los commits los hace él.** Para el primero (2026-12-23) pidió que la IA le preparara el mensaje, sin hacer el commit y sin la línea de coautor. Antes de cada commit, revisa con `git status` que no entra nada que se deba ignorar.
@@ -98,6 +101,7 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
 - Valora que se le expliquen las opciones con una recomendación y que se le pregunte en lugar de suponer.
 - **Coste mínimo, pero realista** (2026-12-24): es un TFM y no puede gastar mucho, pero quiere que el despliegue sea lo más real posible. Ante cualquier servicio externo, di el coste mensual y prioriza lo gratuito o muy barato que no se duerma, no caduque ni pueda desaparecer sin aviso.
 - **Cada decisión se justifica por sí misma** (2026-12-24). El material de referencia se revisa y sirve para alinearse, pero ningún registro lo cita como motivo ni enlaza sus ficheros. Lo escrito antes de esa fecha no se toca. Las rutas al material están en la memoria del asistente, fuera del repositorio.
+- **Quiere roles separados y specs muy ordenadas** (sesión 5, decisiones 0024 y 0025): implementa en bucle, con un especificador al principio y el trabajo voluminoso con Sonnet, y quiere ver de un vistazo qué specs se han hecho y cuáles no. Suele afinar la petición a mitad de turno: si llega una indicación nueva, intégrala y pregunta antes de seguir escribiendo.
 - **Va trayendo ideas para fases futuras** (sesión 2: la IA generativa y las dos bases de datos; sesión 3: la API REST pública y su contrato OpenAPI; sesión 4: el alojamiento del servidor). Hay que registrarlas como decisiones con sus controles de seguridad, sin implementarlas ni entrar en el diseño del juego. Si la idea es ambigua, pregunta primero con opciones.
 
 ## Contexto que no está en otros ficheros
@@ -130,3 +134,4 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
 | 1 | 2026-12-17 | `rogermasias` | Arranque del TFM: plan por fases (Fase 0), `CLAUDE.md`, skills, registro de decisiones 0001 a 0014, SDD con el formato del máster y SSDLC, punto de continuidad | [entrada](docs/bitacora-ia/2026-12-17-arranque-fase-0.md) |
 | 2 | 2026-12-21 | `rogermasias` | Ideas para fases futuras, registradas sin implementar: generación con IA con Genkit y BYOK u Ollama (0015, 0016), dos bases de datos (SQLite local y repositorio PostgreSQL con moderación, 0017) y OWASP GenAI LLM Top 10 2026 en `CLAUDE.md` y en las skills. Automatismos de documentación (0018): `CLAUDE.md` reorganizado, hook `SessionStart`, bitácora por bloques y skill `/coherencia` | [entrada](docs/bitacora-ia/2026-12-21-ia-generativa-y-bases-de-datos.md) |
 | 3 | 2026-12-23 | `rogermasias` | Idea para una fase futura, registrada sin implementar: API REST pública en el servidor (0019). El cliente se conecta y se desconecta; la API está abierta a terceros con las mismas reglas; todo exige cuenta; tokens personales para terceros y un método de conexión del juego intercambiable, por decidir; controles de OWASP API Security Top 10 2023. Revisión del TDD: estaba como práctica, pero no al nivel del SDD; se incluye con la decisión 0020 (TDD con IA, ligado al SDD), alineada con 08.Calidad. Autoría con el usuario de Git en todos los registros (0021), con el hook ampliado, y Git local inicializado (tarea 3: rama `main`; el autor hizo el primer commit; sin remoto). Contrato OpenAPI de la API (0022): borrador en la spec, generado desde el código y comprobado con un test, sin dependencias nuevas | [entrada](docs/bitacora-ia/2026-12-23-api-rest-publica.md) |
+| 4 | 2026-12-24 | `rogermasias` | Duda sobre middlewares en la API (explicada, sin registro). Cada decisión se justifica por sí misma: el material de referencia se revisa, pero no se cita (regla estable). Alojamiento del servidor (0023): la API y PostgreSQL juntos en Railway, con un VPS en la UE como plan B, al coste mínimo pero realista (regla estable de coste). La sesión terminó sin `/cierre`; esta fila se añadió en la sesión 5 | [entrada](docs/bitacora-ia/2026-12-24-middleware-y-justificacion.md) |

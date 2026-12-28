@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Aceptada |
+| **Estado** | Sustituida en parte por [0025](0025-carpeta-specs.md) (dónde viven las specs) |
 | **Fecha** | 2026-12-17 |
 | **Tipo** | Proceso |
 | **Fase** | Fase 0 – Cimientos |

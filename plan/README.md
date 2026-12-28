@@ -10,8 +10,8 @@ Plan de trabajo del Trabajo Final de Máster (Máster de Desarrollo con IA, BIG 
 - Cada fase tiene su propia carpeta: `fase-NN-nombre/` (dos dígitos: `fase-00`, `fase-01`, …).
 - Dentro de cada fase:
   - `README.md`: objetivo, alcance, decisiones, criterios de salida y estado.
-  - `tareas.md`: checklist de tareas con su estado.
-  - `specs/<funcionalidad>/` (cuando haga falta): la spec SDD de cada funcionalidad (ver abajo).
+  - `tareas.md`: checklist de tareas con su estado, con una fila por cada spec de la fase.
+- Las specs no van dentro de las fases: viven todas juntas en la carpeta `specs/` de la raíz (ver abajo).
 - Una fase se cierra cuando cumple sus criterios de salida. Entonces se actualiza la tabla de abajo.
 
 ### Estados
@@ -20,13 +20,16 @@ Plan de trabajo del Trabajo Final de Máster (Máster de Desarrollo con IA, BIG 
 
 ### Specs (SDD spec-anchored, formato del máster)
 
-Cada funcionalidad tiene su spec en `specs/<funcionalidad>/`. Se crea con `/spec`, y el autor aprueba cada fichero antes de pasar al siguiente:
+Cada funcionalidad tiene su spec en su propia carpeta, `specs/NNN-<funcionalidad>/`, en la raíz del proyecto (decisión 0025). El índice [specs/README.md](../specs/README.md) lleva el estado de cada spec: `Borrador`, `Aprobada`, `En curso`, `Implementada`, `Aplazada` o `Descartada`. Así se ve qué specs se han hecho y cuáles no.
+
+La spec se crea con `/spec`, en modo plan, y el autor aprueba cada fichero antes de pasar al siguiente:
 
 | Fichero | Responde a | Contenido |
 |---|---|---|
 | `requirements.md` | QUÉ | Actores, glosario, puntos de duda y requisitos (historia de usuario + criterios **EARS**: "CUANDO…, EL Sistema DEBERÁ…") |
 | `design.md` | CÓMO | Capas, puertos, flujo, plan de tests, **seguridad (SSDLC)** y, en el backend, el **contrato de la API** (OpenAPI, decisión 0022) |
 | `tasks.md` | PASOS | Checklist de implementación con TDD |
+| `fichas/tarea-NN.md` | ORDEN DE TRABAJO | La ficha de cada tarea, que escribe el especificador antes de implementarla (decisión 0024) |
 
 La spec se mantiene viva: si cambia el comportamiento, primero se actualiza la spec y después el código.
 
@@ -44,6 +47,19 @@ El TDD tiene el mismo peso que la spec (decisión 0020). La spec dice **qué** d
 - **Cobertura:** 80 % de líneas y ramas, y 100 % en `domain/`.
 - **Quality gates:** el pre-commit ejecuta lint, tipos, secretos y tests unitarios; el pre-push y el CI, la suite completa.
 - **Con IA:** la IA propone los tests a partir de los criterios y el autor los revisa. Nunca se modifica ni se debilita un test para que pase: si está mal, primero se corrige la spec.
+
+### Implementación en bucle
+
+`/implementar` implementa cada spec tarea a tarea, en bucle (decisión 0024):
+
+1. **Ficha:** el agente principal hace de especificador y escribe la ficha de la tarea.
+2. **Rojo:** el `tester` (Sonnet) escribe los tests y los ve fallar.
+3. **Verde y refactor:** el `generador` (Sonnet) escribe el código mínimo y lo limpia, sin tocar los tests.
+4. **Verificación:** el `tester` ejecuta la suite entera y busca casos límite y negativos del cambio.
+5. **Evaluación:** el `evaluador` (Opus) revisa el cambio contra la ficha y la spec.
+6. **Correcciones:** los hallazgos vuelven al generador, y el tester y el evaluador solo revisan esa corrección. Como máximo, tres vueltas por tarea; después, decide el autor.
+
+El bucle se ejecuta fuera del modo plan, y ningún agente hace commits.
 
 ### Decisiones
 

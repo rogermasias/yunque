@@ -8,6 +8,8 @@ argument-hint: [ruta o funcionalidad; por defecto, todo el proyecto]
 
 Skill de **solo lectura**: informa, no corrige.
 
+En el bucle de `/implementar` (decisión 0024), el subagente `evaluador` aplica esta lista al diff de cada vuelta. Esta skill hace la revisión **completa**: al terminar una funcionalidad que toque datos, ficheros, red o usuarios, y antes de cerrar una fase.
+
 Alcance: `$ARGUMENTS`. Si está vacío, todo el proyecto.
 
 ## 1. Herramientas

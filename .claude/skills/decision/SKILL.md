@@ -33,7 +33,7 @@ Los detalles pequeños (el nombre de una variable, un color) no se registran.
    - `Aceptada`: la ha tomado o confirmado el autor.
    - `Propuesta`: la propone la IA. Pasa a `Aceptada` cuando el autor la confirme.
    - `Rechazada`: se ha descartado. También se registra, porque el porqué de no hacer algo es útil.
-5. **Una decisión aceptada nunca se reescribe.** Si cambia, crea una nueva que la sustituya y, en la antigua, cambia solo el estado a `Sustituida por NNNN`.
+5. **Una decisión aceptada nunca se reescribe.** Si cambia, crea una nueva que la sustituya y, en la antigua, cambia solo el estado a `Sustituida por NNNN`. Si la nueva solo cambia una parte y el resto sigue vigente, el estado de la antigua pasa a `Sustituida en parte por NNNN (<qué parte>)`, y la nueva explica qué cambia (así se hizo con la 0007 y la 0025).
 6. Actualiza el **resumen** de `DECISIONES.md` (en la raíz):
    - añade la fila en la tabla de su tipo (Tecnología, Arquitectura, Alcance, Proceso, Seguridad o Calidad; crea la tabla si no existe), en orden numérico, con el enlace `docs/decisiones/NNNN-<slug>.md` y el resumen en una o dos frases: **qué se decide y por qué**;
    - si cambia de estado, actualiza su icono y la lista "Pendiente de confirmar por el autor".

@@ -10,17 +10,29 @@ Funcionalidad: `$ARGUMENTS`
 
 Método: **SDD spec-anchored**. La spec es la fuente de verdad durante toda la vida de la funcionalidad: se escribe antes que el código y se actualiza cada vez que cambia el comportamiento. El formato es el que enseña el máster (estilo Kiro, como en el ejemplo QuickReserve).
 
-## Ubicación
+## Ubicación (decisión 0025)
 
-La spec vive en `plan/fase-NN-<fase>/specs/<funcionalidad>/` (fase actual) y tiene tres ficheros:
+Cada spec vive en su propia carpeta, en la raíz del proyecto: `specs/NNN-<funcionalidad>/`.
+- `NNN` tiene tres dígitos y es el siguiente número libre del índice `specs/README.md`. Nunca se reutiliza.
+- El nombre de la funcionalidad, en minúsculas y con guiones, es el que citan los tests y los commits (`<funcionalidad> R<n>.<m>`).
+
+Tiene tres ficheros, más las fichas que añade `/implementar`:
 
 | Fichero | Responde a | Plantilla |
 |---|---|---|
 | `requirements.md` | QUÉ debe hacer | [plantillas/requirements.md](plantillas/requirements.md) |
 | `design.md` | CÓMO se construye, incluida la seguridad (SSDLC) | [plantillas/design.md](plantillas/design.md) |
 | `tasks.md` | PASOS para implementarlo | [plantillas/tasks.md](plantillas/tasks.md) |
+| `fichas/tarea-NN.md` | La orden de trabajo de cada tarea | La escribe el especificador con `/implementar` (decisión 0024) |
+
+**Índice `specs/README.md`:**
+- al crear la carpeta, añade su fila, en estado `Borrador`;
+- cuando el autor apruebe los tres ficheros, pásala a `Aprobada`;
+- si el autor aplaza o descarta una spec, cambia su estado a `Aplazada` o `Descartada` y anota el motivo en el resumen. La carpeta no se borra.
 
 Los requisitos transversales, que afectan a todo el proyecto, van en `plan/00-global/requirements.md`, con el mismo formato.
+
+La spec se escribe **en modo plan**. Su implementación, con `/implementar`, ya fuera del modo plan.
 
 ## Flujo con puntos de aprobación
 
@@ -57,7 +69,8 @@ Cuando el autor apruebe un fichero, cambia su estado a `Aprobado` y rellena **Ap
 ### 3. `tasks.md`
 
 - Checklist ordenada de pasos pequeños. Cada tarea indica los criterios que cubre (por ejemplo, `R1.2`) y empieza por el test (TDD).
-- Añade la spec al `tareas.md` de la fase, con una fila "Spec `<funcionalidad>`".
+- Las tareas tienen que ser pequeñas: cada una es una vuelta del bucle de `/implementar` (decisión 0024), y el tester y el evaluador solo revisan su cambio.
+- Añade la spec al `tareas.md` de la fase, con una fila "Spec NNN `<funcionalidad>`" que enlace a su carpeta en `specs/`.
 
 ## Spec-anchored: mantener la spec viva
 

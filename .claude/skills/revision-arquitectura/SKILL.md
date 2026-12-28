@@ -8,6 +8,8 @@ argument-hint: [ruta o funcionalidad; por defecto, todo game/src]
 
 Skill de **solo lectura**: informa, no corrige. Las correcciones se hacen después con `/implementar`, si el autor lo pide.
 
+En el bucle de `/implementar` (decisión 0024), el subagente `evaluador` aplica los apartados 2 y 3 al diff de cada vuelta. Esta skill hace la revisión **completa**: al terminar una funcionalidad relevante y antes de cerrar una fase.
+
 Alcance: `$ARGUMENTS`. Si está vacío, todo `game/src/`, y también `server/` si existe.
 
 ## 1. Comprobación automática

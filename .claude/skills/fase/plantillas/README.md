@@ -21,7 +21,7 @@
 
 ## Specs (SDD)
 
-<Lista de las specs de la fase (funcionalidad y estado) en specs/<funcionalidad>/, o "Se definen con /spec".>
+<Lista de las specs de la fase (número, funcionalidad y estado), que viven en specs/NNN-<funcionalidad>/ en la raíz del proyecto (decisión 0025), o "Se definen con /spec". El estado de todas las specs está en specs/README.md.>
 
 ## Decisiones relacionadas
 

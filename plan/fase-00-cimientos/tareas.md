@@ -12,7 +12,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 6 | CI con GitHub Actions | Pendiente | — |
 | 7 | `docs/`: decisiones, arquitectura y bitácora | En curso | `rogermasias` |
 | 8 | `CLAUDE.md` | Hecho (2026-12-17) | `rogermasias` |
-| 9 | Skills del proyecto | En curso | `rogermasias` |
+| 9 | Skills y agentes del proyecto | En curso | `rogermasias` |
 | 10 | Esqueleto andante con Pyxel | Pendiente | — |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
@@ -24,6 +24,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 
 ### 2. Completar `plan/` — En curso
 - [x] Plantillas: viven dentro de las skills (`fase`, `spec`, `decision`, `bitacora`), no en `plan/_plantillas/` (decisión [0010](../../docs/decisiones/0010-skills-en-el-proyecto.md)).
+- [x] Carpeta `specs/` en la raíz, con su índice [specs/README.md](../../specs/README.md): una carpeta numerada por spec y el estado de cada una (decisión [0025](../../docs/decisiones/0025-carpeta-specs.md), 2026-12-28).
 - [ ] `plan/00-global/vision.md`: objetivo, alcance y lo que queda fuera.
 - [ ] `plan/00-global/requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato SDD/EARS (se citan como `global R<n>.<m>`).
 
@@ -60,12 +61,14 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0021 (autoría de los registros con el usuario de Git), aceptada el 2026-12-23. Se ha aplicado también a todos los registros anteriores.
 - [x] Decisión 0022 (OpenAPI como contrato y documentación de la API), aceptada el 2026-12-23. Se implementa en la fase del backend.
 - [x] Decisión 0023 (alojamiento del servidor: Railway, con un VPS como plan B), aceptada el 2026-12-24. Se implementa en la fase de despliegue.
+- [x] Decisiones 0024 (implementación en bucle: especificador, tester, generador y evaluador) y 0025 (carpeta `specs/`, que sustituye en parte a la 0007), aceptadas el 2026-12-28.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
 - [x] Primera entrada de `docs/bitacora-ia/` (2026-12-17).
 - [x] Entrada de la sesión 2 en `docs/bitacora-ia/` (2026-12-21).
 - [x] Entrada de la sesión 3 en `docs/bitacora-ia/` (2026-12-23).
+- [x] Entradas de las sesiones 4 (2026-12-24) y 5 (2026-12-28) en `docs/bitacora-ia/`.
 
 ### 8. `CLAUDE.md` — Hecho
 - [x] Proyecto, stack y mapa de carpetas.
@@ -79,8 +82,9 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Procedimiento (paso 4) y comandos ampliados con la decisión 0020: TDD con IA, pirámide de tests, cobertura y la regla de no tocar los tests (2026-12-23).
 - [x] Stack, mapa de carpetas y reglas de seguridad de la API ampliados con la decisión 0022: contrato OpenAPI (2026-12-23).
 - [x] Stack y reglas de seguridad del despliegue ampliados con la decisión 0023, y regla estable de coste mínimo pero realista (2026-12-24).
+- [x] Procedimiento (pasos 3, 4 y 6), mapa de carpetas (`specs/` y `.claude/agents/`), automatismos, matriz y tablas de skills y agentes, con las decisiones 0024 y 0025 (2026-12-28).
 
-### 9. Skills — En curso
+### 9. Skills y agentes — En curso
 - [x] De gestión: `estado`, `fase`, `spec`, `decision`, `bitacora`, `cierre`.
 - [x] De desarrollo y revisión: `implementar`, `revision-arquitectura`, `revision-seguridad`.
 - [x] `revision-seguridad` y `spec` ajustadas a las decisiones 0015 a 0017: OWASP GenAI LLM Top 10 2026, bases de datos y Ollama (2026-12-21).
@@ -91,12 +95,18 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Autoría con el usuario de Git (decisión 0021): el hook `SessionStart` también muestra el usuario, y `bitacora`, `decision`, `cierre`, `spec`, `implementar`, `fase` y `coherencia` lo registran o lo comprueban (2026-12-23).
 - [x] `spec` (con su plantilla `design.md`) y `revision-seguridad` adaptadas a la decisión 0022: sección "Contrato de la API (OpenAPI)" y qué comprobar de API5, API8 y API9 (2026-12-23).
 - [x] `revision-seguridad`: qué comprobar del despliegue en A02 (decisión 0023, 2026-12-24).
+- [x] Bucle de implementación (decisión 0024, 2026-12-28):
+  - agentes `tester` (Sonnet), `generador` (Sonnet) y `evaluador` (Opus) en `.claude/agents/`;
+  - `implementar` reescrita como especificador y director del bucle, con la plantilla de la ficha;
+  - `spec` (y su plantilla `tasks.md`), `estado`, `coherencia`, `decision`, `revision-arquitectura`, `revision-seguridad` y la plantilla de `fase`, adaptadas a las decisiones 0024 y 0025.
+- [ ] Probar el bucle en la primera tarea con lógica (tarea 10), fuera del modo plan: que cada agente se lance con su modelo, que las instantáneas con `git write-tree` funcionen y que se respete la regla de no tocar los tests.
 - [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
 
 ### 10. Esqueleto andante — Pendiente
 - [ ] Ventana Pyxel con un sprite que se mueve por una cuadrícula.
 - [ ] Lógica en `domain` y `application`; render e input en `presentation`; unión en `main.py`.
 - [ ] La lógica de `domain` y `application` se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `domain` (decisión 0020). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
+- [ ] Spec pequeña `specs/001-esqueleto-andante/`, para implementar esa lógica en bucle (decisión 0024). Es también la primera prueba real del bucle.
 
 ### 11. Cierre de la Fase 0 — Pendiente
 - [ ] Cumplir todos los criterios de salida del [README](README.md#criterios-de-salida).

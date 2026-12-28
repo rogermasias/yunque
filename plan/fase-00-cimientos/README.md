@@ -35,6 +35,8 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Alojamiento del servidor | **Railway**, con la API y PostgreSQL juntos en una red privada, y un VPS en la UE como plan B. Coste mínimo: desarrollo en local con `docker compose` y despliegue solo para la demo y la defensa. Fase futura (0023) |
 | Generación con IA | **Genkit** con la IA del jugador (BYOK) u **Ollama** en local; la clave nunca sale de su equipo. Fase futura (0015 y 0016) |
 | Tests | **TDD con IA, ligado al SDD**: rojo → verde → refactor, al menos un test por criterio EARS, pirámide de tests con *fakes* de los puertos, cobertura del 80 % en líneas y ramas y del 100 % en `domain/`, y tests unitarios en el pre-commit (0020) |
+| Implementación | **En bucle**: el agente principal especifica cada tarea en una ficha; el tester (Sonnet) escribe los tests en rojo, el generador (Sonnet) escribe el código y el evaluador (Opus) revisa. Solo se revisa el último cambio, con la suite entera, y hay un máximo de tres vueltas de corrección por tarea (0024) |
+| Specs | **Carpeta `specs/` en la raíz**, con una carpeta numerada por spec (y sus fichas) y un índice con el estado de cada una: hechas, en curso, aplazadas o descartadas (0025) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
 | Control de versiones | **Git local**, rama `main`, con el primer commit hecho por el autor (2026-12-23) y sin remoto. La conexión con GitHub, cuando el autor lo pida (tareas 3 y 6) |
@@ -55,11 +57,13 @@ TFM/
 ├── .gitignore  .gitattributes  .env.example
 ├── .claude/
 │   ├── settings.json         ← hook SessionStart (usuario de Git y CONTINUIDAD.md) y, con la tarea 5, permisos de calidad
+│   ├── agents/               ← tester, generador y evaluador (bucle de /implementar)
 │   └── skills/
-│       ├── README.md         ← índice: una línea por skill
+│       ├── README.md         ← índice: una línea por skill y por agente
 │       └── <skill>/          ← SKILL.md y sus plantillas
 ├── .github/workflows/ci.yml  ← CI: lint, tipos, tests, arquitectura, seguridad
-├── plan/                     ← QUÉ y CUÁNDO: fases, specs SDD, tareas
+├── plan/                     ← QUÉ y CUÁNDO: fases y tareas
+├── specs/                    ← specs SDD: NNN-<funcionalidad>/ con sus fichas, e índice con su estado
 ├── docs/                     ← CÓMO y POR QUÉ
 │   ├── decisiones/           ← detalle de cada decisión (formato ADR)
 │   ├── arquitectura/         ← capas y diagramas (Mermaid)
@@ -91,7 +95,7 @@ Resumen. El detalle y el estado de cada tarea están en [tareas.md](tareas.md).
 6. CI con GitHub Actions.
 7. `docs/`: registro de decisiones, arquitectura y bitácora de IA.
 8. `CLAUDE.md`.
-9. Skills del proyecto y `.claude/settings.json`.
+9. Skills y agentes del proyecto, y `.claude/settings.json`.
 10. Esqueleto andante con Pyxel.
 11. Cierre de la Fase 0.
 
@@ -100,19 +104,29 @@ Resumen. El detalle y el estado de cada tarea están en [tareas.md](tareas.md).
 | Skill | Tipo | Qué hace |
 |---|---|---|
 | `fase` | Gestión | Crea o actualiza una carpeta de fase desde la plantilla y refresca el índice de `plan/README.md` |
-| `spec` | Gestión (SDD) | Crea o actualiza la spec de una funcionalidad: `requirements.md` (EARS), `design.md` (con seguridad SSDLC) y `tasks.md` |
-| `estado` | Gestión | Lee `plan/` y resume qué está hecho, qué está en curso, qué sigue y qué bloquea |
+| `spec` | Gestión (SDD) | Crea o actualiza la spec de una funcionalidad en `specs/NNN-<funcionalidad>/`: `requirements.md` (EARS), `design.md` (con seguridad SSDLC) y `tasks.md`, y su fila en el índice `specs/README.md` |
+| `estado` | Gestión | Lee `plan/` y el índice de `specs/`, y resume qué está hecho, qué está en curso, qué sigue y qué bloquea |
 | `decision` | Gestión | Registra una decisión importante en `docs/decisiones/`, actualiza el resumen y la propaga según la matriz de `CLAUDE.md` |
 | `bitacora` | Gestión | Anota, por bloques y durante la sesión, el trabajo con IA (qué se pidió, qué se hizo, qué se corrigió) para la memoria |
-| `coherencia` | Gestión | Comprueba que la documentación es coherente y está al día: enlaces, rangos, estados, tablas de skills, nombres canónicos y sesión del día |
+| `coherencia` | Gestión | Comprueba que la documentación es coherente y está al día: enlaces, rangos, estados, tablas de skills y agentes, índice de specs, nombres canónicos y sesión del día |
 | `cierre` | Gestión | Cierra la sesión: plan, decisiones, bitácora, `CONTINUIDAD.md` al día y `/coherencia` |
-| `implementar` | Desarrollo | Spec → TDD siguiendo `tasks.md` → código respetando las capas → quality gate → actualizar el plan |
+| `implementar` | Desarrollo | Implementa una spec en bucle (decisión 0024): el agente principal escribe la ficha de cada tarea y dirige al tester, al generador y al evaluador → quality gate → actualizar el plan |
 | `revision-arquitectura` | Calidad | Revisa Clean Architecture y SOLID y ejecuta `lint-imports` |
 | `revision-seguridad` | Seguridad | Revisión OWASP Top 10 2025 (API Top 10 2023 cuando exista el backend y GenAI LLM Top 10 2026 cuando exista la generación con IA), con bandit y pip-audit. Se basa en la skill `owasp-api-security` del módulo 10 del máster |
 
+## Agentes del proyecto (`.claude/agents/`)
+
+Subagentes del bucle de `/implementar` (decisión 0024). Empiezan con el contexto limpio y solo revisan el último cambio.
+
+| Agente | Modelo | Qué hace |
+|---|---|---|
+| `tester` | Sonnet | Escribe los tests en rojo de la ficha y verifica el cambio del generador: suite entera, casos límite y casos negativos |
+| `generador` | Sonnet | Crea la interfaz, escribe el código mínimo hasta el verde, refactoriza y corrige solo los hallazgos que recibe. Nunca toca los tests |
+| `evaluador` | Opus | Revisa el diff de la vuelta contra la ficha y la spec: tests, capas, SOLID, seguridad y calidad. Solo lee; no corrige |
+
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0023 se tomaron en esta fase. Ver el [resumen de decisiones](../../DECISIONES.md).
+Las decisiones 0001 a 0025 se tomaron en esta fase. La 0007 está sustituida en parte por la 0025, que cambia dónde viven las specs. Ver el [resumen de decisiones](../../DECISIONES.md).
 
 Las decisiones 0015 a 0017 (generación con IA, BYOK con Ollama y las dos bases de datos), la 0019 (API REST pública), la 0022 (su contrato OpenAPI) y la 0023 (alojamiento del servidor) se planifican en la Fase 0, pero se implementan en fases futuras: la Fase 0 no cambia de alcance.
 
@@ -130,5 +144,5 @@ La carpeta `.git` también se sincroniza. Si dos equipos trabajan a la vez sobre
 - [ ] `bandit` y `pip-audit` sin hallazgos.
 - [ ] `pre-commit run --all-files` en verde.
 - [ ] El esqueleto andante abre la ventana de Pyxel y el sprite se mueve.
-- [ ] La lógica del esqueleto andante se ha hecho con TDD (rojo → verde → refactor), y la bitácora lo recoge.
-- [ ] Las skills aparecen en Claude Code. `/estado` resume correctamente el plan.
+- [ ] La lógica del esqueleto andante se ha hecho con TDD (rojo → verde → refactor), en bucle (decisión 0024) y a partir de su spec en `specs/`. Sus fichas y la bitácora lo recogen.
+- [ ] Las skills y los agentes aparecen en Claude Code (`/agents` muestra el `tester`, el `generador` y el `evaluador`). `/estado` resume correctamente el plan.

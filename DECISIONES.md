@@ -7,7 +7,7 @@ Resumen **vivo** de las decisiones importantes del proyecto.
 - Las decisiones se registran en la misma sesión en que se toman, con la skill `/decision`, que también actualiza este resumen.
 - Una decisión aceptada **nunca se reescribe**: si cambia, se crea una nueva que la sustituye.
 
-**Estados:** ✅ `Aceptada` (la ha tomado o confirmado el autor) · 🟡 `Propuesta` (la propone la IA y espera confirmación) · ❌ `Rechazada` · ↪️ `Sustituida por NNNN`
+**Estados:** ✅ `Aceptada` (la ha tomado o confirmado el autor) · 🟡 `Propuesta` (la propone la IA y espera confirmación) · ❌ `Rechazada` · ↪️ `Sustituida por NNNN` (o `Sustituida en parte por NNNN`, si la nueva solo cambia una parte y el resto sigue vigente)
 
 ## Tecnología
 
@@ -40,7 +40,7 @@ Resumen **vivo** de las decisiones importantes del proyecto.
 | Nº | Decisión | Estado | Resumen |
 |---|---|---|---|
 | [0001](docs/decisiones/0001-registro-de-decisiones.md) | Registro vivo de decisiones | ✅ Aceptada | Todas las decisiones importantes se registran, en formato ADR, en la misma sesión en que se toman, para que no se pierdan y para justificar la memoria. |
-| [0007](docs/decisiones/0007-plan-por-fases-abiertas.md) | Plan por fases abiertas | ✅ Aceptada | `plan/fase-NN-nombre/`. Las fases se crean cuando hacen falta, sin lista cerrada, y solo el autor las abre o cierra. Se empieza por la Fase 0 – Cimientos. |
+| [0007](docs/decisiones/0007-plan-por-fases-abiertas.md) | Plan por fases abiertas | ↪️ Sustituida en parte por 0025 | `plan/fase-NN-nombre/`. Las fases se crean cuando hacen falta, sin lista cerrada, y solo el autor las abre o cierra. Se empieza por la Fase 0 – Cimientos. La 0025 solo cambia dónde viven las specs; lo demás sigue vigente. |
 | [0009](docs/decisiones/0009-idiomas.md) | Idiomas | ✅ Aceptada | El código, en inglés (convención del sector). El plan, las specs, las decisiones y la documentación, en español (memoria y tribunal). |
 | [0010](docs/decisiones/0010-skills-en-el-proyecto.md) | Skills en el proyecto | ✅ Aceptada | Las skills viven en `.claude/skills/`, con sus plantillas dentro. El método forma parte del entregable y se versiona con el código. |
 | [0011](docs/decisiones/0011-flujo-de-trabajo.md) | Flujo de trabajo | ✅ Aceptada | `/estado` → plan → `/spec` → `/implementar` (TDD) → quality gate → revisiones → `/decision` → `/cierre`. Se confirma con el autor antes de instalar, hacer commits o borrar. |
@@ -49,6 +49,8 @@ Resumen **vivo** de las decisiones importantes del proyecto.
 | [0018](docs/decisiones/0018-automatismos-de-documentacion.md) | Automatismos de documentación | ✅ Aceptada | Para que el autor no tenga que pedirlo: `CLAUDE.md` tiene reglas estables, una tabla de automatismos y una matriz de propagación; un hook `SessionStart` carga `CONTINUIDAD.md` también después de cada resumen automático; la bitácora se escribe por bloques; y la skill `/coherencia` comprueba que todo cuadre. |
 | [0020](docs/decisiones/0020-tdd-con-ia.md) | TDD con IA, ligado al SDD | ✅ Aceptada | El TDD tiene el mismo peso que el SDD: cada criterio EARS tiene al menos un test, escrito antes que el código (rojo → verde → refactor). Pirámide de tests por capas con *fakes* de los puertos. Cobertura del 80 % en líneas y ramas y del 100 % en `domain/`. Los tests unitarios se ejecutan en el pre-commit. La IA propone los tests, pero nunca modifica ni debilita uno para que pase: primero se corrige la spec. Alineado con el módulo 08.Calidad del máster. |
 | [0021](docs/decisiones/0021-autoria-con-usuario-de-git.md) | Autoría de los registros con el usuario de Git | ✅ Aceptada | Todos los registros indican quién pidió, decidió, hizo o aprobó cada cosa: la bitácora, las decisiones, el historial de sesiones, las tareas y las specs. El usuario sale de `git config user.name` (`rogermasias`, el mismo que en GitHub), y el hook `SessionStart` lo muestra en cada sesión. Solo el nombre de usuario, nunca el email, porque el repositorio irá a GitHub. |
+| [0024](docs/decisiones/0024-implementacion-en-bucle.md) | Implementación en bucle: especificador, tester, generador y evaluador | ✅ Aceptada | `/implementar` dirige un bucle por tarea. El agente principal hace de especificador y escribe la ficha de la tarea. Tres subagentes con el contexto limpio: el tester (Sonnet) escribe los tests en rojo, el generador (Sonnet) escribe el código y el evaluador (Opus) revisa. Los hallazgos vuelven al generador, y el tester y el evaluador solo revisan el último cambio, con la suite entera en cada vuelta. Como máximo, tres vueltas de corrección por tarea. Así, quien escribe el test no escribe el código, quien evalúa no ha escrito nada y Sonnet gasta menos cuota. Mantiene la 0020 entera. |
+| [0025](docs/decisiones/0025-carpeta-specs.md) | Specs en la carpeta `specs/`, una carpeta numerada por spec | ✅ Aceptada | Todas las specs juntas en `specs/NNN-<funcionalidad>/`, con las fichas de sus tareas en `fichas/`, y un índice (`specs/README.md`) con el estado de cada una: `Borrador`, `Aprobada`, `En curso`, `Implementada`, `Aplazada` o `Descartada`. Así se ve qué specs se hacen y cuáles no, y las descartadas no se pierden. Sustituye en parte a la 0007 (antes, las specs iban dentro de cada fase). |
 
 ## Seguridad
 

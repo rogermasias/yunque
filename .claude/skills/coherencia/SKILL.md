@@ -1,6 +1,6 @@
 ---
 name: coherencia
-description: Comprueba que la documentación del TFM es coherente y está al día (enlaces rotos, recuentos y rangos de decisiones, estados, nombres canónicos, tablas de skills, bitácora y CONTINUIDAD.md del día). Úsala al terminar cualquier cambio de documentación, al final de /decision y de /cierre, o cuando el autor pregunte si todo está actualizado.
+description: Comprueba que la documentación del TFM es coherente y está al día (enlaces rotos, recuentos y rangos de decisiones, estados, nombres canónicos, tablas de skills y agentes, índice de specs, bitácora y CONTINUIDAD.md del día). Úsala al terminar cualquier cambio de documentación, al final de /decision y de /cierre, o cuando el autor pregunte si todo está actualizado.
 argument-hint: [carpeta o fichero; por defecto, todo el proyecto]
 ---
 
@@ -32,24 +32,30 @@ Alcance: `$ARGUMENTS`. Si está vacío, todo el proyecto (sin `.venv` ni cachés
    - el estado de cada fichero coincide con el icono de su fila;
    - la lista "Pendiente de confirmar por el autor" contiene exactamente las que están en `Propuesta`;
    - los rangos del tipo "0001 a NNNN" que describen el estado actual (en "Dónde estamos" de `CONTINUIDAD.md` y en el README de la fase) llegan hasta la última decisión. No se cuentan los rangos históricos: el historial de sesiones, las entradas antiguas de la bitácora y las líneas de `tareas.md` marcadas con su sesión.
-3. **Skills:** las carpetas de `.claude/skills/` coinciden con la tabla de skills de `CLAUDE.md`, con la del README de la fase actual, con el índice `.claude/skills/README.md` y con el recuento de `CONTINUIDAD.md`.
+3. **Skills y agentes:** las carpetas de `.claude/skills/` y los ficheros de `.claude/agents/` (decisión 0024) coinciden con las tablas de skills y de agentes de `CLAUDE.md`, con las del README de la fase actual, con el índice `.claude/skills/README.md` y con el recuento de `CONTINUIDAD.md`. El modelo de cada agente (campo `model`) coincide con el de las tablas.
 4. **Plan:** el estado de cada tarea en la tabla de `tareas.md` coincide con su detalle y con "Dónde estamos" de `CONTINUIDAD.md`.
-5. **Sesión del día:**
+5. **Specs** (decisión 0025):
+   - cada carpeta `specs/NNN-*/` tiene su fila en `specs/README.md`, y cada fila apunta a una carpeta que existe. Los números no se repiten;
+   - el estado del índice cuadra con el de los ficheros de la spec (por ejemplo, `Implementada` exige `requirements.md` en `Implementado`), y las specs `Aplazada` o `Descartada` indican el motivo;
+   - cada spec con una fase asignada tiene su fila "Spec NNN" en el `tareas.md` de esa fase;
+   - cada ficha de `fichas/` está enlazada desde su tarea en `tasks.md`.
+6. **Sesión del día:**
    - si hoy se ha trabajado, existe la entrada de la bitácora del día, y su fila está en `docs/bitacora-ia/README.md`;
    - "Última actualización" de `CONTINUIDAD.md` tiene la fecha de hoy;
    - al cerrar la sesión, el "Historial de sesiones" tiene la fila de la sesión.
-6. **Nombres canónicos y restos antiguos.** Busca con Grep y no debe aparecer nada, salvo en decisiones aceptadas anteriores al cambio (que no se reescriben) y en entradas antiguas de la bitácora:
+7. **Nombres canónicos y restos antiguos.** Busca con Grep y no debe aparecer nada, salvo en decisiones aceptadas anteriores al cambio (que no se reescriben) y en entradas antiguas de la bitácora:
    - `OWASP LLM Top 10` sin "GenAI" (el nombre canónico es "OWASP GenAI LLM Top 10 2026");
    - `docs/adr`, `/requisito` o `F00-R`, que son formatos antiguos;
-   - `docs/decisiones/README.md` usado como resumen (el resumen es `DECISIONES.md`).
-7. **Matriz de propagación** (`CLAUDE.md`): por cada cambio de la sesión, comprueba que se actualizaron todos los ficheros que indica la matriz.
-8. **Autoría** (decisión 0021):
+   - `docs/decisiones/README.md` usado como resumen (el resumen es `DECISIONES.md`);
+   - specs dentro de las fases (`plan/fase-…/specs/`): desde la decisión 0025 viven en `specs/NNN-<funcionalidad>/`.
+8. **Matriz de propagación** (`CLAUDE.md`): por cada cambio de la sesión, comprueba que se actualizaron todos los ficheros que indica la matriz.
+9. **Autoría** (decisión 0021):
    - cada decisión tiene su fila "Usuario";
    - cada entrada de la bitácora tiene "Usuarios" en la cabecera, y cada fila del índice tiene su usuario;
    - el historial de sesiones de `CONTINUIDAD.md` y la tabla de `tareas.md` tienen la columna "Usuario";
    - las specs aprobadas tienen "Aprobado por";
    - **ningún registro contiene un email**: busca con Grep `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}` en los `.md`.
-9. **Trazabilidad spec → tests** (decisión 0020; solo cuando exista código): cada criterio `R<n>.<m>` de las specs en estado `Implementado` aparece en el docstring de al menos un test, y ningún test lleva `skip` o `xfail` sin justificación.
+10. **Trazabilidad spec → tests** (decisión 0020; solo cuando exista código): cada criterio `R<n>.<m>` de las specs en estado `Implementado` aparece en el docstring de al menos un test, y ningún test lleva `skip` o `xfail` sin justificación.
 
 ## Informe
 

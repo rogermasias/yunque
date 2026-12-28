@@ -11,7 +11,7 @@ Skill de **solo lectura**: no modifica ningún fichero.
 
 1. Lee `plan/README.md` y localiza la **fase actual** y la tabla de fases.
 2. Lee el `README.md` y el `tareas.md` de la fase actual.
-3. Si la fase tiene `specs/`, lee de cada spec el estado de `requirements.md` y `design.md` y cuántas tareas de su `tasks.md` están hechas.
+3. Lee el índice `specs/README.md` (decisión 0025). De cada spec de la fase actual y de las que estén `En curso`, lee el estado de `requirements.md` y `design.md` y cuántas tareas de su `tasks.md` están hechas. Menciona también las `Aplazadas`.
 4. Lee `DECISIONES.md` y localiza las decisiones en estado **Propuesta** (pendientes de que el autor las confirme).
 5. Si hay repositorio git, ejecuta `git log --oneline -10` para ver la actividad reciente.
 

@@ -1,54 +1,118 @@
 ---
 name: implementar
-description: Implementa una funcionalidad o una tarea del plan del TFM a partir de su spec SDD (requirements.md, design.md y tasks.md): TDD, código por capas, quality gate y actualización del plan. Úsala cuando el autor pida implementar, programar o desarrollar algo del plan, o cuando indique una funcionalidad con spec o un número de tarea.
-argument-hint: <funcionalidad o número de tarea>
+description: Implementa una spec SDD del TFM (specs/NNN-<funcionalidad>/) en bucle (decisión 0024). El agente principal hace de especificador y escribe la ficha de cada tarea; el tester escribe los tests en rojo, el generador (Sonnet) escribe el código y el evaluador (Opus) revisa. Los hallazgos vuelven al generador, y solo se revisa el último cambio. Termina con el quality gate y el plan al día. Úsala cuando el autor pida implementar, programar o desarrollar algo del plan, o cuando indique una spec o un número de tarea.
+argument-hint: <funcionalidad, número de spec o número de tarea>
 ---
 
-# Implementar
+# Implementar en bucle
 
 Objetivo: `$ARGUMENTS`
 
-## 1. Localizar el origen
+Tú eres el **especificador** y diriges el bucle (decisión 0024).
+- Los subagentes `tester`, `generador` y `evaluador` (`.claude/agents/`) no ven la conversación ni hablan entre sí. Les pasas todo lo que necesitan y les reenvías sus informes literalmente.
+- Tú no escribes código de producción ni tests.
 
-- Si es una **funcionalidad**, busca su spec en `plan/**/specs/<funcionalidad>/` y lee `requirements.md`, `design.md` y `tasks.md`.
-- Si es un **número de tarea**, léela en el `tareas.md` de la fase actual. Las tareas de infraestructura de la Fase 0 no necesitan spec.
-- Si es código de producto y no tiene spec, **detente** y propón crearla con `/spec`. Sin spec no hay código de producto.
-- Si `requirements.md` o `design.md` están en `Borrador`, pide al autor que los apruebe antes de seguir.
+## 1. Antes de empezar
+
+- **Localiza la spec** en `specs/`, por nombre o por número, con su índice `specs/README.md`. Lee `requirements.md`, `design.md` y `tasks.md`.
+- **Si te dan un número de tarea de la fase**, léela en el `tareas.md` de la fase actual:
+  - si es de infraestructura y no tiene lógica (configurar herramientas), no usa el bucle: hazla directamente, con la confirmación del autor si instala algo;
+  - si tiene lógica, como el esqueleto andante, necesita una spec pequeña: propón crearla con `/spec`.
+- **Sin spec no hay código de producto.** Si `requirements.md`, `design.md` o `tasks.md` no están en `Aprobado`, pide al autor que los apruebe.
+- **El bucle se ejecuta fuera del modo plan.** Si está activo, pide al autor que lo cambie. No llames a ExitPlanMode.
 - Revisa en `DECISIONES.md` qué decisiones afectan a lo que vas a hacer.
+- Pon la spec en `En curso` en `specs/README.md`.
 
-## 2. TDD con IA, tarea a tarea (siguiendo `tasks.md` en orden; decisión 0020)
+## 2. Instantáneas: solo el último cambio
 
-1. **Rojo:**
-   - Escribe los tests a partir de los criterios EARS que cubre la tarea, y añade casos límite y de error. Cada test cita su criterio en el docstring (`"""guardado-partida R2.1: …"""`).
-   - Elige el tipo de test según la pirámide de la 0020:
-     - unitario en `domain`/`application`, con *fakes* en memoria de los puertos (mejor que mocks);
-     - integración en `infrastructure` (`tmp_path`, SQLite en memoria, HTTP falso);
-     - tests negativos de seguridad cuando haya datos, ficheros, red o usuarios.
-   - Ejecútalos y comprueba que **fallan por el motivo correcto**, no por un error de importación o de sintaxis.
-   - Solo entonces marca "Test que falla" en `tasks.md`.
-2. **Verde:**
-   - Escribe el código mínimo para que pasen, respetando las capas de `CLAUDE.md`: dominio puro, puertos en `application` y Pyxel solo en `presentation`.
-   - Si ayuda, usa *fake it till you make it* (un valor fijo) y deja que la triangulación (más casos) obligue a generalizar.
-3. **Refactor:**
-   - Limpia el código sin cambiar su comportamiento, con los tests en verde: sin números mágicos y con una complejidad baja (C901 ≤ 10).
-4. Marca la tarea en `tasks.md`.
+Antes y después de cada llamada a un subagente, guarda una instantánea del árbol de trabajo, sin commits ni ramas. Usa Git Bash, desde la raíz:
 
-**Regla de oro:** nunca modifiques, borres, saltes (`skip`, `xfail`) ni debilites un test para que pase. Si un test parece incorrecto, la spec está mal o incompleta: detente y sigue la regla *spec-anchored* de abajo.
+```bash
+IDX="$(git rev-parse --absolute-git-dir)/indice-bucle"
+GIT_INDEX_FILE="$IDX" git add -A && GIT_INDEX_FILE="$IDX" git write-tree
+```
 
-Esto también se aplica al código sin spec (tareas de infraestructura con lógica, como el esqueleto andante): ni una línea de producción sin un test que la exija.
+El comando imprime el identificador de la instantánea. Con dos instantáneas, `A` y `B`:
+- el diff de la vuelta: `git diff A B`;
+- los ficheros tocados: `git diff --name-status A B`;
+- para restaurar un fichero: `git restore --source=A -- <ruta>`.
 
-**Spec-anchored:** si al implementar descubres que la spec está mal o incompleta, **detente**. Propón el cambio en la spec, confírmalo con el autor, actualízala y solo entonces sigue con el código.
+## 3. El bucle, tarea a tarea, en el orden de `tasks.md`
 
-## 3. Quality gate
+### 3.1 Ficha (tú)
 
-Ejecuta los comandos de la sección "Comandos" de `CLAUDE.md`: pytest con cobertura, ruff, mypy, lint-imports, bandit y pip-audit. Si alguna herramienta aún no existe, dilo y ejecuta las que haya. No marques nada como `Hecho` con el quality gate en rojo.
+- Crea `specs/NNN-<funcionalidad>/fichas/tarea-NN.md` a partir de [plantillas/ficha.md](plantillas/ficha.md), con la spec aprobada y el código que ya existe.
+  - Los criterios, con su texto literal.
+  - La interfaz, con las firmas y sus tipos.
+  - Los tests, con sus casos límite y de error.
+- Enlaza la ficha desde su tarea en `tasks.md` y marca "Ficha".
+- Si la ficha necesita algo que la spec no cubre, detente y pregunta al autor. Primero se corrige la spec (*spec-anchored*) y después la ficha. Si no, sigue sin pedir aprobación.
 
-## 4. Cerrar
+### 3.2 Interfaz (generador, modo `INTERFAZ`)
 
-- **Trazabilidad criterio → test** (decisión 0020): comprueba con Grep que cada criterio `R<n>.<m>` de `requirements.md` aparece en el docstring de al menos un test. Si falta alguno, vuelve al paso 2.
-- Cuando todas las tareas estén hechas, pon `requirements.md` en estado `Implementado` y actualiza el `tareas.md` de la fase: el estado y la columna **Usuario**, con el usuario de Git que muestra el hook (decisión 0021).
-- Anota en la bitácora del día el ciclo de TDD que se ha seguido: qué tests fallaron primero y por qué, y qué los hizo pasar.
+Solo si la tarea crea módulos o símbolos nuevos. Así, el rojo fallará por el comportamiento y no por un error de importación (decisión 0020).
+
+### 3.3 Rojo (tester, modo `ROJO`)
+
+- Comprueba con `--name-status` que el tester solo ha tocado ficheros de tests. Si ha tocado otros, restáuralos y devuélveselo como hallazgo.
+- Ejecuta tú los tests nuevos y confirma que fallan por el motivo correcto.
+- Solo entonces, marca "Test que falla" en `tasks.md`.
+
+### 3.4 Verde y refactor (generador, modo `VERDE`)
+
+- Pásale la ficha y las rutas de los tests en rojo.
+- **Regla de oro (decisión 0020):** si el diff modifica (`M`) o borra (`D`) un fichero de tests, restáuralo desde la instantánea y devuélveselo al generador como hallazgo bloqueante.
+- Marca "Implementación mínima" y "Refactor" en `tasks.md`.
+
+### 3.5 Verificación (tester, modo `VERIFICACIÓN`)
+
+Pásale el diff del generador (interfaz, verde y refactor).
+
+### 3.6 Evaluación (evaluador)
+
+Pásale:
+- el diff de toda la tarea, desde la instantánea anterior a la interfaz (o al rojo, si no hubo interfaz);
+- los informes del generador y del tester de esta vuelta.
+
+### 3.7 Correcciones
+
+- Junta los hallazgos **bloqueantes e importantes** del tester y del evaluador, y pásaselos literalmente al generador (modo `CORRECCIÓN`).
+- Después, lanza el tester (`VERIFICACIÓN`) y el evaluador, **solo con el diff de la corrección** y los hallazgos que corrige.
+- **Máximo 3 vueltas de corrección** por tarea. Si sigue habiendo hallazgos, detente y pregunta al autor (con AskUserQuestion, si las opciones son cerradas).
+- Anota los hallazgos **menores** en la ficha y propónselos al autor al cerrar la tarea.
+- Si cualquier subagente devuelve `BLOQUEADO`, detente y pregunta al autor. Si la spec está mal o es ambigua, primero se corrige la spec.
+
+### 3.8 Cerrar la tarea
+
+- La tarea está hecha cuando el tester y el evaluador devuelven `LISTO` y pytest y el quality gate están en verde.
+- Completa el "Registro del bucle" de la ficha: vueltas, resultados y hallazgos.
+- Marca la tarea en `tasks.md`.
+
+### Mensajes a los subagentes
+
+- Lánzalos con la herramienta Agent y `subagent_type` igual a `tester`, `generador` o `evaluador`. No cambies su modelo.
+- Cada mensaje es autosuficiente:
+  - el modo;
+  - la ruta de la ficha;
+  - el diff de la vuelta, o las rutas de los tests en rojo;
+  - si es una corrección, los hallazgos literales;
+  - el recordatorio: "revisa solo este cambio".
+
+## 4. Quality gate
+
+- Ejecuta los comandos de la sección "Comandos" de `CLAUDE.md`: pytest con cobertura, ruff, mypy, lint-imports, bandit y pip-audit.
+- Si alguna herramienta aún no existe, dilo y ejecuta las que haya.
+- No marques nada como `Hecho` con el quality gate en rojo.
+
+## 5. Cerrar la funcionalidad
+
+- **Trazabilidad criterio → test** (decisión 0020): comprueba con Grep que cada criterio `R<n>.<m>` de `requirements.md` aparece en el docstring de al menos un test. Si falta alguno, vuelve al bucle con una tarea nueva.
+- Cuando todas las tareas estén hechas:
+  - pon `requirements.md` en `Implementado`;
+  - pon la spec en `Implementada` en `specs/README.md`;
+  - actualiza el `tareas.md` de la fase: el estado y la columna **Usuario**, con el usuario de Git que muestra el hook (decisión 0021).
+- Si la funcionalidad es relevante, haz las revisiones completas: `/revision-arquitectura` y, si toca datos, ficheros, red o usuarios, `/revision-seguridad`.
+- Anota en la bitácora del día, por cada tarea, qué falló en rojo, los hallazgos, las correcciones y el número de vueltas.
 - Si se ha tomado una decisión importante, regístrala con `/decision`.
-- Si el cambio afecta de forma relevante a las capas o a la seguridad, propón `/revision-arquitectura` o `/revision-seguridad`.
-- Propón el mensaje de commit: Conventional Commits, en español, con `Refs: <funcionalidad> R<n>.<m>` o con el número de tarea. **No hagas el commit** salvo que el autor lo pida.
-- Resume qué se ha hecho, qué tests se han añadido, el resultado del quality gate y el siguiente paso.
+- Propón el mensaje de commit: Conventional Commits, en español, con `Refs: <funcionalidad> R<n>.<m>`. **No hagas el commit**, salvo que el autor lo pida.
+- Resume qué se ha hecho, los tests añadidos, las vueltas de cada tarea, el resultado del quality gate y el siguiente paso.
