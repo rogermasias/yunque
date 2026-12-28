@@ -34,6 +34,7 @@ Alcance: `$ARGUMENTS`. Si está vacío, todo el proyecto (sin `.venv` ni cachés
    - los rangos del tipo "0001 a NNNN" que describen el estado actual (en "Dónde estamos" de `CONTINUIDAD.md` y en el README de la fase) llegan hasta la última decisión. No se cuentan los rangos históricos: el historial de sesiones, las entradas antiguas de la bitácora y las líneas de `tareas.md` marcadas con su sesión.
 3. **Skills y agentes:** las carpetas de `.claude/skills/` y los ficheros de `.claude/agents/` (decisión 0024) coinciden con las tablas de skills y de agentes de `CLAUDE.md`, con las del README de la fase actual, con el índice `.claude/skills/README.md` y con el recuento de `CONTINUIDAD.md`. El modelo de cada agente (campo `model`) coincide con el de las tablas.
 4. **Plan:** el estado de cada tarea en la tabla de `tareas.md` coincide con su detalle y con "Dónde estamos" de `CONTINUIDAD.md`.
+   - **Ramas de las specs** (decisión 0030): `git branch --list 'spec/*'` muestra como mucho una rama sin integrar. Si la hay, su spec está `En curso` en `specs/README.md`, y "Dónde estamos" de `CONTINUIDAD.md` la menciona.
 5. **Specs** (decisión 0025):
    - cada carpeta `specs/NNN-*/` tiene su fila en `specs/README.md`, y cada fila apunta a una carpeta que existe. Los números no se repiten;
    - el estado del índice cuadra con el de los ficheros de la spec (por ejemplo, `Implementada` exige `requirements.md` en `Implementado`), y las specs `Aplazada` o `Descartada` indican el motivo;

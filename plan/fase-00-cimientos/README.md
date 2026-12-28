@@ -35,7 +35,9 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Alojamiento del servidor | **Railway**, con la API y PostgreSQL juntos en una red privada, y un VPS en la UE como plan B. Coste mínimo: desarrollo en local con `docker compose` y despliegue solo para la demo y la defensa. Fase futura (0023) |
 | Generación con IA | **Genkit** con la IA del jugador (BYOK) u **Ollama** en local; la clave nunca sale de su equipo. Fase futura (0015 y 0016) |
 | Tests | **TDD con IA, ligado al SDD**: rojo → verde → refactor, al menos un test por criterio EARS, pirámide de tests con *fakes* de los puertos, cobertura del 80 % en líneas y ramas y del 100 % en el dominio, `core/` (0020 y 0026), y tests unitarios en el pre-commit |
-| Implementación | **En bucle**: el agente principal especifica cada tarea en una ficha; el tester (Sonnet) escribe los tests en rojo, el generador (Sonnet) escribe el código y el evaluador (Opus) revisa. Solo se revisa el último cambio, con la suite entera, y hay un máximo de tres vueltas de corrección por tarea (0024) |
+| Implementación | **En bucle**: el agente principal especifica cada tarea en una ficha; el tester (Sonnet) escribe los tests en rojo, el generador (Sonnet) escribe el código y el panel de evaluación revisa. Solo se revisa el último cambio, con la suite entera, y hay un máximo de tres vueltas de corrección por tarea (0024) |
+| Evaluación | **Panel**: el evaluador funcional (Opus) siempre, y los de arquitectura (Sonnet) y seguridad (Opus) según el riesgo de la tarea. Un verificador (Opus) intenta refutar cada hallazgo, y solo los confirmados vuelven al generador, si se puede con un test de regresión en rojo. Al final de la spec, el panel completo (0031) |
+| Ramas | **Una rama por spec**, `spec/NNN-<funcionalidad>`, y una sola abierta a la vez. Claude hace un commit por tarea en la rama, sin coautor, y la sube a GitHub. El unificador comprueba la lista de integración, y el merge a `main` solo se hace cuando el autor dice "integra" (0030) |
 | Paquetes | **Tres paquetes en el workspace**: `core/` (las reglas del juego, en Python puro y sin dependencias), `game/` (el cliente Pyxel) y `server/` (el backend). Los dos últimos dependen de `core/` y no se importan entre sí, así que el servidor valida con las mismas reglas sin instalar Pyxel (0026) |
 | Specs | **Carpeta `specs/` en la raíz**, con una carpeta numerada por spec (y sus fichas) y un índice con el estado de cada una: hechas, en curso, aplazadas o descartadas (0025) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
@@ -63,7 +65,7 @@ TFM/
 ├── .gitignore  .gitattributes  .env.example
 ├── .claude/
 │   ├── settings.json         ← hook SessionStart (usuario de Git y CONTINUIDAD.md) y, con la tarea 5, permisos de calidad
-│   ├── agents/               ← tester, generador y evaluador (bucle de /implementar)
+│   ├── agents/               ← tester, generador, panel de evaluación y unificador (bucle de /implementar)
 │   └── skills/
 │       ├── README.md         ← índice: una línea por skill y por agente
 │       └── <skill>/          ← SKILL.md y sus plantillas
@@ -126,25 +128,30 @@ Resumen. El detalle y el estado de cada tarea están en [tareas.md](tareas.md).
 | `bitacora` | Gestión | Anota, por bloques y durante la sesión, el trabajo con IA (qué se pidió, qué se hizo, qué se corrigió) para la memoria |
 | `coherencia` | Gestión | Comprueba que la documentación es coherente y está al día: enlaces, rangos, estados, tablas de skills y agentes, índice de specs, nombres canónicos y sesión del día |
 | `cierre` | Gestión | Cierra la sesión: plan, decisiones, bitácora, `CONTINUIDAD.md` al día y `/coherencia` |
-| `implementar` | Desarrollo | Implementa una spec en bucle (decisión 0024): el agente principal escribe la ficha de cada tarea y dirige al tester, al generador y al evaluador → quality gate → actualizar el plan |
+| `implementar` | Desarrollo | Implementa una spec en bucle y en su rama (decisiones 0024, 0030 y 0031): el agente principal escribe la ficha de cada tarea y dirige al tester, al generador y al panel de evaluación → commit en la rama → panel final y unificador → merge cuando el autor dice "integra" |
 | `revision-arquitectura` | Calidad | Revisa Clean Architecture y SOLID y ejecuta `lint-imports` |
 | `revision-seguridad` | Seguridad | Revisión OWASP Top 10 2025 (API Top 10 2023 cuando exista el backend y GenAI LLM Top 10 2026 cuando exista la generación con IA), con bandit y pip-audit. Se basa en la skill `owasp-api-security` del módulo 10 del máster |
 
 ## Agentes del proyecto (`.claude/agents/`)
 
-Subagentes del bucle de `/implementar` (decisión 0024). Empiezan con el contexto limpio y solo revisan el último cambio.
+Subagentes del bucle de `/implementar` (decisiones 0024, 0030 y 0031). Empiezan con el contexto limpio y solo revisan el último cambio. Ninguno hace commits.
 
 | Agente | Modelo | Qué hace |
 |---|---|---|
-| `tester` | Sonnet | Escribe los tests en rojo de la ficha y verifica el cambio del generador: suite entera, casos límite y casos negativos |
-| `generador` | Sonnet | Crea la interfaz, escribe el código mínimo hasta el verde, refactoriza y corrige solo los hallazgos que recibe. Nunca toca los tests |
-| `evaluador` | Opus | Revisa el diff de la vuelta contra la ficha y la spec: tests, capas, SOLID, seguridad y calidad. Solo lee; no corrige |
+| `tester` | Sonnet | Escribe los tests en rojo de la ficha, verifica el cambio del generador (suite entera, casos límite y casos negativos) y convierte cada bug confirmado en un test de regresión en rojo |
+| `generador` | Sonnet | Crea la interfaz, escribe el código mínimo hasta el verde, refactoriza y corrige solo los hallazgos confirmados. Nunca toca los tests |
+| `evaluador` | Opus | Evaluación funcional, en todas las vueltas: criterios, lógica, casos límite, errores y calidad de los tests y del código. Solo lee |
+| `evaluador-arquitectura` | Sonnet | Capas, regla de dependencias, puertos, SOLID y `lint-imports`, si la ficha lo activa y en el panel final. Solo lee |
+| `evaluador-seguridad` | Opus | OWASP, codificación segura, controles de `design.md` y bandit, si la ficha lo activa y en el panel final. Solo lee |
+| `verificador` | Opus | Intenta refutar cada hallazgo y lo da por confirmado, plausible o descartado, siempre con evidencia. Solo lee |
+| `unificador` | Sonnet | Al terminar la spec, comprueba la lista de integración de su rama y prepara el informe y el mensaje del merge. No une nada. Solo lee |
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0029 se tomaron en esta fase. Dos están sustituidas en parte:
+Las decisiones 0001 a 0031 se tomaron en esta fase. Tres están sustituidas en parte:
 - la 0004, por la 0026, que lleva el dominio a `core/`;
-- la 0007, por la 0025, que cambia dónde viven las specs.
+- la 0007, por la 0025, que cambia dónde viven las specs;
+- la 0024, por la 0030, que añade la rama por spec, los commits del bucle y la integración, y por la 0031, que cambia el evaluador único por un panel.
 
 Ver el [resumen de decisiones](../../DECISIONES.md).
 
@@ -166,4 +173,5 @@ La carpeta `.git` también se sincroniza. Si dos equipos trabajan a la vez sobre
 - [ ] El proyecto se instala sin uv, con `venv` y `pip` desde `requirements-lock.txt`, y pasa los tests: lo comprueba un job del CI (decisión 0027).
 - [ ] El esqueleto andante abre la ventana de Pyxel y el sprite se mueve.
 - [ ] La lógica del esqueleto andante se ha hecho con TDD (rojo → verde → refactor), en bucle (decisión 0024) y a partir de su spec en `specs/`. Sus fichas y la bitácora lo recogen.
-- [ ] Las skills y los agentes aparecen en Claude Code (`/agents` muestra el `tester`, el `generador` y el `evaluador`). `/estado` resume correctamente el plan.
+- [ ] El esqueleto andante se ha implementado en su rama, `spec/001-esqueleto-andante`, con un commit por tarea, el panel de evaluación y el unificador, y se ha integrado en `main` cuando el autor dijo "integra" (decisiones 0030 y 0031).
+- [ ] Las skills y los agentes aparecen en Claude Code (`/agents` muestra el `tester`, el `generador`, el `evaluador`, el `evaluador-arquitectura`, el `evaluador-seguridad`, el `verificador` y el `unificador`). `/estado` resume correctamente el plan.

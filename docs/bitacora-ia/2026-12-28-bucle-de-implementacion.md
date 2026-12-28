@@ -29,6 +29,10 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - si convenía tener el repositorio en una cuenta personal y firmar los commits con otro correo;
   - qué algoritmo de hash elegir;
   - una descripción para el repositorio.
+- **Bloque 8**, pedido por `rogermasias`, con una segunda opinión porque le parecía delicado:
+  - una rama por spec, con el mismo nombre que la spec, para hacer en ella el bucle;
+  - al final, un agente **unificador** que una la rama con `main` cuando todo esté validado;
+  - después, varios evaluadores con roles, criterios o criticidades distintos, para tener varios puntos de vista y poder determinar si un bug es real, aunque se gasten más tokens.
 
 ## Qué hizo la IA
 
@@ -100,6 +104,23 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Preparó `LICENSE` y el `README.md` de la raíz**, a petición del autor:
   - `LICENSE`: el texto oficial de la AGPL-3.0, descargado de gnu.org y sin cambios. Comprobó que está completo, con las secciones de la 0 a la 17;
   - `README.md`: la portada del repositorio. La primera versión explicaba sobre todo el método y la estructura. A petición del autor, la IA la reescribió para presentar el juego: el lema ("Forja tu reino. Juégalo. Compártelo."), la idea, lo que ofrecerá, la hoja de ruta y unas insignias. El método, la instalación y la licencia quedan en secciones cortas al final.
+- **Dio su opinión sobre la rama por spec y el unificador**: a favor de la rama, en contra de que un agente escriba en `main` por su cuenta.
+  - A favor de la rama: `main` siempre en verde, un intento fallido no ensucia nada, es el estándar y, para la memoria, cada spec se ve como una unidad en el historial.
+  - En contra del merge automático: es el paso más delicado, y el agente juzgaría su propio trabajo (agencia excesiva). Propuso que el unificador compruebe una lista objetiva y prepare un informe, y que el merge lo haga la sesión principal cuando el autor diga "integra".
+  - Señaló lo que cambiaba: hasta ahora, los commits los hacía solo el autor, y la 0024 decía que ningún agente los hacía. También que no puede haber commits en rojo (el pre-commit pasa los tests) y que la protección de ramas de GitHub no está en el plan gratuito para repositorios privados (lo comprobó en la documentación de GitHub).
+  - El autor eligió: el merge con su "integra", commits de Claude en la rama (uno por tarea), sin la línea de coautor, y el push de las ramas `spec/*` sin preguntar.
+- **Dio su opinión sobre varios evaluadores**: a favor, con dos matices.
+  - Más evaluadores encuentran más fallos, pero también más falsos positivos, y varios agentes del mismo modelo comparten puntos ciegos: que coincidan no demuestra nada. Lo que demuestra un bug es un test que falla.
+  - En una tarea pequeña, un especialista sin nada que revisar tiende a inventarse algo. El panel completo rinde en la spec entera.
+  - Propuso un panel de cuatro agentes (funcional, arquitectura, seguridad y un verificador escéptico), con los especialistas según el riesgo de la tarea y el panel completo al final, y que un bug solo se corrija si se confirma, primero con un test de regresión en rojo. Desaconsejó las votaciones y los evaluadores "duros" o "blandos".
+  - El autor aceptó los roles ("más claro; el falso positivo me preocupa"), dejó a la IA decidir cuándo actúa cada uno para que encaje con el SDD y el TDD, y aceptó que un bug confirmado necesite un test en rojo.
+- **Registró las decisiones 0030 y 0031**, que sustituyen en parte a la 0024, y las propagó:
+  - creó los agentes `evaluador-arquitectura`, `evaluador-seguridad`, `verificador` y `unificador`;
+  - convirtió el `evaluador` en evaluador funcional, añadió al `tester` el modo `REGRESIÓN` y ajustó el `generador` para que solo corrija hallazgos confirmados;
+  - reescribió `/implementar`: la rama, el panel por riesgo, la verificación de hallazgos, la regresión, el commit por tarea, el panel final, el unificador y la integración;
+  - actualizó la plantilla de la ficha (sección "Evaluación" y veredictos del verificador), `/spec` y su plantilla `tasks.md`, `/coherencia`, `/cierre` y las dos revisiones;
+  - actualizó `CLAUDE.md` (regla estable de los commits, automatismos, mapa de carpetas, procedimiento, "Confirmar antes de", convenciones y tablas), el plan, `specs/README.md`, `docs/entorno/git-y-github.md` (sección "Ramas de las specs") y `CONTINUIDAD.md`.
+  - Los permisos de Git de `.claude/settings.json` quedan anotados en la tarea 9, para hacerlos con la confirmación del autor.
 
 ## Decisiones tomadas
 
@@ -109,6 +130,8 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - [0027 — Plan de salida de uv: el proyecto también se instala con pip](../decisiones/0027-plan-de-salida-de-uv.md). Aceptada. Mantiene la [0005](../decisiones/0005-uv-monorepo.md) y la completa.
 - [0028 — Nombre del juego: interno `yunque` y comercial Realmsmith](../decisiones/0028-nombre-del-juego.md). Aceptada. Concreta los nombres de paquete que la 0026 dejó como provisionales.
 - [0029 — Repositorio en GitHub: cuenta `rogermasias`, licencia AGPL-3.0 y SHA-1](../decisiones/0029-repositorio-licencia-e-identidad.md). Aceptada.
+- [0030 — Una rama por spec, commits del bucle e integración con el unificador](../decisiones/0030-ramas-por-spec-e-integracion.md). Aceptada. Sustituye en parte a la [0024](../decisiones/0024-implementacion-en-bucle.md): los commits y el cierre de la funcionalidad.
+- [0031 — Panel de evaluación: evaluadores especialistas y verificador de hallazgos](../decisiones/0031-panel-de-evaluacion.md). Aceptada. Sustituye en parte a la 0024: el evaluador único.
 
 ## Correcciones del autor
 
@@ -116,6 +139,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Las specs, separadas y a la vista.** La IA había previsto guardar la ficha dentro de `tasks.md` y mantener las specs dentro de cada fase. El autor rechazó la primera versión de la decisión y pidió una carpeta `specs/` con cada spec bien separada. La IA vio que eso contradecía la 0007, aceptada, y preguntó cómo registrarlo antes de seguir.
 - **Una sola identidad para el TFM.** El autor aceptó primero la dirección privada de GitHub y la corrección de los commits anteriores. Mientras la IA lo registraba, decidió seguir con su cuenta y su correo de siempre, porque todo el TFM está registrado con ellos y quiere que el tribunal lo identifique sin dudas. Como la decisión 0029 todavía no estaba cerrada, la IA la ajustó en lugar de crear otra que la sustituyera, y dejó constancia del cambio en su contexto y en sus alternativas. Avisó también de que no hay que activar en GitHub el bloqueo de pushes que exponen el correo.
 - **Una portada que venda el juego.** El primer README hablaba sobre todo de la arquitectura y las decisiones. El autor pidió una descripción del proyecto en sí, "vendible, bonita y llamativa". La IA la reescribió solo con lo que ya está decidido (forjar mundos con IA, mundos de la comunidad, juego sin conexión, navegador, ranking y la clave del jugador en su equipo). No adelantó historia, combate ni personajes, porque el diseño del juego tiene su propia fase (decisión 0008).
+- **Sin coautor en los commits de la IA.** La IA propuso que los commits del bucle llevaran la línea `Co-Authored-By: Claude`, para distinguir en el historial lo que escribe la IA. El autor prefirió no ponerla. Lo que ha hecho el bucle se ve por la rama `spec/*` y por las fichas de cada tarea.
 
 ## Ficheros creados o modificados
 
@@ -123,7 +147,9 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md`, `0026-paquete-core-compartido.md`, `0027-plan-de-salida-de-uv.md`, `0028-nombre-del-juego.md` y `0029-repositorio-licencia-e-identidad.md`;
   - `docs/entorno/sin-uv.md` y `docs/entorno/git-y-github.md`;
   - `README.md` y `LICENSE`, en la raíz;
+  - `docs/decisiones/0030-ramas-por-spec-e-integracion.md` y `0031-panel-de-evaluacion.md`;
   - `.claude/agents/tester.md`, `generador.md` y `evaluador.md`;
+  - `.claude/agents/evaluador-arquitectura.md`, `evaluador-seguridad.md`, `verificador.md` y `unificador.md`;
   - `.claude/skills/implementar/plantillas/ficha.md`;
   - `specs/README.md`;
   - `core/README.md`, `game/README.md` y `server/README.md`;
@@ -157,10 +183,13 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Lo que no se puede deshacer, se decide antes del primer push**: el algoritmo de hash, la licencia y la historia de los commits. Después, cambiarlos es caro o imposible.
 - **Un nombre se elige antes de que el código lo use.** Separar el nombre interno del comercial permite cambiar el segundo cuando haga falta, por una marca o por el diseño, sin tocar el código.
 - **Una herramienta cómoda pero no estándar se acepta si la salida está probada, no solo escrita.** Un documento de pasos se queda desfasado sin que nadie lo note; un job del CI que los ejecuta, no.
+- **Un agente no debe poder dar por bueno su propio trabajo y publicarlo.** El paso que cambia la versión buena del proyecto lo decide una persona, con un informe objetivo delante. El control se pone también en los permisos, para que no dependa de que la IA se acuerde.
+- **Más revisores no es más verdad.** Varios agentes del mismo modelo comparten puntos ciegos, y un agente al que se le pide buscar fallos tiende a encontrarlos. Lo que separa un bug real de un falso positivo es una prueba: un test que falla.
 - **Separar pronto lo que comparten el cliente y el servidor sale barato.** Hoy cuesta una carpeta y un README; hacerlo con código escrito obligaría a mover módulos y tests, y a rehacer los contratos de capas.
 
 ## Siguiente paso
 
 - Tarea 4: instalar uv, con la confirmación del autor, y crear el workspace con los paquetes `core` y `game`, con un `pyproject.toml` estándar y `requirements-lock.txt`. Probar a mano los pasos de `docs/entorno/sin-uv.md`.
-- Probar el bucle por primera vez con la tarea 10 (esqueleto andante), con su spec pequeña en `specs/001-esqueleto-andante/`, cuando el autor arranque la parte técnica (tareas 4 y 5).
+- Probar el bucle por primera vez con la tarea 10 (esqueleto andante), con su spec pequeña en `specs/001-esqueleto-andante/`, cuando el autor arranque la parte técnica (tareas 4 y 5). Será también la primera rama `spec/001-esqueleto-andante`, el primer panel de evaluación y la primera medida de cuántos agentes actúan por tarea.
+- Permisos de Git del bucle en `.claude/settings.json` (decisión 0030), con la confirmación del autor.
 - Mientras tanto, seguir con la tarea 2 (visión y requisitos transversales) o la tarea 7 (arquitectura).

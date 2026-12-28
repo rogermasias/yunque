@@ -41,10 +41,27 @@ Firmas públicas que crea o usa la tarea, con sus tipos. Si son nuevas, el gener
 
 <Entradas, ficheros, red o datos que toca la tarea, y el control de `design.md` que aplica. Si no aplica, dilo y explica por qué.>
 
+## Evaluación (decisión 0031)
+
+El `evaluador` funcional actúa siempre. Los especialistas, según el riesgo de la tarea; en caso de duda, se activan.
+
+| Especialista | ¿Actúa? | Por qué |
+|---|---|---|
+| `evaluador-arquitectura` | Sí · No | Crea módulos, puertos o adaptadores, o cruza capas o el composition root… |
+| `evaluador-seguridad` | Sí · No | Toca entradas externas, ficheros, red, configuración, persistencia, usuarios, dependencias o IA… |
+
 ## Registro del bucle
 
 | Vuelta | Paso | Rol | Resultado | Hallazgos |
 |---|---|---|---|---|
 | 0 | Rojo | tester | … | — |
 
-**Hallazgos menores pendientes para el autor:** …
+**Veredictos del verificador:**
+
+| Id | Veredicto | Evidencia | Qué se hizo |
+|---|---|---|---|
+| F1 | Confirmado · Plausible · Descartado | … | Test de regresión y corrección · Anotado para el autor · Motivo del descarte |
+
+**Pendiente para el autor:** hallazgos plausibles y menores.
+
+**Commit de la tarea:** `<hash corto>` en `spec/NNN-<funcionalidad>` (decisión 0030).

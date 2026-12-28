@@ -14,7 +14,7 @@ Este fichero tiene las **reglas estables** y se carga siempre, también después
 ## Reglas estables
 
 - **Modo plan:** aunque esté activo, edita directamente los `.md` de documentación (`plan/`, `specs/`, `docs/`, `CLAUDE.md`, `CONTINUIDAD.md`, `DECISIONES.md`, `.claude/skills/`, `.claude/agents/`). El autor aprueba cada fichero en la ventana de permisos. **No llames a ExitPlanMode**: el autor lo rechaza siempre. Usa AskUserQuestion solo para dudas reales.
-- **Sin visto bueno explícito del autor, no se hace:** código de producto, `git init`, instalaciones, acciones fuera de esta carpeta ni commits (ver "Confirmar antes de").
+- **Sin visto bueno explícito del autor, no se hace:** código de producto, `git init`, instalaciones, acciones fuera de esta carpeta ni commits (ver "Confirmar antes de"). La única excepción son los commits del bucle de `/implementar`, solo en la rama de la spec; a `main` solo se integra cuando el autor dice "integra" (decisión 0030).
 - El **diseño del juego** (historia, combate, personajes, qué contiene un mundo…) **no se toca** hasta que el autor abra su fase (decisión 0008). Si surge una idea, se anota y se sigue.
 - **Ideas para fases futuras:** se registran como decisión, con sus controles de seguridad, pero **no se implementan** ni cambian el alcance de la fase actual.
 - **Ante una petición ambigua, pregunta primero**, con opciones y una recomendación. No supongas.
@@ -34,7 +34,8 @@ Este fichero tiene las **reglas estables** y se carga siempre, también después
 | Se crea o cambia una skill o un agente | Tablas de skills y de agentes de este fichero, las del README de la fase, el índice `.claude/skills/README.md` y el recuento de `CONTINUIDAD.md` |
 | El autor expresa una preferencia permanente | "Reglas estables" de este fichero y "Cómo trabaja el autor" de `CONTINUIDAD.md` |
 | Termina cualquier cambio de documentación | `/coherencia` y corrige lo que salga |
-| Termina un requisito de código (fases con código) | Quality gate, `/revision-arquitectura` y `/revision-seguridad` |
+| Termina una spec en bucle (fases con código) | Quality gate, panel final, `unificador` e informe al autor. El merge a `main`, solo cuando diga "integra" (decisiones 0030 y 0031) |
+| Se va a cerrar una fase | `/revision-arquitectura` y `/revision-seguridad` sobre el proyecto entero |
 | El autor dice que lo deja ("cerramos", "hasta mañana", "la sesión se va a cerrar"…) | `/cierre` |
 
 ## Matriz de propagación
@@ -66,12 +67,12 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe, todavía sin specs |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
-| `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv (`sin-uv.md`, decisión 0027), y el repositorio de GitHub y la identidad de los commits (`git-y-github.md`, decisión 0029) | Existe |
+| `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv (`sin-uv.md`, decisión 0027), y el repositorio de GitHub, la identidad de los commits y las ramas de las specs (`git-y-github.md`, decisiones 0029 y 0030) | Existe |
 | `docs/` (resto) | `arquitectura/` y `seguridad/` | Se crean bajo demanda |
 | `.claude/skills/` | Skills del proyecto (gestión y desarrollo) con sus plantillas, y un índice de una línea por skill y por agente (`README.md`) | Existe |
-| `.claude/agents/` | Subagentes del bucle de implementación: `tester`, `generador` y `evaluador` (decisión 0024) | Existe |
-| `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Los permisos de calidad, con la tarea 5 | Existe |
-| `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits. Remoto `origin`: el repositorio privado `yunque` de la cuenta `rogermasias` en GitHub, por SSH (decisión 0029; tarea 6) | Existe |
+| `.claude/agents/` | Subagentes del bucle de implementación: `tester`, `generador`, el panel de evaluación (`evaluador`, `evaluador-arquitectura`, `evaluador-seguridad` y `verificador`) y el `unificador` (decisiones 0024, 0030 y 0031) | Existe |
+| `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Los permisos de calidad, con la tarea 5, y los de Git del bucle (decisión 0030), con la confirmación del autor | Existe |
+| `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits. Remoto `origin`: el repositorio privado `yunque` de la cuenta `rogermasias` en GitHub, por SSH (decisión 0029; tarea 6). Cada spec se implementa en su rama, `spec/NNN-<funcionalidad>`, y solo hay una abierta a la vez (decisión 0030) | Existe |
 | `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026) | Solo el README; el código, con las tareas 4 y 10 |
 | `game/` | Cliente Pyxel: `src/yunque/`, `tests/`, `assets/`. Depende de `core/` | Solo el README; el código, con las tareas 4 y 10 |
 | `server/` | Backend FastAPI: API REST pública (decisión 0019), con su contrato `openapi.json` versionado (decisión 0022), y repositorio de mundos (PostgreSQL). Depende de `core/` | Solo el README; fase futura |
@@ -119,6 +120,7 @@ Principios: SOLID, DRY, KISS, YAGNI. Composición antes que herencia. Sin single
      - `design.md`;
      - `tasks.md`.
    - Cada spec tiene su fila y su estado en `specs/README.md`: `Borrador`, `Aprobada`, `En curso`, `Implementada`, `Aplazada` o `Descartada`.
+   - La spec aprobada se sube a `main` con un commit del autor.
    - Después, fuera del modo plan, `/implementar` (paso 4).
    - La spec acompaña al código toda su vida: si cambia el comportamiento, **primero se actualiza la spec**.
    - Las tareas de infraestructura de la Fase 0 sin lógica no necesitan spec; se citan por su número de tarea. Si tienen lógica, como el esqueleto andante, llevan una spec pequeña para usar el bucle (decisión 0024).
@@ -126,14 +128,20 @@ Principios: SOLID, DRY, KISS, YAGNI. Composición antes que herencia. Sin single
    - Ciclo rojo → verde → refactor: el test se escribe antes que el código y se ve fallar por el motivo correcto; después, el código mínimo; después, el refactor con los tests en verde. También en el código sin spec.
    - **En bucle (decisión 0024)**, dirigido por `/implementar`. Por cada tarea:
      - el agente principal hace de **especificador** y escribe la ficha de la tarea (`fichas/tarea-NN.md`);
-     - el `tester` (Sonnet) escribe los tests en rojo, el `generador` (Sonnet) escribe el código mínimo y refactoriza, el `tester` verifica y el `evaluador` (Opus) revisa;
-     - los hallazgos vuelven al generador. El tester y el evaluador solo revisan el último cambio, pero pytest y el quality gate se ejecutan enteros;
+     - el `tester` (Sonnet) escribe los tests en rojo, el `generador` (Sonnet) escribe el código mínimo y refactoriza, y el `tester` verifica;
+     - el **panel de evaluación** revisa (decisión 0031): el `evaluador` funcional (Opus) siempre, y el `evaluador-arquitectura` (Sonnet) y el `evaluador-seguridad` (Opus) cuando la ficha los activa por el riesgo de la tarea;
+     - el `verificador` (Opus) intenta refutar cada hallazgo. Solo los confirmados vuelven al generador y, si se pueden demostrar con un test, primero el `tester` escribe un test de regresión en rojo. Los plausibles y los descartados se anotan y no gastan vueltas;
+     - los revisores solo revisan el último cambio, pero pytest y el quality gate se ejecutan enteros;
      - como máximo, tres vueltas de corrección por tarea; después, decide el autor.
+   - **En su rama (decisión 0030)**: cada spec se implementa en `spec/NNN-<funcionalidad>`, y solo hay una abierta a la vez.
+     - Claude hace un commit por tarea validada, solo en esa rama y sin la línea `Co-Authored-By`, y la sube a GitHub. Nunca `--no-verify` ni `--force`.
+     - Al terminar la spec, el panel completo la revisa entera y el `unificador` comprueba la lista de integración.
+     - El merge a `main` (`--no-ff`) solo se hace cuando el autor dice **"integra"**, y el push de `main`, solo si lo pide.
    - Cada criterio EARS tiene al menos un test, que lo cita en su docstring (`<funcionalidad> R<n>.<m>`).
    - Pirámide de tests: unitarios en `domain` y `application`, con *fakes* de los puertos; integración en `infrastructure`; pocos E2E; tests negativos de seguridad.
    - **Nunca se modifica, borra, salta ni debilita un test para que pase.** Si el test está mal, primero se corrige la spec, con el autor.
 5. **Quality gate** antes de dar algo por hecho (ver Comandos). Sin quality gate en verde no hay "Hecho".
-6. **Revisiones**: `/revision-arquitectura` y `/revision-seguridad` al terminar un requisito relevante y siempre antes de cerrar una fase. Son revisiones completas; el evaluador del bucle solo revisa el diff de cada vuelta.
+6. **Revisiones**: al terminar una spec, el panel final del bucle la revisa entera con las listas de arquitectura y de seguridad (decisión 0031). `/revision-arquitectura` y `/revision-seguridad` revisan el proyecto entero siempre antes de cerrar una fase, o cuando lo pida el autor.
 7. **Documentación al día, por bloques**: decisiones con `/decision`, bitácora por bloques y `/coherencia` (ver "Automatismos" y "Matriz de propagación").
 8. **Cierre de sesión**: `/cierre`. Remata `tareas.md`, las specs, las decisiones, la bitácora y `CONTINUIDAD.md`, y termina con `/coherencia`.
 9. **Fases**: solo el autor decide abrir o cerrar una fase (`/fase`). No se salta de fase ni se adelanta trabajo de fases futuras.
@@ -141,8 +149,10 @@ Principios: SOLID, DRY, KISS, YAGNI. Composición antes que herencia. Sin single
 ### Confirmar antes de
 
 - Instalar software o añadir dependencias nuevas.
-- Crear repositorios remotos, hacer `push` o cualquier acción fuera de esta carpeta.
-- Hacer commits (solo cuando el autor lo pida).
+- Crear repositorios remotos, hacer `push` o cualquier acción fuera de esta carpeta. Excepción: el push de las ramas `spec/*` del bucle no pregunta (decisión 0030). El push forzado nunca se hace.
+- Hacer commits (solo cuando el autor lo pida). Excepción: los commits del bucle en la rama de la spec (decisión 0030).
+- Integrar una rama en `main`: solo cuando el autor diga "integra" (decisión 0030).
+- Borrar una rama.
 - Borrar ficheros o ir en contra de una decisión `Aceptada`.
 - Cambiar la configuración de Claude Code (`.claude/settings.json`: hooks, permisos).
 
@@ -177,6 +187,7 @@ Es un registro **vivo** de las decisiones importantes del proyecto, en formato A
 
   Nunca se registra el email.
 - **Commits (decisión 0029)**: se firman con el correo de la cuenta de GitHub del autor (`rogermasias`), el de la configuración global de Git. No se cambia ni se reescribe la historia. Ver `docs/entorno/git-y-github.md`.
+- **Commits del bucle (decisión 0030)**: los hace Claude, uno por tarea validada, solo en la rama `spec/NNN-<funcionalidad>` y nunca en `main`. Ningún commit lleva la línea `Co-Authored-By`.
 - **Licencia (decisión 0029)**: el código, con AGPL-3.0; los recursos del juego y el nombre Realmsmith, con todos los derechos reservados. Cada dependencia o recurso de terceros nuevo debe tener una licencia compatible.
 
 ## Seguridad (SSDLC)
@@ -240,7 +251,7 @@ Sin uv, con `venv` y `pip`: ver [docs/entorno/sin-uv.md](docs/entorno/sin-uv.md)
 | `/estado` | Resumen del plan: qué está hecho, qué está en curso, qué sigue y qué bloquea |
 | `/fase` | Abrir, actualizar o cerrar una fase (solo a petición del autor) |
 | `/spec` | Crear o actualizar la spec SDD de una funcionalidad en `specs/NNN-<funcionalidad>/`: `requirements.md` (EARS), `design.md` y `tasks.md`, y su fila en `specs/README.md` |
-| `/implementar` | Implementar una spec en bucle (decisión 0024): ficha de cada tarea → tester, generador y evaluador → quality gate → plan al día |
+| `/implementar` | Implementar una spec en bucle y en su rama (decisiones 0024, 0030 y 0031): ficha de cada tarea → tester, generador y panel de evaluación → commit en la rama → panel final y unificador → merge a `main` cuando el autor dice "integra" |
 | `/revision-arquitectura` | Revisión de Clean Architecture y SOLID |
 | `/revision-seguridad` | Revisión OWASP (Top 10 2025, API 2023 y GenAI LLM 2026) con bandit, pip-audit y detect-secrets |
 | `/decision` | Registrar una decisión en `docs/decisiones/` y propagarla según la matriz |
@@ -250,13 +261,17 @@ Sin uv, con `venv` y `pip`: ver [docs/entorno/sin-uv.md](docs/entorno/sin-uv.md)
 
 ## Agentes del proyecto
 
-Subagentes de `.claude/agents/` (decisión 0024). Solo los lanza `/implementar`, empiezan con el contexto limpio y solo revisan el último cambio.
+Subagentes de `.claude/agents/` (decisiones 0024, 0030 y 0031). Solo los lanza `/implementar`, empiezan con el contexto limpio y solo revisan el último cambio. Ninguno hace commits.
 
 | Agente | Modelo | Para qué |
 |---|---|---|
-| `tester` | Sonnet | Escribir los tests en rojo de la ficha y verificar el cambio del generador: suite entera, casos límite y casos negativos |
-| `generador` | Sonnet | Crear la interfaz, escribir el código mínimo hasta el verde, refactorizar y corregir solo los hallazgos que recibe. Nunca toca los tests |
-| `evaluador` | Opus | Revisar el diff de la vuelta contra la ficha y la spec: tests, capas, SOLID, seguridad y calidad. Solo lee; no corrige |
+| `tester` | Sonnet | Escribir los tests en rojo de la ficha, verificar el cambio del generador (suite entera, casos límite y casos negativos) y convertir cada bug confirmado en un test de regresión en rojo |
+| `generador` | Sonnet | Crear la interfaz, escribir el código mínimo hasta el verde, refactorizar y corregir solo los hallazgos confirmados. Nunca toca los tests |
+| `evaluador` | Opus | Evaluación funcional, en todas las vueltas: criterios, lógica, casos límite, errores y calidad de los tests y del código. Solo lee |
+| `evaluador-arquitectura` | Sonnet | Capas, regla de dependencias, puertos, SOLID y `lint-imports`, si la ficha lo activa y en el panel final. Solo lee |
+| `evaluador-seguridad` | Opus | OWASP, codificación segura, controles de `design.md` y bandit, si la ficha lo activa y en el panel final. Solo lee |
+| `verificador` | Opus | Intentar refutar cada hallazgo y darlo por confirmado, plausible o descartado, siempre con evidencia. Solo lee |
+| `unificador` | Sonnet | Al terminar la spec, comprobar la lista de integración de su rama y preparar el informe y el mensaje del merge. No une nada. Solo lee |
 
 ## Entorno
 

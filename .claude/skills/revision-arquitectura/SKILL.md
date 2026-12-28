@@ -8,7 +8,7 @@ argument-hint: [ruta o funcionalidad; por defecto, core/src y game/src]
 
 Skill de **solo lectura**: informa, no corrige. Las correcciones se hacen después con `/implementar`, si el autor lo pide.
 
-En el bucle de `/implementar` (decisión 0024), el subagente `evaluador` aplica los apartados 2 y 3 al diff de cada vuelta. Esta skill hace la revisión **completa**: al terminar una funcionalidad relevante y antes de cerrar una fase.
+En el bucle de `/implementar`, el subagente `evaluador-arquitectura` aplica los apartados 2 y 3 al diff de las vueltas en las que la ficha lo activa, y a la spec entera en el panel final (decisión 0031). Esta skill hace la revisión **completa** del proyecto: antes de cerrar una fase o cuando lo pida el autor.
 
 Alcance: `$ARGUMENTS`. Si está vacío, `core/src/` y `game/src/`, y también `server/` si tiene código. El dominio vive en `core/` (decisión 0026).
 

@@ -77,6 +77,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0027 (plan de salida de uv: el proyecto también se instala con pip) y `docs/entorno/sin-uv.md`, aceptada el 2026-12-28.
 - [x] Decisión 0028 (nombre del juego: interno `yunque` y comercial Realmsmith), aceptada el 2026-12-28.
 - [x] Decisión 0029 (repositorio `yunque` en la cuenta `rogermasias`, licencia AGPL-3.0 y SHA-1) y `docs/entorno/git-y-github.md`, aceptada el 2026-12-28.
+- [x] Decisiones 0030 (una rama por spec, commits del bucle e integración con el unificador) y 0031 (panel de evaluación con verificador de hallazgos), que sustituyen en parte a la 0024, aceptadas el 2026-12-28.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -115,14 +116,21 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
   - agentes `tester` (Sonnet), `generador` (Sonnet) y `evaluador` (Opus) en `.claude/agents/`;
   - `implementar` reescrita como especificador y director del bucle, con la plantilla de la ficha;
   - `spec` (y su plantilla `tasks.md`), `estado`, `coherencia`, `decision`, `revision-arquitectura`, `revision-seguridad` y la plantilla de `fase`, adaptadas a las decisiones 0024 y 0025.
-- [ ] Probar el bucle en la primera tarea con lógica (tarea 10), fuera del modo plan: que cada agente se lance con su modelo, que las instantáneas con `git write-tree` funcionen y que se respete la regla de no tocar los tests.
+- [x] Ramas por spec y panel de evaluación (decisiones 0030 y 0031, 2026-12-28), pedidos por el autor:
+  - agentes nuevos `evaluador-arquitectura` (Sonnet), `evaluador-seguridad` (Opus), `verificador` (Opus) y `unificador` (Sonnet);
+  - `evaluador` convertido en evaluador funcional, `tester` con el modo `REGRESIÓN` y `generador` que solo corrige hallazgos confirmados;
+  - `implementar` reescrita (rama, panel, verificación, commits, panel final, unificador e integración), con la plantilla de la ficha;
+  - `spec` (y su plantilla `tasks.md`), `coherencia`, `cierre`, `revision-arquitectura` y `revision-seguridad`, adaptadas.
+- [ ] Probar el bucle en la primera tarea con lógica (tarea 10), fuera del modo plan: que cada agente se lance con su modelo, que las instantáneas con `git write-tree` funcionen, que se respete la regla de no tocar los tests, que la rama, los commits y el push de `spec/*` funcionen y que el verificador filtre los falsos positivos. Medir cuántos agentes actúan por tarea (decisión 0031).
 - [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
+- [ ] Permisos de Git del bucle en `.claude/settings.json` (decisión 0030), **previa confirmación**: que el merge, el push a `main`, el borrado de ramas y `git reset --hard` pidan permiso siempre; que el push forzado y `--no-verify` estén prohibidos; y que el push de las ramas `spec/*` no pregunte. Probar cada regla antes de darla por buena.
 
 ### 10. Esqueleto andante — Pendiente
 - [ ] Ventana Pyxel con un sprite que se mueve por una cuadrícula. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
 - [ ] Lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`.
 - [ ] La lógica del dominio y de `application` se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
 - [ ] Spec pequeña `specs/001-esqueleto-andante/`, para implementar esa lógica en bucle (decisión 0024). Es también la primera prueba real del bucle.
+- [ ] Implementarla en la rama `spec/001-esqueleto-andante`, con el panel de evaluación, e integrarla en `main` cuando el autor diga "integra" (decisiones 0030 y 0031).
 
 ### 11. Cierre de la Fase 0 — Pendiente
 - [ ] Cumplir todos los criterios de salida del [README](README.md#criterios-de-salida).

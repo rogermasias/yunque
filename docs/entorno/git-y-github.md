@@ -1,6 +1,6 @@
 # Git y GitHub: repositorio, identidad y licencia
 
-Cómo se configura el repositorio de GitHub y con qué identidad se hacen los commits ([decisión 0029](../decisiones/0029-repositorio-licencia-e-identidad.md)). Este documento está vivo: se ajusta si algo cambia.
+Cómo se configura el repositorio de GitHub, con qué identidad se hacen los commits ([decisión 0029](../decisiones/0029-repositorio-licencia-e-identidad.md)) y cómo se usan las ramas de las specs ([decisión 0030](../decisiones/0030-ramas-por-spec-e-integracion.md)). Este documento está vivo: se ajusta si algo cambia.
 
 > **Nunca escribas aquí ni en ningún registro una dirección de correo** (decisión 0021). En los registros solo figura el usuario, `rogermasias`.
 
@@ -30,8 +30,31 @@ Los commits se firman con el correo de la cuenta de GitHub del autor, el que ya 
    git ls-remote origin      # sin salida y sin error: conexión correcta y repositorio vacío
    ```
 
-3. Comprueba que no quedan cambios sin commit (`git status`) y haz el primer push:
+3. Comprueba que no quedan cambios sin commit (`git status`) y haz el primer push (hecho por el autor el 2026-12-28):
 
    ```bash
    git push -u origin main
    ```
+
+## Ramas de las specs
+
+Cada spec se implementa en su propia rama ([decisión 0030](../decisiones/0030-ramas-por-spec-e-integracion.md)). `/implementar` lo hace solo; esto es lo que pasa por debajo, para revisarlo o hacerlo a mano:
+
+| Paso | Quién | Comando |
+|---|---|---|
+| Subir la spec aprobada a `main` | El autor | `git commit` en `main` |
+| Crear la rama | `/implementar` | `git switch -c spec/NNN-<funcionalidad>` desde un `main` limpio |
+| Un commit por tarea validada | `/implementar` | `git commit` en la rama, con `Refs:` y sin `Co-Authored-By` |
+| Subir la rama | `/implementar`, sin preguntar | `git push -u origin spec/NNN-<funcionalidad>` |
+| Integrar en `main` | `/implementar`, solo cuando el autor dice "integra" | `git switch main` y `git merge --no-ff spec/NNN-<funcionalidad>` |
+| Subir `main` | Solo si el autor lo pide | `git push` |
+| Borrar la rama | Solo con la confirmación del autor | `git branch -d spec/NNN-<funcionalidad>` y `git push origin --delete spec/NNN-<funcionalidad>` |
+
+Reglas:
+- solo hay una rama `spec/*` abierta a la vez;
+- nunca se hace un commit del bucle en `main`;
+- nunca se usa `--no-verify` ni `--force`;
+- si un merge da conflictos, se aborta (`git merge --abort`) y decide el autor;
+- para deshacer una spec ya integrada: `git revert -m 1 <commit del merge>`.
+
+En un repositorio privado del plan gratuito de GitHub no se puede proteger `main`: hace falta GitHub Pro (unos 4 $ al mes) o un repositorio público. No hace falta, porque los permisos de `.claude/settings.json` lo controlan en local.

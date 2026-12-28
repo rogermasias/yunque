@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Aceptada |
+| **Estado** | Sustituida en parte por 0030 (ramas, commits e integración) y 0031 (panel de evaluación) |
 | **Fecha** | 2026-12-28 |
 | **Tipo** | Proceso |
 | **Fase** | Fase 0 – Cimientos (tarea 9). Se usa desde la primera tarea con lógica (tarea 10) |

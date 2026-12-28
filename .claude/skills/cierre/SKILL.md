@@ -16,9 +16,10 @@ Objetivo: que la próxima sesión, sin memoria de esta, pueda retomar el trabajo
    - **Reescribe** (no acumules) estas secciones para que reflejen el estado actual: "Última actualización" (fecha y número de sesión), "Dónde estamos", "Siguiente paso recomendado" y "Pendiente de respuesta del autor".
    - **Añade** a "Cómo trabaja el autor", "Contexto que no está en otros ficheros" y "Lecciones de sesiones anteriores" solo lo nuevo y relevante (preferencias, rutas, herramientas instaladas, errores que no hay que repetir). Quita lo que haya quedado obsoleto.
    - **Añade una fila** al "Historial de sesiones", con el usuario de Git que muestra el hook (solo el nombre, nunca el email; decisión 0021) y el enlace a la entrada de la bitácora.
+   - Si hay una rama `spec/*` abierta (decisión 0030), indica en "Dónde estamos" cuál es, en qué tarea se quedó el bucle y si está pendiente de que el autor diga "integra".
    - Escribe para un lector sin contexto: rutas concretas, nada de "lo de antes".
 5. **Preferencias:** si el autor ha expresado una preferencia permanente, añádela también a las "Reglas estables" de `CLAUDE.md`, que siempre se carga, y no solo a `CONTINUIDAD.md`.
 6. **Coherencia:** ejecuta `/coherencia` y corrige lo que salga.
 7. **Resumen al autor:** qué queda guardado, cuál es el siguiente paso y la frase para retomar: *"Continuamos con el TFM"*.
 
-No hagas commits salvo que el autor lo pida.
+No hagas commits salvo que el autor lo pida. La única excepción son los commits del bucle de `/implementar` en la rama de la spec (decisión 0030).

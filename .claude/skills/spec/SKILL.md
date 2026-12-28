@@ -69,8 +69,9 @@ Cuando el autor apruebe un fichero, cambia su estado a `Aprobado` y rellena **Ap
 ### 3. `tasks.md`
 
 - Checklist ordenada de pasos pequeños. Cada tarea indica los criterios que cubre (por ejemplo, `R1.2`) y empieza por el test (TDD).
-- Las tareas tienen que ser pequeñas: cada una es una vuelta del bucle de `/implementar` (decisión 0024), y el tester y el evaluador solo revisan su cambio.
+- Las tareas tienen que ser pequeñas: cada una es una vuelta del bucle de `/implementar` (decisión 0024), con un commit propio en la rama de la spec (decisión 0030), y el tester y el panel de evaluación solo revisan su cambio (decisión 0031).
 - Añade la spec al `tareas.md` de la fase, con una fila "Spec NNN `<funcionalidad>`" que enlace a su carpeta en `specs/`.
+- Cuando el autor apruebe los tres ficheros, propónle el mensaje del commit de la spec: va en `main` y lo hace él. `/implementar` crea la rama `spec/NNN-<funcionalidad>` a partir de ese commit (decisión 0030).
 
 ## Spec-anchored: mantener la spec viva
 

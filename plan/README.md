@@ -50,16 +50,20 @@ El TDD tiene el mismo peso que la spec (decisión 0020). La spec dice **qué** d
 
 ### Implementación en bucle
 
-`/implementar` implementa cada spec tarea a tarea, en bucle (decisión 0024):
+`/implementar` implementa cada spec tarea a tarea, en bucle (decisión 0024) y en su propia rama, `spec/NNN-<funcionalidad>` (decisión 0030):
 
-1. **Ficha:** el agente principal hace de especificador y escribe la ficha de la tarea.
+1. **Ficha:** el agente principal hace de especificador y escribe la ficha de la tarea. En ella decide, por el riesgo de la tarea, qué evaluadores especialistas actúan.
 2. **Rojo:** el `tester` (Sonnet) escribe los tests y los ve fallar.
 3. **Verde y refactor:** el `generador` (Sonnet) escribe el código mínimo y lo limpia, sin tocar los tests.
 4. **Verificación:** el `tester` ejecuta la suite entera y busca casos límite y negativos del cambio.
-5. **Evaluación:** el `evaluador` (Opus) revisa el cambio contra la ficha y la spec.
-6. **Correcciones:** los hallazgos vuelven al generador, y el tester y el evaluador solo revisan esa corrección. Como máximo, tres vueltas por tarea; después, decide el autor.
+5. **Evaluación (decisión 0031):** el panel revisa el cambio contra la ficha y la spec. El `evaluador` funcional (Opus) actúa siempre; el `evaluador-arquitectura` (Sonnet) y el `evaluador-seguridad` (Opus), si la ficha los activa.
+6. **Verificación de los hallazgos:** el `verificador` (Opus) intenta refutar cada hallazgo y lo da por confirmado, plausible o descartado, con evidencia.
+7. **Correcciones:** solo los hallazgos confirmados vuelven al generador. Si se pueden demostrar con un test, primero el `tester` escribe un test de regresión en rojo. Después, solo se revisa esa corrección. Como máximo, tres vueltas por tarea; después, decide el autor.
+8. **Commit:** Claude hace un commit de la tarea, solo en la rama de la spec, y la sube a GitHub.
 
-El bucle se ejecuta fuera del modo plan, y ningún agente hace commits.
+Al terminar todas las tareas, el panel completo revisa la spec entera, y el `unificador` (Sonnet) comprueba la lista de integración y prepara un informe. **El merge a `main` solo se hace cuando el autor dice "integra".**
+
+El bucle se ejecuta fuera del modo plan. Los subagentes nunca hacen commits, y solo hay una rama de spec abierta a la vez.
 
 ### Decisiones
 

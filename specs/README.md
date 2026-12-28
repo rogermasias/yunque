@@ -12,6 +12,7 @@ Cada spec tiene su propia carpeta: `specs/NNN-<funcionalidad>/`.
 
 Reglas:
 - La spec se crea con `/spec`, en modo plan, y se implementa con `/implementar`.
+- La spec aprobada se sube a `main`. Su implementación va en su propia rama, `spec/NNN-<funcionalidad>`, y solo llega a `main` cuando el autor dice "integra" (decisión 0030). Solo hay una spec en curso a la vez.
 - El número sigue el orden de creación y no se reutiliza.
 - Los tests y los commits citan el nombre, no el número: `<funcionalidad> R<n>.<m>`.
 
