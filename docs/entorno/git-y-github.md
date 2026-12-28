@@ -23,12 +23,15 @@ Los commits se firman con el correo de la cuenta de GitHub del autor, el que ya 
 
 1. En GitHub, crea el repositorio `yunque`, **privado y vacío**: sin README, sin `.gitignore` y sin licencia. El repositorio local ya tiene su historia; si GitHub crea un commit propio, el primer push falla.
    - En "Choose hash algorithm", elige **SHA-1**, el mismo que el del repositorio local (`git rev-parse --show-object-format`). No se puede cambiar después.
-2. Comprueba que no quedan cambios sin commit (`git status`).
-3. En la raíz del proyecto:
+2. Conecta el repositorio local por SSH, con la clave SSH de la cuenta `rogermasias` (hecho el 2026-12-28):
 
    ```bash
-   git remote add origin https://github.com/rogermasias/yunque.git
-   git push -u origin main
+   git remote add origin git@github.com:rogermasias/yunque.git
+   git ls-remote origin      # sin salida y sin error: conexión correcta y repositorio vacío
    ```
 
-   La primera vez, Git para Windows abre el navegador para iniciar sesión en GitHub.
+3. Comprueba que no quedan cambios sin commit (`git status`) y haz el primer push:
+
+   ```bash
+   git push -u origin main
+   ```

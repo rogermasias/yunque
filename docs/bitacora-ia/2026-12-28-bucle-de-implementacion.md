@@ -96,6 +96,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Planteó los riesgos de firmar con un correo y publicar en otra cuenta** (propiedad, continuidad y privacidad) y propuso la dirección privada de GitHub, corrigiendo los commits anteriores antes del primer push. El autor lo aceptó, pero cambió de idea antes de que la IA terminara de registrarlo (ver "Correcciones del autor").
 - **Registró la decisión 0029** y escribió los pasos en `docs/entorno/git-y-github.md`: crear el repositorio, la identidad de los commits y el primer push. Lo propagó a `CLAUDE.md` (mapa de carpetas y convenciones de commits y licencia), al plan (la tarea 6 pasa a "En curso") y a `CONTINUIDAD.md`.
 - **Propuso una descripción para el repositorio**, en español y en inglés, y unas etiquetas.
+- **Conectó el repositorio local con GitHub**, a petición del autor: añadió el remoto `origin` por SSH y comprobó la conexión con `git ls-remote`, sin subir nada. El primer push queda para cuando el autor lo pida.
 
 ## Decisiones tomadas
 
