@@ -96,7 +96,10 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Planteó los riesgos de firmar con un correo y publicar en otra cuenta** (propiedad, continuidad y privacidad) y propuso la dirección privada de GitHub, corrigiendo los commits anteriores antes del primer push. El autor lo aceptó, pero cambió de idea antes de que la IA terminara de registrarlo (ver "Correcciones del autor").
 - **Registró la decisión 0029** y escribió los pasos en `docs/entorno/git-y-github.md`: crear el repositorio, la identidad de los commits y el primer push. Lo propagó a `CLAUDE.md` (mapa de carpetas y convenciones de commits y licencia), al plan (la tarea 6 pasa a "En curso") y a `CONTINUIDAD.md`.
 - **Propuso una descripción para el repositorio**, en español y en inglés, y unas etiquetas.
-- **Conectó el repositorio local con GitHub**, a petición del autor: añadió el remoto `origin` por SSH y comprobó la conexión con `git ls-remote`, sin subir nada. El primer push queda para cuando el autor lo pida.
+- **Conectó el repositorio local con GitHub**, a petición del autor: añadió el remoto `origin` por SSH y comprobó la conexión con `git ls-remote`, sin subir nada. El primer push lo hizo el autor.
+- **Preparó `LICENSE` y el `README.md` de la raíz**, a petición del autor:
+  - `LICENSE`: el texto oficial de la AGPL-3.0, descargado de gnu.org y sin cambios. Comprobó que está completo, con las secciones de la 0 a la 17;
+  - `README.md`: la portada del repositorio. La primera versión explicaba sobre todo el método y la estructura. A petición del autor, la IA la reescribió para presentar el juego: el lema ("Forja tu reino. Juégalo. Compártelo."), la idea, lo que ofrecerá, la hoja de ruta y unas insignias. El método, la instalación y la licencia quedan en secciones cortas al final.
 
 ## Decisiones tomadas
 
@@ -112,12 +115,14 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Un rol más al principio.** La primera propuesta empezaba por los tests. El autor añadió el especificador para que el desarrollo quede concretado antes de que actúe nadie. La IA propuso que fuera el agente principal y que dejara una ficha por tarea.
 - **Las specs, separadas y a la vista.** La IA había previsto guardar la ficha dentro de `tasks.md` y mantener las specs dentro de cada fase. El autor rechazó la primera versión de la decisión y pidió una carpeta `specs/` con cada spec bien separada. La IA vio que eso contradecía la 0007, aceptada, y preguntó cómo registrarlo antes de seguir.
 - **Una sola identidad para el TFM.** El autor aceptó primero la dirección privada de GitHub y la corrección de los commits anteriores. Mientras la IA lo registraba, decidió seguir con su cuenta y su correo de siempre, porque todo el TFM está registrado con ellos y quiere que el tribunal lo identifique sin dudas. Como la decisión 0029 todavía no estaba cerrada, la IA la ajustó en lugar de crear otra que la sustituyera, y dejó constancia del cambio en su contexto y en sus alternativas. Avisó también de que no hay que activar en GitHub el bloqueo de pushes que exponen el correo.
+- **Una portada que venda el juego.** El primer README hablaba sobre todo de la arquitectura y las decisiones. El autor pidió una descripción del proyecto en sí, "vendible, bonita y llamativa". La IA la reescribió solo con lo que ya está decidido (forjar mundos con IA, mundos de la comunidad, juego sin conexión, navegador, ranking y la clave del jugador en su equipo). No adelantó historia, combate ni personajes, porque el diseño del juego tiene su propia fase (decisión 0008).
 
 ## Ficheros creados o modificados
 
 - Nuevos:
   - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md`, `0026-paquete-core-compartido.md`, `0027-plan-de-salida-de-uv.md`, `0028-nombre-del-juego.md` y `0029-repositorio-licencia-e-identidad.md`;
   - `docs/entorno/sin-uv.md` y `docs/entorno/git-y-github.md`;
+  - `README.md` y `LICENSE`, en la raíz;
   - `.claude/agents/tester.md`, `generador.md` y `evaluador.md`;
   - `.claude/skills/implementar/plantillas/ficha.md`;
   - `specs/README.md`;

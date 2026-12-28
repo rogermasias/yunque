@@ -59,6 +59,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 
 | Carpeta | Contenido | Estado |
 |---|---|---|
+| `README.md` y `LICENSE` | La portada del repositorio (qué es Realmsmith y qué ofrecerá, la hoja de ruta, cómo se construye, cómo instalarlo y la licencia) y el texto oficial de la AGPL-3.0, sin cambios (decisión 0029) | Existe |
 | `CONTINUIDAD.md` | **Estado y punto de continuidad entre sesiones** (lo carga el hook; se actualiza por bloques y con `/cierre`) | Existe |
 | `DECISIONES.md` | **Resumen de todas las decisiones** (qué y por qué) | Existe |
 | `plan/` | Qué y cuándo: fases y tareas | Existe |

@@ -16,7 +16,7 @@
 ## Dónde estamos
 
 - **Fase actual: Fase 0 – Cimientos**, en curso. El autor quiere quedarse en ella un tiempo e ir poco a poco.
-- **Existen la documentación, el método y un repositorio Git local** (rama `main`, con el primer commit, `2303bc2`, que hizo el autor el 2026-12-23, y **sin remoto**; tarea 3). Existen las carpetas de los tres paquetes, `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura), **solo con su README** (decisión 0026). Todavía **no hay** código, ni entorno uv, ni `pyproject.toml`.
+- **Existen la documentación, el método y un repositorio Git local** (rama `main`, con el primer commit, `2303bc2`, que hizo el autor el 2026-12-23; tarea 3), **subido a GitHub** desde el 2026-12-28 (el repositorio privado `yunque`, con `LICENSE` y el README de la raíz; decisión 0029). Existen las carpetas de los tres paquetes, `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura), **solo con su README** (decisión 0026). Todavía **no hay** código, ni entorno uv, ni `pyproject.toml`.
 - **Autoría (decisión 0021):** todos los registros llevan el usuario de Git (`rogermasias`), que el hook muestra al empezar. Solo el nombre, nunca el email.
 - **Hecho:**
   - `plan/` (índice y Fase 0);
@@ -26,13 +26,14 @@
   - 3 agentes en `.claude/agents/` para el bucle de `/implementar` (decisión 0024): `tester` y `generador`, con Sonnet, y `evaluador`, con Opus. Claude Code ya los reconoce, pero el bucle todavía no se ha probado;
   - un índice con una línea por skill y por agente en `.claude/skills/README.md`;
   - `.claude/settings.json`, que de momento solo tiene el hook `SessionStart`: muestra el usuario de Git y carga este fichero (decisiones 0018 y 0021);
-  - Git local (tarea 3): `git init -b main`, `.gitignore` y `.gitattributes`. Primer commit (`2303bc2`), hecho por el autor. Remoto `origin` por SSH: el repositorio privado `yunque` de la cuenta `rogermasias` (decisión 0029), todavía vacío, a la espera del primer push;
+  - Git local (tarea 3): `git init -b main`, `.gitignore` y `.gitattributes`. Primer commit (`2303bc2`), hecho por el autor. Remoto `origin` por SSH: el repositorio privado `yunque` de la cuenta `rogermasias` (decisión 0029). El autor hizo el primer push el 2026-12-28;
+  - `README.md` (la portada del repositorio) y `LICENSE` (AGPL-3.0) en la raíz (decisión 0029);
   - registro de decisiones: el resumen está en `DECISIONES.md` y el detalle en `docs/decisiones/` (0001 a 0029; todas aceptadas, salvo dos sustituidas en parte: la 0004, por la 0026, y la 0007, por la 0025). Las decisiones 0015 a 0017, la 0019, la 0022 y la 0023 son de fases futuras (ver "Ideas ya decididas para fases futuras"). La 0020 (TDD con IA, ligado al SDD) da al TDD el mismo peso que al SDD y se aplica desde las tareas 5 y 10. La 0021 añade el usuario de Git a todos los registros. La 0022 fija cómo se trabaja el contrato OpenAPI de la API, y la 0023, dónde se aloja el servidor. La 0024 implementa cada spec en bucle (especificador, tester, generador y evaluador), y la 0025 junta todas las specs en `specs/`, con su estado. La 0026 pone las reglas del juego en un paquete compartido, `core/`, del que dependen `game/` y `server/`, para que el servidor valide con las mismas reglas sin instalar Pyxel. La 0027 es el plan de salida de uv: el proyecto también se instala con `venv` y `pip`, desde un `requirements-lock.txt` con hashes que se mantiene al día solo, y el CI lo comprueba. Los pasos están en `docs/entorno/sin-uv.md`. La 0028 pone nombre al juego: **Realmsmith** es el comercial y **`yunque`** el interno, el de los paquetes (`yunque`, `yunque_core` y `yunque_server`). No se mezclan, así que el comercial se puede cambiar sin tocar el código. La 0029 fija el repositorio de GitHub: `yunque`, privado, en la cuenta `rogermasias` y con SHA-1; los commits siguen con el correo de esa cuenta, sin reescribir la historia; y el código, con licencia AGPL-3.0 (`docs/entorno/git-y-github.md`);
   - bitácora con cinco entradas: la sesión 1 (2026-12-17), la sesión 2 (2026-12-21), la sesión 3 (2026-12-23), la sesión 4 (2026-12-24) y la sesión 5 (2026-12-28).
 - **Tareas de la Fase 0** (`plan/fase-00-cimientos/tareas.md`):
   - hechas: 1 (plan), 3 (Git local, 2026-12-23) y 8 (`CLAUDE.md`);
   - en curso: 2 (completar `plan/`), 4 (ya existen las carpetas `core/`, `game/` y `server/`, el plan de salida de uv y el nombre de los paquetes; falta instalar uv, con confirmación, y crear el workspace con `pyproject.toml` estándar y `requirements-lock.txt`), 7 (`docs/`; falta la arquitectura) y 9 (skills y agentes; faltan los permisos de calidad en `.claude/settings.json`, que llegan con la tarea 5, y probar el bucle en la tarea 10);
-  - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya existe y está conectado como `origin` por SSH; falta el primer push, `LICENSE`, el README de la raíz y el CI;
+  - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya está en GitHub, con el primer push, `LICENSE` y el README de la raíz; falta el CI;
   - pendientes: 5 (herramientas de calidad), 10 (esqueleto andante) y 11 (cierre de fase).
 
 ## Siguiente paso recomendado
@@ -50,7 +51,7 @@ Propón estas opciones al autor, en este orden, y deja que elija:
 
 - ¿Cuándo se arranca el resto de la parte técnica (uv y código)? Git ya está inicializado y tiene el primer commit; para lo demás, solo documentación hasta que lo diga.
 - Instalar uv con `winget install astral-sh.uv`: pendiente de confirmar.
-- Repositorio en GitHub (decisión 0029): lo hace el autor, con los pasos de `docs/entorno/git-y-github.md`. El repositorio `yunque` ya existe (privado, vacío y con SHA-1) y está conectado como `origin` por SSH. Falta el primer push, cuando el autor lo pida. Los commits siguen con el correo de esa cuenta; en GitHub no debe activar "Block command line pushes that expose my email". Después, propón `LICENSE` y el README de la raíz. `gh` no está instalado y no hace falta.
+- Repositorio en GitHub (decisión 0029): `yunque`, privado y con SHA-1, conectado como `origin` por SSH. El primer push lo hizo el autor el 2026-12-28. Los pushes siguientes, solo cuando él lo pida. Los commits siguen con el correo de esa cuenta; en GitHub no debe activar "Block command line pushes that expose my email". `LICENSE` y el README de la raíz ya están hechos; falta el CI. `gh` no está instalado y no hace falta.
 - Excluir `.venv` y las cachés de la sincronización de Synology Drive: acción manual del autor, cuando exista el entorno.
 - Comprobar en TMview (https://www.tmdn.org/tmview/) que **Realmsmith** no es una marca registrada, sobre todo en las clases 9 (software y videojuegos) y 41 (entretenimiento). Lo hace el autor; si lo fuera, se cambia el nombre comercial sin tocar el código (decisión 0028).
 - **Diseño del juego (RPG por turnos): aplazado** (decisión 0008). No propongas nada de diseño hasta que el autor abra su fase.

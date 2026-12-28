@@ -57,9 +57,9 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 
 ### 6. Repositorio en GitHub y CI — En curso
 - [x] Repositorio, licencia e identidad de los commits, pedido por el autor: decisión [0029](../../docs/decisiones/0029-repositorio-licencia-e-identidad.md) y los pasos en [docs/entorno/git-y-github.md](../../docs/entorno/git-y-github.md) (2026-12-28).
-- [ ] `LICENSE` con el texto oficial de la AGPL-3.0 y un `README.md` en la raíz que diga qué es Realmsmith, cómo instalarlo y que los recursos y el nombre quedan fuera de la licencia, **previa confirmación**.
+- [x] `LICENSE` con el texto oficial de la AGPL-3.0, descargado de gnu.org y sin cambios, y un `README.md` en la raíz que presenta Realmsmith (la idea, lo que ofrecerá y la hoja de ruta), cómo se construye, cómo instalarlo y que los recursos y el nombre quedan fuera de la licencia. Pedidos por el autor (2026-12-28).
 - [x] Repositorio privado `yunque` en la cuenta `rogermasias`, vacío y con SHA-1, creado por el autor. Remoto `origin` por SSH (`git@github.com:rogermasias/yunque.git`), añadido a petición del autor, con la conexión comprobada (2026-12-28).
-- [ ] Primer push (`git push -u origin main`), cuando el autor lo pida.
+- [x] Primer push (`git push -u origin main`), hecho por el autor (2026-12-28).
 - [ ] `.github/workflows/ci.yml` con el quality gate, bandit y pip-audit.
 - [ ] Job "sin uv" en el CI: Python 3.12, `venv`, `pip install --require-hashes -r requirements-lock.txt`, los paquetes locales en modo editable y los tests, como en `docs/entorno/sin-uv.md` (decisión 0027).
 
