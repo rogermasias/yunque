@@ -149,7 +149,7 @@ def test_error_message_does_not_include_the_value(creature_id: str, name: str) -
 
 
 def test_creature_is_immutable() -> None:
-    """pantalla-de-carga R6.3: the identity of a creature cannot change after it is built."""
+    """pantalla-de-carga R6.1: the identity of a creature cannot change after it is built."""
     creature = Creature(creature_id=VALID_ID, name=VALID_NAME)
 
     with pytest.raises(FrozenInstanceError):
@@ -159,7 +159,7 @@ def test_creature_is_immutable() -> None:
 
 
 def test_creatures_with_the_same_data_are_equal() -> None:
-    """pantalla-de-carga R6.3: two creatures with the same data are the same value."""
+    """pantalla-de-carga R6.1: two creatures with the same data are the same value."""
     first = Creature(creature_id=VALID_ID, name=VALID_NAME)
     second = Creature(creature_id=VALID_ID, name=VALID_NAME)
 

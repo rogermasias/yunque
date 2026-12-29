@@ -42,7 +42,7 @@ def test_invalid_catalog_error_is_a_value_error() -> None:
 
 
 def test_catalog_entry_is_immutable_and_compared_by_value() -> None:
-    """pantalla-de-carga R6.3: a catalog entry is a value object."""
+    """pantalla-de-carga R6.1: a catalog entry is a value object."""
     entry = build_entry()
 
     with pytest.raises(FrozenInstanceError):
@@ -54,17 +54,17 @@ def test_catalog_entry_is_immutable_and_compared_by_value() -> None:
 
 
 def test_port_returns_the_catalog_entries() -> None:
-    """pantalla-de-carga R6.3: a source of the port provides the catalog entries."""
+    """pantalla-de-carga R3.1: a source of the port provides the catalog entries."""
     source: CreatureCatalogSource = FakeCatalogSource(entries=[build_entry()])
 
     assert source.load() == [build_entry()]
 
 
 def test_port_reports_an_unusable_catalog_with_its_reason() -> None:
-    """pantalla-de-carga R6.3: a discarded catalog is reported with the reason."""
-    source: CreatureCatalogSource = FakeCatalogSource(error="duplicated identifier")
+    """pantalla-de-carga R3.4: a discarded catalog is reported with the reason."""
+    source: CreatureCatalogSource = FakeCatalogSource(error="catalog is not available")
 
     with pytest.raises(CatalogUnavailableError) as error:
         source.load()
 
-    assert str(error.value) == "duplicated identifier"
+    assert str(error.value) == "catalog is not available"
