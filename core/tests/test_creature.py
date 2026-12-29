@@ -1,6 +1,7 @@
 """Tests of the Creature value object."""
 
 from dataclasses import FrozenInstanceError
+from typing import Any
 
 import pytest
 
@@ -234,3 +235,26 @@ def test_error_message_names_the_failing_field(creature_id: str, name: str, fiel
         Creature(creature_id=creature_id, name=name)
 
     assert isinstance(error.value, InvalidCreatureError)
+
+
+class _StrSubclass(str):
+    """A str subclass, which is not an exact built-in type."""
+
+
+@pytest.mark.parametrize(
+    "value",
+    [987654, None, b"a", ["x"], _StrSubclass(VALID_ID)],
+    ids=["int", "none", "bytes", "list", "str-subclass"],
+)
+@pytest.mark.parametrize("field", ["creature_id", "name"])
+def test_rejects_value_that_is_not_an_exact_str(field: str, value: object) -> None:
+    """pantalla-de-carga R6.5: a wrong type is rejected like any broken rule (R6.2).
+
+    The error names the field and never echoes the value (regression of F1).
+    """
+    arguments: dict[str, Any] = {"creature_id": VALID_ID, "name": VALID_NAME, field: value}
+
+    with pytest.raises(InvalidCreatureError, match=rf"^{field} ") as error:
+        Creature(**arguments)
+
+    assert repr(value) not in str(error.value)

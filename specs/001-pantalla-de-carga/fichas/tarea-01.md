@@ -92,3 +92,9 @@ El verificador no actuó: no hubo hallazgos bloqueantes ni importantes. Vueltas 
 - **Fuera del cambio (tarea 5):** el contrato de import-linter de `core` solo prohíbe `yunque` y `pyxel`, así que no detecta otras librerías, aunque su nombre lo promete.
 
 **Commit de la tarea:** el de `feat:` de la tarea 1 en `spec/001-pantalla-de-carga`.
+
+## Corrección del panel final (2026-12-29)
+
+- **F1 (es el pendiente T2): confirmado y corregido.** `Creature` no comprobaba los tipos: con un valor que no era texto salía un `TypeError` o un `AttributeError`, sin indicar el campo (R6.5). T2 se había dejado al parser del catálogo, que la decisión 0035 eliminó.
+- Regresión en rojo (10 casos, `test_rejects_value_that_is_not_an_exact_str`), corrección en `creature.py` (tipo exacto `str`) y revisión del `tester` y de los tres evaluadores, sin hallazgos. Una vuelta.
+- Nota: el texto de los criterios de esta ficha es el de cuando se escribió; el vigente es el de `requirements.md`.
