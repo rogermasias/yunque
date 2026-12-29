@@ -34,13 +34,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
   - [x] Commit en la rama
-- [ ] 4. Caso de uso `ChooseLoadingCreature` y puerto `RandomSource` (`application/choose_loading_creature.py` y `application/shared/random_source.py`), con *fakes* del catálogo y del azar (cubre R3.1, R3.3 y R3.4) · ficha: `fichas/tarea-04.md` · panel: funcional y arquitectura
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 4. Caso de uso `ChooseLoadingCreature` y puerto `RandomSource` (`application/choose_loading_creature.py` y `application/shared/random_source.py`), con *fakes* del catálogo y del azar (cubre R3.1, R3.3 y R3.4) · ficha: `fichas/tarea-04.md` · panel: funcional y arquitectura
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-04.md](fichas/tarea-04.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 5. La Carga: `LoadingStep`, `Loading` y el puerto `Clock` (`application/shared/loading.py` y `application/shared/clock.py`), con un reloj falso (cubre R2.1, R2.2, R2.3, R2.4 y R2.5) · ficha: `fichas/tarea-05.md` · panel: funcional
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
