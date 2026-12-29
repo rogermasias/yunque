@@ -106,13 +106,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 14. El Dibujo en el dominio: `PixelSprite` e `InvalidPixelSpriteError`, en `core/src/yunque_core/pixel_sprite.py`. Solo añade (cubre R6.1, R6.3 y R6.5) · ficha: `fichas/tarea-14.md` · panel: funcional y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 14. El Dibujo en el dominio: `PixelSprite` e `InvalidPixelSpriteError`, en `core/src/yunque_core/pixel_sprite.py`. Solo añade (cubre R6.1, R6.3 y R6.5) · ficha: `fichas/tarea-14.md` · panel: funcional y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-14.md](fichas/tarea-14.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 15. Pintar un Dibujo: un método nuevo de `Screen`, `PyxelScreen` y `RecordingScreen` para pintar un fotograma de un `PixelSprite`, con el negro, la transparencia y el volteo, sin quitar todavía el anterior (cubre R1.4 y R5.2) · ficha: `fichas/tarea-15.md` · panel: funcional y arquitectura
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
