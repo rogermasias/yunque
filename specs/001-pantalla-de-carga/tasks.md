@@ -41,13 +41,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 5. La Carga: `LoadingStep`, `Loading` y el puerto `Clock` (`application/shared/loading.py` y `application/shared/clock.py`), con un reloj falso (cubre R2.1, R2.2, R2.3, R2.4 y R2.5) · ficha: `fichas/tarea-05.md` · panel: funcional
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 5. La Carga: `LoadingStep`, `Loading` y el puerto `Clock` (`application/shared/loading.py` y `application/shared/clock.py`), con un reloj falso (cubre R2.1, R2.2, R2.3, R2.4 y R2.5) · ficha: `fichas/tarea-05.md` · panel: funcional
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-05.md](fichas/tarea-05.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 6. Rutas seguras: `resolve_inside` y `UnsafePathError`, en `infrastructure/shared/safe_paths.py` (cubre R6.4) · ficha: `fichas/tarea-06.md` · panel: funcional y seguridad
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
