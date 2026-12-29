@@ -69,13 +69,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 9. Reloj y azar reales: `MonotonicClock` y `SeededRandom` (`infrastructure/monotonic_clock.py` y `infrastructure/seeded_random.py`), con el `# nosec B311` justificado (cubre R3.1 y R3.2) · ficha: `fichas/tarea-09.md` · panel: funcional y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 9. Reloj y azar reales: `MonotonicClock` y `SeededRandom` (`infrastructure/monotonic_clock.py` y `infrastructure/seeded_random.py`), con el `# nosec B311` justificado (cubre R3.1 y R3.2) · ficha: `fichas/tarea-09.md` · panel: funcional, arquitectura y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-09.md](fichas/tarea-09.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 10. El paseo de la criatura: `Walker`, en `presentation/shared/walker.py`, sin Pyxel (cubre R5.1, R5.2, R5.3 y R5.4) · ficha: `fichas/tarea-10.md` · panel: funcional
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
