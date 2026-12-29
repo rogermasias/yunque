@@ -113,13 +113,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 15. Pintar un Dibujo: un método nuevo de `Screen`, `PyxelScreen` y `RecordingScreen` para pintar un fotograma de un `PixelSprite`, con el negro, la transparencia y el volteo, sin quitar todavía el anterior (cubre R1.4 y R5.2) · ficha: `fichas/tarea-15.md` · panel: funcional y arquitectura
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 15. Pintar un Dibujo: un método nuevo de `Screen`, `PyxelScreen` y `RecordingScreen` para pintar un fotograma de un `PixelSprite`, con el negro, la transparencia y el volteo, sin quitar todavía el anterior (cubre R1.4 y R5.2) · ficha: `fichas/tarea-15.md` · panel: funcional y arquitectura
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-15.md](fichas/tarea-15.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 16. El catálogo en memoria: `CatalogEntry` con `PixelSprite`, `InMemoryCreatureCatalog`, `builtin_creatures.py` con el yunque y `LoadingScene` pintando con el método nuevo. Se quitan `SpriteFrames`, el método anterior de `Screen`, el catálogo en fichero, `game_assets.py`, `safe_paths.py` y `json_files.py`, con sus tests y su contrato de import-linter. Los tests cambian porque ha cambiado la spec (cubre R1.4, R3.4, R5.2 y R6.4) · ficha: `fichas/tarea-16.md` · panel: funcional, arquitectura y seguridad
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
