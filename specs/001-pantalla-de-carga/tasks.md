@@ -127,13 +127,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 17. Composition root: `main.py` y `__main__.py` (log, ventana, adaptadores y escenas), con tests de humo de Pyxel sin ventana (cubre R1.1, R4.4 y R7.1) · ficha: `fichas/tarea-17.md` · panel: funcional, arquitectura y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 17. Composition root: `main.py` y `__main__.py` (log, ventana, adaptadores y escenas), con tests de humo de Pyxel sin ventana (cubre R1.1, R4.4 y R7.1) · ficha: `fichas/tarea-17.md` · panel: funcional, arquitectura y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-17.md](fichas/tarea-17.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 18. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R7.2) aparece en el docstring de al menos un test
 - [ ] 19. Panel final sobre la spec entera (decisión 0031) y documentación al día (esta spec, `specs/README.md`, el plan, la bitácora y `CONTINUIDAD.md`)
 - [ ] 20. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (`uv run --package yunque python -m yunque`). El merge, cuando el autor diga "integra" (decisión 0030)
