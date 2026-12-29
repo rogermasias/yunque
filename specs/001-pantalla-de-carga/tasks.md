@@ -83,13 +83,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 11. Componentes de pantalla en `presentation/shared/`: el puerto `Screen` y `PyxelScreen`, `Scene`, `InputState` y `read_input`, la barra de progreso y el texto centrado, con `RecordingScreen` en los tests (cubre R1.2: la Barra_De_Progreso) · ficha: `fichas/tarea-11.md` · panel: funcional y arquitectura
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 11. Componentes de pantalla en `presentation/shared/`: el puerto `Screen` y `PyxelScreen`, `Scene`, `InputState` y `read_input`, la barra de progreso y el texto centrado, con `RecordingScreen` en los tests (cubre R1.2: la Barra_De_Progreso) · ficha: `fichas/tarea-11.md` · panel: funcional y arquitectura
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-11.md](fichas/tarea-11.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 12. `LoadingScene`, con `texts.py` (los textos y `GAME_NAME`) y `layout.py` (cubre R1.2, R1.3, R1.4, R4.1, R4.2 y R4.3) · ficha: `fichas/tarea-12.md` · panel: funcional y arquitectura
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)

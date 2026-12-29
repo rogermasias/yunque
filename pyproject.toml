@@ -31,13 +31,14 @@ max-complexity = 10
 [tool.mypy]
 python_version = "3.12"
 strict = true
-mypy_path = ["core/src", "game/src"]
+mypy_path = ["core/src", "game/src", "game/tests/support"]
 explicit_package_bases = true
 files = ["core/src", "core/tests", "game/src", "game/tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["core/tests", "game/tests"]
 addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+pythonpath = ["game/tests/support"]
 xfail_strict = true
 
 [tool.coverage.run]
