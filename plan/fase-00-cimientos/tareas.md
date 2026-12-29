@@ -14,7 +14,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 8 | `CLAUDE.md` | Hecho (2026-12-17) | `rogermasias` |
 | 9 | Skills y agentes del proyecto | En curso | `rogermasias` |
 | 10 | Esqueleto andante con Pyxel: pantalla de carga y movimiento por la cuadrícula | En curso | `rogermasias` |
-| Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | Aprobada (2026-12-29) | `rogermasias` |
+| Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | En curso | `rogermasias` |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
 ## Detalle

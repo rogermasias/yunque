@@ -13,13 +13,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
 
 **Panel de cada tarea** (decisión 0031): el `evaluador` funcional actúa siempre. Los especialistas que se indican son una propuesta; la ficha lo confirma.
 
-- [ ] 1. `Creature` e `InvalidCreatureError`, en `core/src/yunque_core/creature.py` (cubre R6.2 y R6.3: los límites del identificador y del nombre) · ficha: `fichas/tarea-01.md` · panel: funcional y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 1. `Creature` e `InvalidCreatureError`, en `core/src/yunque_core/creature.py` (cubre R6.2 y R6.3: los límites del identificador y del nombre) · ficha: `fichas/tarea-01.md` · panel: funcional y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-01.md](fichas/tarea-01.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 2. `choose`, la elección al azar genérica, en `core/src/yunque_core/shared/random_choice.py` (cubre R3.1 y R3.3) · ficha: `fichas/tarea-02.md` · panel: funcional y arquitectura (primer `shared/`)
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)

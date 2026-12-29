@@ -12,6 +12,10 @@ Terminar la spec `001-pantalla-de-carga`: aprobar el `design.md` que se escribi�
 
 ## Qué hizo la IA
 
+### Bloque 3: primera tarea en bucle
+
+Pedido por `rogermasias`. Se abrió la rama `spec/001-pantalla-de-carga` y se implementó la tarea 1 (`Creature`): interfaz, 37 tests en rojo, código mínimo, verificación del tester (19 casos más) y panel de tres evaluadores, sin hallazgos bloqueantes ni importantes y sin vueltas de corrección. Actuaron 7 llamadas a subagentes y no hizo falta el verificador. Quedan dos menores (nombres invisibles que se aceptan; los tipos del JSON, para la tarea 8) y un punto débil del contrato de import-linter de `core`, visto por el evaluador de arquitectura.
+
 ### Bloque 2: tareas 4 y 5
 
 Pedido por `rogermasias`, que autorizó instalar uv y las dependencias. La IA instaló uv 0.14, creó el workspace (`core/` y `game/`) y configuró ruff, mypy strict, pytest con cobertura, import-linter, bandit, pip-audit, detect-secrets y el pre-commit. Probó que el quality gate pasa, que un `import pyxel` en `application` y una clave falsa se rechazan, y que la instalación sin uv funciona. Dos hallazgos: import-linter no admite un contrato sobre una carpeta que no existe, así que el de `shared/` se añadirá cuando se cree cada una; y los hooks locales necesitan uv, lo que se anotó en `docs/entorno/sin-uv.md`.

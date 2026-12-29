@@ -46,7 +46,7 @@ Propón estas opciones al autor, en este orden, y deja que elija:
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).
 2. **Tarea 7**: `docs/arquitectura/README.md`, con el diagrama de capas en Mermaid.
 3. **Tareas 4 a 6** (uv, herramientas, CI): **solo cuando el autor diga que empieza la parte técnica**. Instalar uv necesita su confirmación. La tarea 3 (Git local) ya está hecha, con el primer commit. La 6 ya ha empezado: el autor está creando el repositorio de GitHub (decisión 0029).
-4. **Tarea 10**, esqueleto andante (decisión 0033). La spec `specs/001-pantalla-de-carga/` está aprobada y en `main`, y las tareas 4 y 5 están hechas. **Ahora mismo:** el autor sube a `main` el workspace y las herramientas, y después empieza el bucle de `/implementar` en la rama `spec/001-pantalla-de-carga` (decisiones 0024, 0030 y 0031). Cuando esté integrada, la spec `002-movimiento-en-cuadricula`.
+4. **Tarea 10**, esqueleto andante (decisión 0033). La spec `specs/001-pantalla-de-carga/` está aprobada y en `main`, y las tareas 4 y 5 están hechas. **Ahora mismo:** rama abierta `spec/001-pantalla-de-carga`, con la tarea 1 hecha y en commit; sigue la tarea 2 del bucle de `/implementar`, en la rama `spec/001-pantalla-de-carga` (decisiones 0024, 0030 y 0031). Cuando esté integrada, la spec `002-movimiento-en-cuadricula`.
 
 ## Pendiente de respuesta del autor
 

@@ -31,6 +31,6 @@ Reglas:
 
 | Nº | Spec | Fase | Estado | Usuario | Resumen |
 |---|---|---|---|---|---|
-| 001 | [pantalla-de-carga](001-pantalla-de-carga/requirements.md) | Fase 0 | Aprobada | `rogermasias` | Primera parte del esqueleto andante (tarea 10; decisión 0033): al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo validado, que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. `requirements.md` (2026-12-28), `design.md` y `tasks.md` (2026-12-29) aprobados. Se implementa en la rama `spec/001-pantalla-de-carga` después de las tareas 4 y 5 de la Fase 0 |
+| 001 | [pantalla-de-carga](001-pantalla-de-carga/requirements.md) | Fase 0 | En curso | `rogermasias` | Primera parte del esqueleto andante (tarea 10; decisión 0033): al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo validado, que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. `requirements.md` (2026-12-28), `design.md` y `tasks.md` (2026-12-29) aprobados. Se implementa en la rama `spec/001-pantalla-de-carga` después de las tareas 4 y 5 de la Fase 0 |
 
 La segunda parte del esqueleto andante, `002-movimiento-en-cuadricula`, se escribirá cuando la 001 esté integrada (decisión 0033).
