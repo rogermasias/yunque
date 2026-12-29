@@ -84,6 +84,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0032 (código reutilizable en una carpeta `shared/` por capa), aceptada el 2026-12-28. Se aplica desde la tarea 10.
 - [x] Decisión 0033 (el esqueleto andante es la pantalla de carga con una criatura y el movimiento por la cuadrícula, en dos specs), que sustituye en parte a la 0008, aceptada el 2026-12-28.
 - [x] Decisión 0034 (riesgos aceptados de la pantalla de carga: ficheros del juego modificables y recursos junto al código), aceptada el 2026-12-29 al aprobar el `design.md` de la spec 001.
+- [x] Decisión 0035 (dibujos de las criaturas como datos, en memoria y después en SQLite), aceptada por `rogermasias` el 2026-12-29.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -136,8 +137,9 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustituye en parte a la 0008):
 - [ ] Spec `specs/001-pantalla-de-carga/`: al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo JSON validado, que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
   - [x] `requirements.md` (aprobado por `rogermasias` el 2026-12-28), `design.md` (con los riesgos aceptados de la decisión 0034) y `tasks.md` (15 tareas de implementación), aprobados por `rogermasias` el 2026-12-29.
+  - [x] Cambio de la decisión 0035 (dibujos como datos y catálogo en memoria): spec actualizada y aprobada por `rogermasias` el 2026-12-29.
   - [x] El autor sube la spec a `main` (`f536548`).
-  - [ ] La criatura por defecto, provisional, dibujada por Claude en los recursos de Pyxel.
+  - [ ] Las criaturas provisionales, dibujadas por Claude como datos (decisión 0035).
   - [ ] Implementarla en la rama `spec/001-pantalla-de-carga`, después de las tareas 4 y 5, con el panel de evaluación, e integrarla en `main` cuando el autor diga "integra" (decisiones 0030 y 0031). Es la primera prueba real del bucle.
 - [ ] Spec `specs/002-movimiento-en-cuadricula/`, cuando la 001 esté integrada: después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/002-movimiento-en-cuadricula`.
 - [ ] En las dos, lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`. La lógica se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.

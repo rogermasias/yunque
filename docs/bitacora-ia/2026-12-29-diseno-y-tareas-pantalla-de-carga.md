@@ -12,6 +12,10 @@ Terminar la spec `001-pantalla-de-carga`: aprobar el `design.md` que se escribi�
 
 ## Qué hizo la IA
 
+### Bloque 4: los dibujos de las criaturas pasan a ser datos
+
+Pedido por `rogermasias`. Después de las tareas 1 a 13 en bucle, y con la 14 a medias, el autor paró el trabajo y preguntó si cada criatura podría tener su propio dibujo, guardado píxel a píxel, para poder crear otras dinámicamente. La IA dio su opinión y recomendó decidirlo antes de seguir, porque cambiaba el formato del catálogo. El autor eligió cambiarlo ya, con la decisión y la spec por delante del código. Se registró la [0035](../decisiones/0035-dibujos-de-criaturas-como-datos.md) y se cambiaron `requirements.md`, `design.md` y `tasks.md`, pendientes de aprobación. La IA había propuesto un fichero por criatura y lo anotó como aceptado sin que el autor lo confirmara. El autor no quiso ficheros sueltos: eligió guardar en base de datos como destino y, de momento, el catálogo en memoria. Se corrigió la 0035, que aún no estaba en ningún commit. El autor aprobó la spec cambiada y el borrado de lo que dejó a medias la antigua tarea 14.
+
 ### Bloque 3: primera tarea en bucle
 
 Pedido por `rogermasias`. Se abrió la rama `spec/001-pantalla-de-carga` y se implementó la tarea 1 (`Creature`): interfaz, 37 tests en rojo, código mínimo, verificación del tester (19 casos más) y panel de tres evaluadores, sin hallazgos bloqueantes ni importantes y sin vueltas de corrección. Actuaron 7 llamadas a subagentes y no hizo falta el verificador. Quedan dos menores (nombres invisibles que se aceptan; los tipos del JSON, para la tarea 8) y un punto débil del contrato de import-linter de `core`, visto por el evaluador de arquitectura.
@@ -36,6 +40,7 @@ Pedido por `rogermasias`, que autorizó instalar uv y las dependencias. La IA in
 
 ## Decisiones tomadas
 
+- [0035 — Los dibujos de las criaturas son datos](../decisiones/0035-dibujos-de-criaturas-como-datos.md). Aceptada.
 - [0034 — Riesgos aceptados de la pantalla de carga: ficheros del juego modificables y recursos junto al código](../decisiones/0034-riesgos-aceptados-pantalla-de-carga.md). Aceptada.
 
 ## Correcciones del autor

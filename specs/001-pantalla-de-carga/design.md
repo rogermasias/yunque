@@ -1,10 +1,10 @@
 # Diseño — Pantalla de carga
 
-Requisitos: [requirements.md](requirements.md) · **Estado:** Aprobado · **Aprobado por:** `rogermasias` (2026-12-29)
+Requisitos: [requirements.md](requirements.md) · **Estado:** Aprobado · **Aprobado por:** `rogermasias` (2026-12-29, con el cambio de la [decisión 0035](../../docs/decisiones/0035-dibujos-de-criaturas-como-datos.md))
 
 ## Resumen técnico
 
-Al arrancar, `main.py` abre la ventana de Pyxel, carga los Recursos_Gráficos y lanza la Pantalla_De_Carga. La Carga ejecuta un Paso_De_Carga por fotograma; en esta spec, uno solo, que lee el catálogo JSON, lo valida y elige una criatura al azar. La pantalla dibuja el nombre del juego, la criatura caminando y la Barra_De_Progreso, y al terminar espera a que el Jugador pulse Intro o Espacio para pasar a una escena provisional.
+Al arrancar, `main.py` abre la ventana de Pyxel y lanza la Pantalla_De_Carga. La Carga ejecuta un Paso_De_Carga por fotograma; en esta spec, uno solo, que pide el catálogo y elige una criatura al azar. El catálogo vive en memoria: cada criatura está definida en el código, con su dibujo como filas de texto, y la pantalla lo pinta píxel a píxel. No se lee ningún fichero del juego. La pantalla dibuja el nombre del juego, la criatura caminando y la Barra_De_Progreso, y al terminar espera a que el Jugador pulse Intro o Espacio para pasar a una escena provisional.
 
 Casi toda la lógica se puede probar sin abrir una ventana: el dominio y `application` no conocen Pyxel, y las escenas dibujan sobre un puerto, `Screen`, que en los tests es un doble que anota lo que se dibuja.
 
@@ -15,54 +15,39 @@ Rutas relativas a `core/src/yunque_core/` y a `game/src/yunque/`. Lo genérico v
 | Capa | Módulo | Elementos |
 |---|---|---|
 | domain | `creature.py` | `Creature` (value object): `creature_id` (1 a 32 caracteres de `a-z`, `0-9`, `_` y `-`) y `name` (1 a 24 caracteres, `str.isprintable()`). Si no se cumplen, `InvalidCreatureError` |
+| domain | `pixel_sprite.py` | `PixelSprite` (value object): `width` y `height` (de 16 a 64, múltiplos de 8) y `frames`, una tupla de 1 o 2 fotogramas; cada uno, una tupla de `height` filas de `width` caracteres de `.0123456789abcdef`, con al menos un píxel distinto de `.`. Si no se cumplen, `InvalidPixelSpriteError`, con el campo (por ejemplo, `frames[1][3]`), nunca su valor |
 | domain | `shared/random_choice.py` | `choose(items, pick_index)`: devuelve `items[pick_index(len(items))]`. `pick_index` es la aleatoriedad inyectada, una función que recibe `n` y devuelve un entero de `0` a `n - 1`. `ValueError` si `items` está vacío o el índice se sale del rango |
-| application | `creature_catalog.py` | `SpriteFrames` (value object): `bank` (0 a 2), `u`, `v`, `width` y `height` (de 16 a 64, múltiplos de 8) y `frame_count` (1 o 2). Los fotogramas van seguidos en horizontal y tienen que caber en el Banco_De_Imágenes de 256 × 256. `CatalogEntry`: `creature` y `sprite`. `CatalogUnavailableError`, con el motivo. Puerto `CreatureCatalogSource` (`Protocol`): `load() -> Sequence[CatalogEntry]` |
+| application | `creature_catalog.py` | `CatalogEntry`: `creature` (`Creature`) y `sprite` (`PixelSprite`). `CatalogUnavailableError`, con el motivo. Puerto `CreatureCatalogSource` (`Protocol`): `load() -> Sequence[CatalogEntry]` |
 | application | `choose_loading_creature.py` | Caso de uso `ChooseLoadingCreature(source, random_source, fallback)`. `execute()` carga el catálogo y elige con `choose`; si el catálogo no está disponible, devuelve `fallback`, la Criatura_Por_Defecto |
 | application | `shared/clock.py` | Puerto `Clock`: `now() -> float`, segundos de un reloj monótono |
 | application | `shared/random_source.py` | Puerto `RandomSource`: `randrange(n) -> int` |
 | application | `shared/loading.py` | `LoadingStep` (value object): `name` y `run`. `Loading(steps, min_duration, clock)`: `update()` ejecuta como mucho un paso; `progress` (0 a 100), `finished` y `current_step_name` |
-| infrastructure | `shared/safe_paths.py` | `resolve_inside(base_dir, relative)`: resuelve la ruta, también los enlaces, y exige que quede dentro de `base_dir`. Si no, `UnsafePathError`, sin abrir el fichero |
-| infrastructure | `shared/json_files.py` | `read_json(path, max_bytes)`: lee como mucho `max_bytes + 1` bytes, decodifica en UTF-8 (admite la marca BOM) y rechaza las claves duplicadas, `NaN` e `Infinity`. Cualquier fallo, también la anidación excesiva (`RecursionError`), es `JsonFileError`, con el motivo |
-| infrastructure | `json_creature_catalog.py` | `JsonCreatureCatalog(assets_dir)`, que implementa `CreatureCatalogSource`: ruta segura, `read_json` con 64 KB y un parser estricto (ver "Formato del catálogo"). Si algo falla, registra el motivo en el log y lanza `CatalogUnavailableError` |
-| infrastructure | `game_assets.py` | La carpeta `game/assets/`, los nombres de sus ficheros y `DEFAULT_CREATURE`, la Criatura_Por_Defecto. Es el único módulo que conoce cómo están organizados los recursos |
+| infrastructure | `in_memory_creature_catalog.py` | `InMemoryCreatureCatalog(entries)`, que implementa `CreatureCatalogSource`. Rechaza los identificadores repetidos al crearse. Más adelante, un adaptador de SQLite implementará el mismo puerto |
+| infrastructure | `builtin_creatures.py` | Las criaturas que trae el juego, con sus dibujos: `ANVIL`, el pequeño yunque vivo (32 × 32, dos fotogramas, mirando a la derecha). Es el contenido del catálogo y la Criatura_Por_Defecto |
 | infrastructure | `monotonic_clock.py` · `seeded_random.py` | `MonotonicClock` (`time.monotonic`). `SeededRandom(seed=None)`: `random.Random` con la Semilla dada o, si no se da, con una nueva del sistema operativo (`secrets.randbits(64)`) |
 | presentation | `texts.py` | Todos los textos que ve el Jugador, y `GAME_NAME = "Realmsmith"`, la única constante con el nombre comercial ([decisión 0028](../../docs/decisiones/0028-nombre-del-juego.md)) |
 | presentation | `layout.py` | Tamaño de la ventana, fps, posiciones y colores |
-| presentation | `shared/screen.py` | Puerto `Screen` (`clear`, `text`, `rect`, `rectb` y `sprite`) y `PyxelScreen`, que lo implementa con Pyxel. `sprite` voltea la imagen con un ancho negativo |
+| presentation | `shared/screen.py` | Puerto `Screen` (`clear`, `text`, `rect`, `rectb` y `sprite(x, y, sprite, frame, flipped)`) y `PyxelScreen`, que lo implementa con Pyxel. La primera vez que pinta un fotograma crea una `pyxel.Image` con sus píxeles y la guarda; `.` se pinta con el color 17 de la paleta, que añade y usa como transparente. `flipped` voltea la imagen con un ancho negativo |
 | presentation | `shared/scene.py` · `shared/input.py` | `Scene` (`Protocol`): `update(input) -> Scene \| None` y `draw(screen)`. `InputState(confirm)` y `read_input()`, que lee Intro y Espacio con `pyxel.btnp` |
 | presentation | `shared/walker.py` | `Walker(left, right, speed, frame_count, ticks_per_frame)`: `update()`, `x`, `facing_left` y `frame`. Sin Pyxel |
 | presentation | `shared/progress_bar.py` · `shared/text_layout.py` | `draw_progress_bar(screen, …, percent)` y `filled_width(width, percent)`. `centered_x(text, area_width)`, con los 4 píxeles de ancho de la fuente integrada |
 | presentation | `scenes/loading_scene.py` | `LoadingScene(choose_creature, clock, next_scene, min_duration=2.0, extra_steps=())`: crea el Paso_De_Carga de las criaturas y, si hay criatura, su `Walker`. Pasa a `next_scene()` cuando la Carga ha terminado y `input.confirm` |
 | presentation | `scenes/coming_soon_scene.py` · `scenes/error_scene.py` | La Escena_Siguiente provisional y la del error genérico |
 | presentation | `app.py` | `App(first_scene, screen, read_input)`: cambia de escena y protege `update` y `draw`. Si salta una excepción, la registra con `logger.exception` y pasa a `ErrorScene` |
-| — | `main.py` · `__main__.py` | Composition root: configura el log, abre la ventana, carga los recursos, crea los adaptadores y las escenas, y llama a `App.run()`. `python -m yunque` entra por `__main__.py` |
+| — | `main.py` · `__main__.py` | Composition root: configura el log, abre la ventana, crea los adaptadores y las escenas, y llama a `App.run()`. Si algo de la preparación falla con la ventana abierta, arranca con `ErrorScene`. `python -m yunque` entra por `__main__.py` |
 
-Recursos, en `game/assets/`:
-- `yunque.pyxres`: los Recursos_Gráficos, con la Criatura_Por_Defecto en el banco 0;
-- `creatures.json`: el Catálogo_De_Criaturas, hoy con una sola criatura, la de por defecto.
+### Formato de un Dibujo
 
-### Formato del catálogo
+Cada fotograma tiene tantas filas como `height`, y cada fila, tantos caracteres como `width`: `.` es un píxel apagado y `0` a `f`, uno de los 16 colores de Pyxel. Los dos fotogramas son los pasos al caminar. Ejemplo de un trozo de un fotograma:
 
-```json
-{
-  "version": 1,
-  "creatures": [
-    {
-      "id": "default",
-      "name": "Default",
-      "sprite": {"bank": 0, "u": 0, "v": 0, "width": 32, "height": 32, "frames": 2}
-    }
-  ]
-}
+```python
+(
+    "......55555......",
+    "....55dd66655....",
+)
 ```
 
-Reglas del parser, que rechaza el fichero entero a la primera que no se cumple:
-- solo las claves de este ejemplo, ni más ni menos: una clave desconocida suele ser una errata;
-- `version` vale 1, y los números son enteros: un `true` no cuenta como 1;
-- entre 1 y 100 criaturas, con identificadores únicos;
-- cada criatura cumple las reglas de `Creature` y de `SpriteFrames`.
-
-El mensaje del log indica la regla y la ruta del campo (por ejemplo, `creatures[3].sprite.width`), nunca su valor.
+`PixelSprite` comprueba las reglas al construirse, así que valen igual para las criaturas del código y, más adelante, para las que salgan de SQLite, de la API o de la IA. El error indica el campo (por ejemplo, `frames[1][3]`), nunca su valor.
 
 ## Flujo
 
@@ -73,9 +58,9 @@ sequenceDiagram
     participant S as LoadingScene
     participant L as Loading
     participant U as ChooseLoadingCreature
-    participant C as JsonCreatureCatalog
-    M->>M: pyxel.init (título, 256×192, Esc) y pyxel.load
-    alt Los recursos no cargan
+    participant C as InMemoryCreatureCatalog
+    M->>M: pyxel.init (título, 256×192, Esc)
+    alt Falla la preparación
         M->>A: run(ErrorScene)
     else
         M->>A: run(LoadingScene)
@@ -86,7 +71,7 @@ sequenceDiagram
         opt Primer fotograma: paso "Cargando criaturas"
             L->>U: execute()
             U->>C: load()
-            C-->>U: entradas, o CatalogUnavailableError
+            C-->>U: entradas
             U-->>L: criatura elegida o Criatura_Por_Defecto
         end
         S->>S: Walker.update()
@@ -101,18 +86,16 @@ sequenceDiagram
 
 | Activo | Amenaza (categoría OWASP) | Control | Criterio o test |
 |---|---|---|---|
-| Estabilidad del juego frente al catálogo | A08 Software or Data Integrity Failures: un catálogo dañado o manipulado | Solo el módulo `json` de la biblioteca estándar, nunca `pickle`, `eval` ni `yaml`. Parser estricto (claves y tipos exactos y límites). Se descarta el fichero entero y se usa la Criatura_Por_Defecto | R6.1, R6.2, R6.3 |
-| Ficheros del equipo del Jugador | A05 Injection (path traversal): una ruta que sale de `assets/` | `resolve_inside`: resuelve la ruta, también los enlaces, y rechaza las absolutas y las que salen de la carpeta, sin abrir el fichero | R6.4 |
-| Disponibilidad del juego | A06 Insecure Design y A10 Mishandling of Exceptional Conditions: un fichero enorme, anidado sin fin, con `NaN`, con claves duplicadas o con otra codificación | Lee como mucho 64 KB + 1 byte. Captura `RecursionError` y `UnicodeDecodeError`. Rechaza `NaN`, `Infinity` y las claves duplicadas. Como mucho 100 criaturas | R6.2 |
-| El log | A09 Security Logging & Alerting Failures: el contenido del fichero en el log, o texto que falsee líneas del log | El motivo indica la regla y la ruta del campo, nunca el valor. Los identificadores solo se registran después de validarlos | R6.5 |
-| El Jugador | A10 Mishandling of Exceptional Conditions: trazas y detalles técnicos en pantalla | `App` protege `update` y `draw`, y `main.py`, la carga de los recursos. Al Jugador, un mensaje genérico; el detalle, con `logger.exception` | R7.1, R7.2 |
+| Estabilidad del juego | A06 Insecure Design: una criatura mal definida, hoy en el código y mañana llegada de fuera | Las reglas se comprueban en el dominio al construir `Creature` y `PixelSprite`, con límites de tamaño y de fotogramas | R6.1 a R6.4 |
+| El log | A09 Security Logging & Alerting Failures: texto que falsee líneas del log | El error indica el campo, nunca el valor | R6.5 |
+| El Jugador | A10 Mishandling of Exceptional Conditions: trazas y detalles técnicos en pantalla | `App` protege `update` y `draw`, y `main.py`, la preparación de la primera escena. Al Jugador, un mensaje genérico; el detalle, con `logger.exception` | R7.1, R7.2 |
 | Dependencias | A03 Software Supply Chain Failures | Sin dependencias nuevas: Pyxel (licencia MIT, ya prevista) y la biblioteca estándar | `pip-audit` |
+
+Esta spec ya no lee datos externos. La validación de lo que se lea de fuera (SQLite, la API o la IA) se diseñará con esa funcionalidad.
 
 La aleatoriedad no tiene ningún uso de seguridad: `random.Random` basta. bandit avisará (B311). Se marca con `# nosec B311` y un comentario que lo explica.
 
-**Riesgos aceptados** ([decisión 0034](../../docs/decisiones/0034-riesgos-aceptados-pantalla-de-carga.md)):
-- **El Jugador puede cambiar el catálogo y los recursos de su copia del juego.** En un juego local de un solo jugador, solo se afecta a sí mismo. Cuando haya servidor, el servidor no se fiará del cliente.
-- **La carpeta `assets/` se calcula desde el código fuente** (`game/src/yunque/` → `game/assets/`). Vale para el desarrollo (`uv run`). Empaquetar el juego (web o ejecutable) lo revisará en su fase.
+**Riesgos aceptados:** ninguno nuevo. Los dos de la [decisión 0034](../../docs/decisiones/0034-riesgos-aceptados-pantalla-de-carga.md) dejan de aplicarse al no haber ficheros de criaturas ni carpeta `assets/` ([decisión 0035](../../docs/decisiones/0035-dibujos-de-criaturas-como-datos.md)).
 
 ## Plan de tests (TDD, decisión 0020)
 
@@ -141,26 +124,27 @@ Al menos un test por criterio, que lo cita en su docstring (`pantalla-de-carga R
 | R5.2 | `test_walker_turns_around_and_faces_direction_at_edges` | unitario | — |
 | R5.3 | `test_walker_alternates_two_frames_at_constant_rhythm` | unitario | — |
 | R5.4 | `test_walker_with_one_frame_always_shows_it` | unitario | — |
-| R6.1 | `test_valid_catalog_file_is_loaded` | integración | fichero en `tmp_path` |
-| R6.2 | `test_invalid_catalog_files_are_rejected` (sin fichero, JSON roto, claves de más o de menos, tipos, `true` como número, más de 64 KB, más de 100 criaturas, textos largos, `NaN`, claves duplicadas, anidación profunda) | seguridad (negativo) | ficheros en `tmp_path` |
-| R6.3 | `test_catalog_with_duplicate_ids_or_bad_sprites_is_rejected` | seguridad (negativo) | ficheros en `tmp_path` |
-| R6.4 | `test_paths_outside_assets_are_rejected_without_opening` (`../`, ruta absoluta y, si el sistema lo permite, un enlace) | seguridad (negativo) | `tmp_path` |
-| R6.5 | `test_rejected_catalog_logs_reason_without_file_content` | seguridad (negativo) | `caplog`, fichero con un texto marcador |
-| R7.1 | `test_missing_resources_show_generic_error_and_log_detail` | E2E (humo) | Pyxel sin ventana, `caplog` |
+| R6.1 | `test_creature_and_drawing_are_validated_when_built` | unitario (dominio) | — |
+| R6.2 | `test_creature_outside_limits_is_rejected` | seguridad (negativo) | — |
+| R6.3 | `test_bad_drawing_is_rejected` (tamaño, número de filas o de caracteres, carácter no admitido, fotogramas y fotograma vacío) | seguridad (negativo) | — |
+| R6.4 | `test_catalog_with_duplicate_ids_is_rejected` | seguridad (negativo) | — |
+| R6.5 | `test_rejection_names_field_without_value` | seguridad (negativo) | un texto marcador |
+| R7.1 | `test_failed_startup_shows_generic_error_and_log_detail` | E2E (humo) | Pyxel sin ventana, `caplog` |
 | R7.2 | `test_unexpected_error_in_scene_shows_generic_error_without_trace` | unitario | escena que lanza, `RecordingScreen`, `caplog` |
 
-Las reglas de `Creature` y de `SpriteFrames`, y `choose`, tienen además sus propios tests unitarios, con los valores justo en el límite y justo fuera (0, 1, 24, 25…). Así el dominio llega al 100 % de cobertura.
+Las reglas de `Creature` y de `PixelSprite`, y `choose`, tienen tests unitarios con los valores justo en el límite y justo fuera (0, 1, 24, 25…). Así el dominio llega al 100 % de cobertura. El pintado de `PyxelScreen` se prueba sin ventana, leyendo los píxeles de la pantalla (también el negro, la transparencia y el volteo). Los nombres de los tests de las tareas ya hechas se ajustan a los reales en la tarea de documentación.
 
 ## Decisiones de diseño
 
 - **Ventana de 256 × 192 píxeles, a 30 fps**, con el escalado automático de Pyxel. La criatura de 32 × 32 camina por la franja de `x = 24` a `x = 200` y deja sitio para el texto. Todo está en `layout.py`, así que se puede cambiar sin tocar las escenas.
-- **Textos sin tildes ni eñes, de momento** (confirmado por `rogermasias` el 2026-12-29). La documentación de Pyxel no dice qué caracteres trae su fuente integrada (de 4 × 6 píxeles). La escena provisional dice "Muy pronto" (en lugar de "Próximamente"), y el error, "Ha ocurrido un error. Pulsa Esc para salir." Se comprueba con la tarea 4; si la fuente no tiene tildes, `pyxel.Font` admite fuentes BDF, OTF y TTF, pero sería un recurso de terceros, con su licencia, y se decidiría aparte.
+- **Textos sin tildes ni eñes, de momento** (confirmado por `rogermasias` el 2026-12-29). La fuente integrada de Pyxel (de 4 × 6 píxeles) no las tiene (comprobado). La escena provisional dice "Muy pronto" (en lugar de "Próximamente"), y el error, "Ha ocurrido un error. Pulsa Esc para salir.". `pyxel.Font` admite fuentes BDF, OTF y TTF, pero sería un recurso de terceros, con su licencia, y se decidiría aparte.
 - **El nombre de la criatura no se muestra en pantalla.** Ningún criterio lo pide. Se guarda como dato, para cuando lo necesite otra spec, y el identificador de la Criatura_Elegida se registra en el log en nivel `INFO`.
-- **El dominio, mínimo.** Una criatura de esta spec es solo un identificador y un nombre; dónde está dibujada (`SpriteFrames`) es cosa de los Recursos_Gráficos y vive en `application`, sin importar Pyxel. Así el dominio no se ata al formato de Pyxel antes de la fase de diseño.
-- **Sin dependencias nuevas para validar el JSON.** Para un solo formato, pequeño, basta un parser estricto escrito a mano. Si aparecen más formatos (partidas, mundos), se valorará `jsonschema` o `pydantic` con su decisión.
+- **El Dibujo es del dominio** ([decisión 0035](../../docs/decisiones/0035-dibujos-de-criaturas-como-datos.md)): `PixelSprite` vive en `core/`, en Python puro, para que el servidor valide los dibujos con las mismas reglas que el juego. No lleva estadísticas ni comportamiento, que son de la fase de diseño. Pintarlo es cosa de `presentation`.
+- **El catálogo, en memoria** (decisión 0035). El puerto `CreatureCatalogSource` ya permite cambiarlo por SQLite sin tocar los casos de uso ni las escenas. No se adelanta nada más: ni añadir criaturas en ejecución ni el esquema de la base de datos.
 - **Las escenas dibujan sobre el puerto `Screen`.** Así, lo que se ve en pantalla se prueba sin ventana. Solo `PyxelScreen`, `input.py`, `app.py` y `main.py` importan Pyxel.
 - **El log va a la salida de errores**, con `logging`, configurado en `main.py`. Un fichero de log, con su ruta y su rotación, llegará en otra spec.
-- **La Criatura_Por_Defecto** mide 32 × 32 y tiene dos fotogramas, en el banco 0, en `(0, 0)` y `(32, 0)`, mirando a la derecha. Un color de la paleta queda reservado como transparente. La dibuja un script de `game/tools/` que escribe sus píxeles con Pyxel sin ventana y guarda `yunque.pyxres`. El script se queda en el repositorio para poder regenerarla. El autor la puede sustituir con `pyxel edit`, en el mismo sitio, o añadir criaturas en `creatures.json`.
+- **La criatura de hoy** es el yunque vivo, y es también la Criatura_Por_Defecto, que solo se usará cuando un catálogo pueda fallar o estar vacío.
+- **Transparencia.** Los 16 colores son de la criatura; el transparente es un color 17 que `PyxelScreen` añade a la paleta (`pyxel.colors.append`), comprobado con Pyxel 3.0.8.
 - **La Carga empieza a contar en su primer `update()`**, no al crearla, para no sumar el tiempo de abrir la ventana. El Progreso es un entero, redondeado hacia abajo, y solo llega a 100 cuando la Carga ha terminado.
 - **El paseo:** 1 píxel por fotograma, y cambio de fotograma de animación cada 8 fotogramas de pantalla.
 - **La Semilla** se registra en el log en nivel `DEBUG`, para poder repetir una elección si hiciera falta.

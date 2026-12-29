@@ -1,6 +1,6 @@
 # Tareas — Pantalla de carga
 
-Diseño: [design.md](design.md) · Estados: `Pendiente` · `En curso` · `Hecho` · **Estado:** Aprobado · **Aprobado por:** `rogermasias` (2026-12-29)
+Diseño: [design.md](design.md) · Estados: `Pendiente` · `En curso` · `Hecho` · **Estado:** Aprobado · **Aprobado por:** `rogermasias` (2026-12-29, con el cambio de la [decisión 0035](../../docs/decisiones/0035-dibujos-de-criaturas-como-datos.md))
 
 Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la rama `spec/001-pantalla-de-carga` (decisión 0030). Su ficha está en `fichas/tarea-NN.md`.
 
@@ -10,6 +10,8 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
 - el bucle se ejecuta fuera del modo plan.
 
 **Orden:** de dentro hacia fuera. Primero el dominio, después `application`, `infrastructure` y `presentation`, y al final los recursos y el composition root. Así cada tarea solo usa lo que ya existe y está probado.
+
+**Cambio del 2026-12-29 (decisión 0035):** las tareas 1 a 13 se hicieron con los dibujos en `.pyxres` y el catálogo en un fichero JSON. Las tareas 14 a 17 lo cambian por un catálogo en memoria y sustituyen a las antiguas 14 y 15. Lo hecho en las tareas 6, 7 y 8 se retira en la 16. Se añade antes de quitar, para que cada commit deje los tests en verde.
 
 **Panel de cada tarea** (decisión 0031): el `evaluador` funcional actúa siempre. Los especialistas que se indican son una propuesta; la ficha lo confirma.
 
@@ -104,20 +106,34 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 14. La Criatura_Por_Defecto y el catálogo real: el script de `game/tools/` que la dibuja (32 × 32, dos fotogramas, mirando a la derecha) y guarda `game/assets/yunque.pyxres`, y `game/assets/creatures.json`, con un test que comprueba que el catálogo real es válido y que los fotogramas no están vacíos (cubre R6.1 y R3.3) · ficha: `fichas/tarea-14.md` · panel: funcional
+- [ ] 14. El Dibujo en el dominio: `PixelSprite` e `InvalidPixelSpriteError`, en `core/src/yunque_core/pixel_sprite.py`. Solo añade (cubre R6.1, R6.3 y R6.5) · ficha: `fichas/tarea-14.md` · panel: funcional y seguridad
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
   - [ ] Implementación mínima (verde)
   - [ ] Refactor y quality gate
   - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [ ] Commit en la rama
-- [ ] 15. Composition root: `main.py` y `__main__.py` (log, ventana, carga de los recursos, adaptadores y escenas), con tests de humo de Pyxel sin ventana (cubre R1.1, R4.4 y R7.1) · ficha: `fichas/tarea-15.md` · panel: funcional, arquitectura y seguridad
+- [ ] 15. Pintar un Dibujo: un método nuevo de `Screen`, `PyxelScreen` y `RecordingScreen` para pintar un fotograma de un `PixelSprite`, con el negro, la transparencia y el volteo, sin quitar todavía el anterior (cubre R1.4 y R5.2) · ficha: `fichas/tarea-15.md` · panel: funcional y arquitectura
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
   - [ ] Implementación mínima (verde)
   - [ ] Refactor y quality gate
   - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [ ] Commit en la rama
-- [ ] 16. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R7.2) aparece en el docstring de al menos un test
-- [ ] 17. Panel final sobre la spec entera (decisión 0031) y documentación al día (esta spec, `specs/README.md`, el plan, la bitácora y `CONTINUIDAD.md`)
-- [ ] 18. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (`uv run --package yunque python -m yunque`). El merge, cuando el autor diga "integra" (decisión 0030)
+- [ ] 16. El catálogo en memoria: `CatalogEntry` con `PixelSprite`, `InMemoryCreatureCatalog`, `builtin_creatures.py` con el yunque y `LoadingScene` pintando con el método nuevo. Se quitan `SpriteFrames`, el método anterior de `Screen`, el catálogo en fichero, `game_assets.py`, `safe_paths.py` y `json_files.py`, con sus tests y su contrato de import-linter. Los tests cambian porque ha cambiado la spec (cubre R1.4, R3.4, R5.2 y R6.4) · ficha: `fichas/tarea-16.md` · panel: funcional, arquitectura y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 17. Composition root: `main.py` y `__main__.py` (log, ventana, adaptadores y escenas), con tests de humo de Pyxel sin ventana (cubre R1.1, R4.4 y R7.1) · ficha: `fichas/tarea-17.md` · panel: funcional, arquitectura y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 18. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R7.2) aparece en el docstring de al menos un test
+- [ ] 19. Panel final sobre la spec entera (decisión 0031) y documentación al día (esta spec, `specs/README.md`, el plan, la bitácora y `CONTINUIDAD.md`)
+- [ ] 20. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (`uv run --package yunque python -m yunque`). El merge, cuando el autor diga "integra" (decisión 0030)
