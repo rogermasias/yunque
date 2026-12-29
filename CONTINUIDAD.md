@@ -45,7 +45,7 @@ Propón estas opciones al autor, en este orden, y deja que elija:
    - `vision.md`: objetivo, alcance y lo que queda fuera;
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).
 2. **Tarea 7**: `docs/arquitectura/README.md`, con el diagrama de capas en Mermaid.
-3. **Tareas 4 a 6** (uv, herramientas, CI): **solo cuando el autor diga que empieza la parte técnica**. Instalar uv necesita su confirmación. La tarea 3 (Git local) ya está hecha, con el primer commit. La 6 ya ha empezado: el autor está creando el repositorio de GitHub (decisión 0029).
+3. **Tarea 6**, el CI con GitHub Actions. El repositorio ya está en GitHub (decisión 0029), y las tareas 3 a 5 (Git, uv y herramientas de calidad) están hechas.
 4. **Tarea 10**, esqueleto andante (decisión 0033). Rama abierta `spec/001-pantalla-de-carga`, con la spec implementada. **Ahora mismo:** el autor prueba el juego (`uv run --package yunque python -m yunque`, en esa rama) y, si le parece bien, dice "integra". Cuando esté integrada, la spec `002-movimiento-en-cuadricula`.
 
 ## Pendiente de respuesta del autor

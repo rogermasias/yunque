@@ -137,4 +137,4 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
 - [x] 18. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R7.2) aparece en el docstring de al menos un test
 - [x] 19. Panel final sobre la spec entera (decisión 0031) y documentación al día (esta spec, `specs/README.md`, el plan, la bitácora y `CONTINUIDAD.md`)
   - Panel final: un hallazgo confirmado (F1, `Creature` no comprobaba los tipos), corregido en una vuelta; lo demás, menores anotados. Registro en [tarea-01.md](fichas/tarea-01.md)
-- [ ] 20. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (`uv run --package yunque python -m yunque`). El merge, cuando el autor diga "integra" (decisión 0030)
+- [x] 20. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (`uv run --package yunque python -m yunque`). El merge, cuando el autor diga "integra" (decisión 0030)

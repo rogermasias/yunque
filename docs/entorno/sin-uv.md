@@ -2,7 +2,7 @@
 
 El proyecto usa **uv** por facilidad ([decisión 0005](../decisiones/0005-uv-monorepo.md)), pero no depende de él: también se instala y se ejecuta solo con las herramientas estándar de Python, `venv` y `pip` ([decisión 0027](../decisiones/0027-plan-de-salida-de-uv.md)).
 
-> **Estado:** probado a mano el 2026-12-29 (tarea 4), en un entorno limpio: la instalación, los tests, ruff, mypy, import-linter y bandit funcionan sin uv. Arrancar el juego se probará con la spec 001, que crea `python -m yunque`. Desde la tarea 6, el CI comprobará estos pasos en cada cambio. Si algo no funciona tal como está escrito aquí, se corrige este documento.
+> **Estado:** probado a mano el 2026-12-29 (tarea 4), en un entorno limpio: la instalación, los tests, ruff, mypy, import-linter y bandit funcionan sin uv. Arrancar el juego (`python -m yunque`, spec 001) todavía no se ha probado sin uv. Desde la tarea 6, el CI comprobará estos pasos en cada cambio. Si algo no funciona tal como está escrito aquí, se corrige este documento.
 
 ## Cuándo se usa
 

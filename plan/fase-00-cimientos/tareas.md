@@ -129,7 +129,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
   - `evaluador` convertido en evaluador funcional, `tester` con el modo `REGRESIÓN` y `generador` que solo corrige hallazgos confirmados;
   - `implementar` reescrita (rama, panel, verificación, commits, panel final, unificador e integración), con la plantilla de la ficha;
   - `spec` (y su plantilla `tasks.md`), `coherencia`, `cierre`, `revision-arquitectura` y `revision-seguridad`, adaptadas.
-- [x] (2026-12-29, spec 001; el verificador actuó dos veces y confirmó los dos hallazgos, así que aún no ha filtrado ningún falso positivo) Probar el bucle en la primera tarea con lógica (tarea 10), fuera del modo plan: que cada agente se lance con su modelo, que las instantáneas con `git write-tree` funcionen, que se respete la regla de no tocar los tests, que la rama, los commits y el push de `spec/*` funcionen y que el verificador filtre los falsos positivos. Medir cuántos agentes actúan por tarea (decisión 0031).
+- [x] (2026-12-29, spec 001; el verificador actuó tres veces y confirmó los tres hallazgos, así que aún no ha filtrado ningún falso positivo) Probar el bucle en la primera tarea con lógica (tarea 10), fuera del modo plan: que cada agente se lance con su modelo, que las instantáneas con `git write-tree` funcionen, que se respete la regla de no tocar los tests, que la rama, los commits y el push de `spec/*` funcionen y que el verificador filtre los falsos positivos. Medir cuántos agentes actúan por tarea (decisión 0031).
 - [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
 - [x] Permisos de Git del bucle en `.claude/settings.json` (decisión 0030), confirmados por `rogermasias` el 2026-12-28: el merge, el push a `main`, el borrado de ramas y `git reset --hard` piden permiso siempre; el push forzado y `--no-verify` están prohibidos; y el push de las ramas `spec/*` no pregunta. Reglas para Bash y para PowerShell, probadas una a una (`docs/entorno/git-y-github.md`).
 
@@ -141,7 +141,7 @@ Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustitu
   - [x] El autor sube la spec a `main` (`f536548`).
   - [ ] Las criaturas provisionales, dibujadas por Claude como datos (decisión 0035).
   - [x] Implementarla en la rama `spec/001-pantalla-de-carga` (2026-12-29).
-  - [ ] Integrarla en `main`, cuando el autor la pruebe y diga "integra". Se implementó en la rama `spec/001-pantalla-de-carga`, después de las tareas 4 y 5, con el panel de evaluación, e integrarla en `main` cuando el autor diga "integra" (decisiones 0030 y 0031). Es la primera prueba real del bucle.
+  - [ ] Integrarla en `main`, cuando el autor la pruebe y diga "integra". Después de las tareas 4 y 5, con el panel de evaluación (decisiones 0030 y 0031). Ha sido la primera prueba real del bucle.
 - [ ] Spec `specs/002-movimiento-en-cuadricula/`, cuando la 001 esté integrada: después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/002-movimiento-en-cuadricula`.
 - [ ] En las dos, lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`. La lógica se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
 
