@@ -16,14 +16,14 @@
 ## Dónde estamos
 
 - **Fase actual: Fase 0 – Cimientos**, en curso. El autor quiere quedarse en ella un tiempo e ir poco a poco.
-- **Existen la documentación, el método y un repositorio Git local** (rama `main`, con el primer commit, `2303bc2`, que hizo el autor el 2026-12-23; tarea 3), **subido a GitHub** desde el 2026-12-28 (el repositorio privado `yunque`, con `LICENSE` y el README de la raíz; decisión 0029). Existen las carpetas de los tres paquetes, `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura), **solo con su README** (decisión 0026). Ya existen el workspace de uv, los `pyproject.toml`, `requirements-lock.txt` y el pre-commit (2026-12-29); todavía **no hay** código de producto.
+- **Existen la documentación, el método y un repositorio Git local** (rama `main`, con el primer commit, `2303bc2`, que hizo el autor el 2026-12-23; tarea 3), **subido a GitHub** desde el 2026-12-28 (el repositorio privado `yunque`, con `LICENSE` y el README de la raíz; decisión 0029). Existen las carpetas de los tres paquetes, `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura), (decisión 0026); `server/`, solo con su README. Ya existen el workspace de uv, los `pyproject.toml`, `requirements-lock.txt` y el pre-commit (2026-12-29). El primer código de producto, la pantalla de carga (spec 001), está **en su rama, sin integrar en `main`**.
 - **Autoría (decisión 0021):** todos los registros llevan el usuario de Git (`rogermasias`), que el hook muestra al empezar. Solo el nombre, nunca el email.
 - **Hecho:**
   - `plan/` (índice y Fase 0);
-  - `specs/` en la raíz, con su índice `specs/README.md` (decisión 0025). La primera spec, `specs/001-pantalla-de-carga/`, está **aprobada** (2026-12-29): `requirements.md` (el autor aceptó las ocho propuestas de los puntos de duda), `design.md` y `tasks.md`, subidas a `main`. El 2026-12-29 cambió con la decisión 0035 (los dibujos de las criaturas son datos y el catálogo vive en memoria), y el autor aprobó los tres ficheros ese mismo día;
+  - `specs/` en la raíz, con su índice `specs/README.md` (decisión 0025). La primera spec, `specs/001-pantalla-de-carga/`, está **aprobada** (2026-12-29): `requirements.md` (el autor aceptó las ocho propuestas de los puntos de duda), `design.md` y `tasks.md`, subidas a `main`. El 2026-12-29 cambió con la decisión 0035 (los dibujos de las criaturas son datos y el catálogo vive en memoria), y el autor aprobó los tres ficheros ese mismo día. **Implementada** ese día en la rama `spec/001-pantalla-de-carga`, pendiente de la prueba manual y de integrar;
   - `CLAUDE.md`, con "Reglas estables", "Automatismos" y "Matriz de propagación" (decisión 0018);
   - 10 skills en `.claude/skills/`: `estado`, `fase`, `spec`, `implementar`, `revision-arquitectura`, `revision-seguridad`, `decision`, `bitacora`, `coherencia`, `cierre`;
-  - 7 agentes en `.claude/agents/` para el bucle de `/implementar` (decisiones 0024, 0030 y 0031): `tester` y `generador` (Sonnet); el panel de evaluación, con `evaluador` (funcional, Opus), `evaluador-arquitectura` (Sonnet), `evaluador-seguridad` (Opus) y `verificador` (Opus); y `unificador` (Sonnet). Claude Code ya reconocía los tres primeros; los cuatro nuevos se comprueban con `/agents`. El bucle todavía no se ha probado;
+  - 7 agentes en `.claude/agents/` para el bucle de `/implementar` (decisiones 0024, 0030 y 0031): `tester` y `generador` (Sonnet); el panel de evaluación, con `evaluador` (funcional, Opus), `evaluador-arquitectura` (Sonnet), `evaluador-seguridad` (Opus) y `verificador` (Opus); y `unificador` (Sonnet). Claude Code ya reconocía los tres primeros; los cuatro nuevos se comprueban con `/agents`. El bucle se probó con la spec 001 (2026-12-29);
   - un índice con una línea por skill y por agente en `.claude/skills/README.md`;
   - `.claude/settings.json`, con el hook `SessionStart`, que muestra el usuario de Git y carga este fichero (decisiones 0018 y 0021), y los permisos de Git del bucle (decisión 0030, 2026-12-28): el push de las ramas `spec/*` no pregunta; el merge, el push a `main`, el borrado de ramas y `git reset --hard` preguntan siempre; y el push forzado y `--no-verify` están prohibidos. Hay reglas para Bash y para PowerShell, probadas una a una (`docs/entorno/git-y-github.md`);
   - Git local (tarea 3): `git init -b main`, `.gitignore` y `.gitattributes`. Primer commit (`2303bc2`), hecho por el autor. Remoto `origin` por SSH: el repositorio privado `yunque` de la cuenta `rogermasias` (decisión 0029). El autor hizo el primer push el 2026-12-28;
@@ -32,9 +32,9 @@
   - bitácora con seis entradas: la sesión 1 (2026-12-17), la sesión 2 (2026-12-21), la sesión 3 (2026-12-23), la sesión 4 (2026-12-24), la sesión 5 (2026-12-28) y la sesión 6 (2026-12-29).
 - **Tareas de la Fase 0** (`plan/fase-00-cimientos/tareas.md`):
   - hechas: 1 (plan), 3 (Git local, 2026-12-23), 4 y 5 (uv, workspace y herramientas de calidad, 2026-12-29) y 8 (`CLAUDE.md`);
-  - en curso: 2 (completar `plan/`), 7 (`docs/`; falta la arquitectura) y 9 (skills y agentes; faltan los permisos de calidad en `.claude/settings.json`, que el autor tiene que confirmar, y probar el bucle en la tarea 10);
+  - en curso: 2 (completar `plan/`), 7 (`docs/`; falta la arquitectura) y 9 (skills y agentes; faltan los permisos de calidad en `.claude/settings.json`, que el autor tiene que confirmar, el bucle ya está probado);
   - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya está en GitHub, con el primer push, `LICENSE` y el README de la raíz; falta el CI;
-  - en curso también: 10 (esqueleto andante), con la spec 001 a medio implementar en su rama (tareas 1 a 13 hechas);
+  - en curso también: 10 (esqueleto andante), con la spec 001 implementada en su rama, pendiente de integrar;
   - pendiente: 11 (cierre de fase).
 
 ## Siguiente paso recomendado
@@ -46,14 +46,14 @@ Propón estas opciones al autor, en este orden, y deja que elija:
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).
 2. **Tarea 7**: `docs/arquitectura/README.md`, con el diagrama de capas en Mermaid.
 3. **Tareas 4 a 6** (uv, herramientas, CI): **solo cuando el autor diga que empieza la parte técnica**. Instalar uv necesita su confirmación. La tarea 3 (Git local) ya está hecha, con el primer commit. La 6 ya ha empezado: el autor está creando el repositorio de GitHub (decisión 0029).
-4. **Tarea 10**, esqueleto andante (decisión 0033). Rama abierta `spec/001-pantalla-de-carga`, con las tareas 1 a 13 hechas y la spec cambiada y aprobada (decisión 0035). **Ahora mismo:** el bucle sigue con las tareas 14 a 20. Cuando esté integrada, la spec `002-movimiento-en-cuadricula`.
+4. **Tarea 10**, esqueleto andante (decisión 0033). Rama abierta `spec/001-pantalla-de-carga`, con la spec implementada. **Ahora mismo:** el autor prueba el juego (`uv run --package yunque python -m yunque`, en esa rama) y, si le parece bien, dice "integra". Cuando esté integrada, la spec `002-movimiento-en-cuadricula`.
 
 ## Pendiente de respuesta del autor
 
 - Repositorio en GitHub (decisión 0029): `yunque`, privado y con SHA-1, conectado como `origin` por SSH. El primer push lo hizo el autor el 2026-12-28. Los pushes de `main`, solo cuando él lo pida; las ramas `spec/*` del bucle se suben sin preguntar (decisión 0030). Los commits siguen con el correo de esa cuenta; en GitHub no debe activar "Block command line pushes that expose my email". `LICENSE` y el README de la raíz ya están hechos; falta el CI. `gh` no está instalado y no hace falta.
 - Excluir `.venv` y las cachés de la sincronización de Synology Drive: acción manual del autor, cuando exista el entorno.
 - Comprobar en TMview (https://www.tmdn.org/tmview/) que **Realmsmith** no es una marca registrada, sobre todo en las clases 9 (software y videojuegos) y 41 (entretenimiento). Lo hace el autor; si lo fuera, se cambia el nombre comercial sin tocar el código (decisión 0028).
-- **Spec 001 `pantalla-de-carga`**: probar el juego e integrar, cuando termine el bucle.
+- **Spec 001 `pantalla-de-carga`**: probar el juego (en la rama `spec/001-pantalla-de-carga`) y decir "integra".
 - **Diseño del juego (RPG por turnos): aplazado** (decisión 0008). No propongas nada de diseño hasta que el autor abra su fase. La 0033 solo cambia el esqueleto andante de la Fase 0: la criatura de la pantalla de carga es solo imagen y nombre.
 
 ## Ideas ya decididas para fases futuras

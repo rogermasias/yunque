@@ -2,7 +2,7 @@
 
 El juego, **Realmsmith**: un RPG por turnos en pixel art, hecho con Pyxel (decisión 0003). En el código, el paquete se llama `yunque`, el nombre interno (decisión 0028). Las reglas del juego no están aquí, sino en `core/` (decisión 0026).
 
-**Estado:** en desarrollo la spec `001-pantalla-de-carga` (tarea 10), la primera parte del esqueleto andante. El diseño del juego tendrá su propia fase (decisión 0008).
+**Estado:** implementada la spec `001-pantalla-de-carga` (tarea 10), la primera parte del esqueleto andante. El diseño del juego tendrá su propia fase (decisión 0008).
 
 ## Capas, de dentro hacia fuera
 

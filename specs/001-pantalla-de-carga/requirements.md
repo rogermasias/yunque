@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Fase** | Fase 0 – Cimientos (tarea 10, primera parte del esqueleto andante) |
-| **Estado** | Aprobado |
+| **Estado** | Implementado |
 | **Fecha** | 2026-12-28, cambiada el 2026-12-29 |
 | **Aprobado por** | `rogermasias` (2026-12-29, con el cambio de la [decisión 0035](../../docs/decisiones/0035-dibujos-de-criaturas-como-datos.md)) |
 
@@ -98,7 +98,7 @@ Añade criaturas, hoy definiéndolas en el código, con su dibujo píxel a píxe
 - Todas de 16 × 16, el tamaño clásico de una casilla.
 - Todas de 64 × 64, con más detalle, pero ocupan mucho en una ventana pequeña.
 
-### 6. Límites del Catálogo_De_Criaturas
+### 6. Límites del Catálogo_De_Criaturas (sustituido por el punto 11 y la decisión 0035)
 
 **Descripción:** límites que protegen al juego de un fichero dañado o enorme.
 
@@ -108,7 +108,7 @@ Añade criaturas, hoy definiéndolas en el código, con su dibujo píxel a píxe
 - (propuesta) Como máximo 64 KB y 100 criaturas. Identificador de 1 a 32 caracteres (`a-z`, `0-9`, `_` y `-`), único. Nombre de 1 a 24 caracteres imprimibles. Uno o dos Fotogramas_De_Animación, del tamaño del punto 5, dentro de un Banco_De_Imágenes.
 - Otros límites.
 
-### 7. Qué hacer si una sola criatura del catálogo no es válida
+### 7. Qué hacer si una sola criatura del catálogo no es válida (sustituido por la decisión 0035)
 
 **Descripción:** el catálogo puede tener criaturas válidas y otras que no.
 
@@ -270,8 +270,8 @@ Puntos de duda, resueltos por `rogermasias` el 2026-12-28, que aceptó todas las
 3. Duración_Mínima de 2 segundos.
 4. Textos en español, todos juntos en un solo módulo de `presentation/`.
 5. La Criatura_Por_Defecto, de 32 × 32 píxeles. El catálogo admite criaturas de 16 a 64 píxeles de lado, en múltiplos de 8.
-6. Catálogo de 64 KB y 100 criaturas como máximo. Identificador de 1 a 32 caracteres (`a-z`, `0-9`, `_` y `-`), único. Nombre de 1 a 24 caracteres imprimibles. Uno o dos Fotogramas_De_Animación, del tamaño del punto 5, dentro de un Banco_De_Imágenes.
-7. Si una criatura no es válida, se descarta el catálogo entero y se usa la Criatura_Por_Defecto.
+6. (Sustituido por la decisión 0035.) Catálogo de 64 KB y 100 criaturas como máximo. Identificador de 1 a 32 caracteres (`a-z`, `0-9`, `_` y `-`), único. Nombre de 1 a 24 caracteres imprimibles. Uno o dos Fotogramas_De_Animación, del tamaño del punto 5, dentro de un Banco_De_Imágenes.
+7. (Sustituido por la decisión 0035.) Si una criatura no es válida, se descarta el catálogo entero y se usa la Criatura_Por_Defecto.
 8. En el juego, una Semilla distinta en cada arranque, que da el sistema operativo; en los tests, una fija. Sin opción de configuración.
 
 Tomada por `rogermasias` el 2026-12-29 ([decisión 0035](../../docs/decisiones/0035-dibujos-de-criaturas-como-datos.md)):

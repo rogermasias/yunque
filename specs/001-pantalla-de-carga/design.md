@@ -14,15 +14,15 @@ Rutas relativas a `core/src/yunque_core/` y a `game/src/yunque/`. Lo genérico v
 
 | Capa | Módulo | Elementos |
 |---|---|---|
-| domain | `creature.py` | `Creature` (value object): `creature_id` (1 a 32 caracteres de `a-z`, `0-9`, `_` y `-`) y `name` (1 a 24 caracteres, `str.isprintable()`). Si no se cumplen, `InvalidCreatureError` |
+| domain | `creature.py` | `Creature` (value object): `creature_id` (1 a 32 caracteres de `a-z`, `0-9`, `_` y `-`) y `name` (1 a 24 caracteres, `str.isprintable()`), los dos de tipo `str` exacto. Si no se cumplen, `InvalidCreatureError`, con el campo y nunca su valor |
 | domain | `pixel_sprite.py` | `PixelSprite` (value object): `width` y `height` (de 16 a 64, múltiplos de 8) y `frames`, una tupla de 1 o 2 fotogramas; cada uno, una tupla de `height` filas de `width` caracteres de `.0123456789abcdef`, con al menos un píxel distinto de `.`. Si no se cumplen, `InvalidPixelSpriteError`, con el campo (por ejemplo, `frames[1][3]`), nunca su valor |
 | domain | `shared/random_choice.py` | `choose(items, pick_index)`: devuelve `items[pick_index(len(items))]`. `pick_index` es la aleatoriedad inyectada, una función que recibe `n` y devuelve un entero de `0` a `n - 1`. `ValueError` si `items` está vacío o el índice se sale del rango |
-| application | `creature_catalog.py` | `CatalogEntry`: `creature` (`Creature`) y `sprite` (`PixelSprite`). `CatalogUnavailableError`, con el motivo. Puerto `CreatureCatalogSource` (`Protocol`): `load() -> Sequence[CatalogEntry]` |
+| application | `creature_catalog.py` | `CatalogEntry`: `creature` (`Creature`) y `sprite` (`PixelSprite`). `CatalogUnavailableError`, con el motivo, e `InvalidCatalogError`, con el campo que falla. Puerto `CreatureCatalogSource` (`Protocol`): `load() -> Sequence[CatalogEntry]` |
 | application | `choose_loading_creature.py` | Caso de uso `ChooseLoadingCreature(source, random_source, fallback)`. `execute()` carga el catálogo y elige con `choose`; si el catálogo no está disponible, devuelve `fallback`, la Criatura_Por_Defecto |
 | application | `shared/clock.py` | Puerto `Clock`: `now() -> float`, segundos de un reloj monótono |
 | application | `shared/random_source.py` | Puerto `RandomSource`: `randrange(n) -> int` |
 | application | `shared/loading.py` | `LoadingStep` (value object): `name` y `run`. `Loading(steps, min_duration, clock)`: `update()` ejecuta como mucho un paso; `progress` (0 a 100), `finished` y `current_step_name` |
-| infrastructure | `in_memory_creature_catalog.py` | `InMemoryCreatureCatalog(entries)`, que implementa `CreatureCatalogSource`. Rechaza los identificadores repetidos al crearse. Más adelante, un adaptador de SQLite implementará el mismo puerto |
+| infrastructure | `in_memory_creature_catalog.py` | `InMemoryCreatureCatalog(entries)`, que implementa `CreatureCatalogSource`. Rechaza los identificadores repetidos al crearse, con `InvalidCatalogError`, y un catálogo vacío lo da por no disponible. Más adelante, un adaptador de SQLite implementará el mismo puerto |
 | infrastructure | `builtin_creatures.py` | Las criaturas que trae el juego, con sus dibujos: `ANVIL`, el pequeño yunque vivo (32 × 32, dos fotogramas, mirando a la derecha). Es el contenido del catálogo y la Criatura_Por_Defecto |
 | infrastructure | `monotonic_clock.py` · `seeded_random.py` | `MonotonicClock` (`time.monotonic`). `SeededRandom(seed=None)`: `random.Random` con la Semilla dada o, si no se da, con una nueva del sistema operativo (`secrets.randbits(64)`) |
 | presentation | `texts.py` | Todos los textos que ve el Jugador, y `GAME_NAME = "Realmsmith"`, la única constante con el nombre comercial ([decisión 0028](../../docs/decisiones/0028-nombre-del-juego.md)) |
@@ -101,38 +101,38 @@ La aleatoriedad no tiene ningún uso de seguridad: `random.Random` basta. bandit
 
 Al menos un test por criterio, que lo cita en su docstring (`pantalla-de-carga R<n>.<m>`). Los dobles de prueba: `FakeClock` (un reloj que se mueve a mano), `FakeRandomSource` (devuelve los índices que se le dan), `FakeCatalogSource` (devuelve entradas o lanza `CatalogUnavailableError`) y `RecordingScreen` (anota lo que se dibuja). Los tests de humo abren Pyxel sin ventana (`headless=True`).
 
-| Criterio | Test | Tipo | Doble de prueba |
+| Criterio | Test (un ejemplo; hay más) | Tipo | Doble de prueba |
 |---|---|---|---|
-| R1.1 | `test_main_opens_window_titled_with_game_name_and_starts_on_loading_scene` | E2E (humo) | Pyxel sin ventana |
-| R1.2 | `test_loading_scene_draws_game_name_and_progress_bar` | unitario | `RecordingScreen` |
-| R1.3 | `test_loading_scene_shows_current_step_name_while_loading` | unitario | `RecordingScreen`, `FakeClock` |
-| R1.4 | `test_creature_is_drawn_only_once_chosen` | unitario | `RecordingScreen` |
-| R2.1 | `test_steps_run_in_order_at_most_one_per_update` | unitario | `FakeClock` |
-| R2.2 | `test_progress_is_minimum_of_steps_and_time_fraction` (con varios casos) | unitario | `FakeClock` |
-| R2.3 | `test_loading_finishes_when_all_steps_done_and_min_duration_elapsed` | unitario | `FakeClock` |
-| R2.4 | `test_progress_never_decreases_when_clock_goes_back` | unitario | `FakeClock` |
-| R2.5 | `test_progress_uses_only_time_without_steps` | unitario | `FakeClock` |
-| R3.1 | `test_choose_returns_item_at_index_given_by_pick_index` y `test_seeded_random_covers_every_index` | unitario (dominio) e integración | `pick_index` falso |
-| R3.2 | `test_same_seed_chooses_same_creature` | integración | `SeededRandom` real |
-| R3.3 | `test_single_creature_catalog_always_chooses_it` | unitario | `FakeCatalogSource` |
-| R3.4 | `test_unavailable_catalog_falls_back_to_default_creature` | unitario | `FakeCatalogSource` |
-| R4.1 | `test_finished_loading_shows_press_to_continue` | unitario | `RecordingScreen`, `FakeClock` |
-| R4.2 | `test_confirm_after_loading_goes_to_next_scene` | unitario | `FakeClock` |
-| R4.3 | `test_confirm_before_loading_finishes_is_ignored` | unitario | `FakeClock` |
-| R4.4 | `test_main_uses_escape_as_quit_key` | E2E (humo) | Pyxel sin ventana |
-| R5.1 | `test_walker_moves_at_constant_speed_inside_zone` | unitario | — |
-| R5.2 | `test_walker_turns_around_and_faces_direction_at_edges` | unitario | — |
-| R5.3 | `test_walker_alternates_two_frames_at_constant_rhythm` | unitario | — |
-| R5.4 | `test_walker_with_one_frame_always_shows_it` | unitario | — |
-| R6.1 | `test_creature_and_drawing_are_validated_when_built` | unitario (dominio) | — |
-| R6.2 | `test_creature_outside_limits_is_rejected` | seguridad (negativo) | — |
-| R6.3 | `test_bad_drawing_is_rejected` (tamaño, número de filas o de caracteres, carácter no admitido, fotogramas y fotograma vacío) | seguridad (negativo) | — |
-| R6.4 | `test_catalog_with_duplicate_ids_is_rejected` | seguridad (negativo) | — |
-| R6.5 | `test_rejection_names_field_without_value` | seguridad (negativo) | un texto marcador |
-| R7.1 | `test_failed_startup_shows_generic_error_and_log_detail` | E2E (humo) | Pyxel sin ventana, `caplog` |
-| R7.2 | `test_unexpected_error_in_scene_shows_generic_error_without_trace` | unitario | escena que lanza, `RecordingScreen`, `caplog` |
+| R1.1 | `test_main_opens_a_window_titled_realmsmith` · `test_python_m_yunque_paints_the_loading_screen_with_the_creature` | E2E (humo) | Pyxel sin ventana |
+| R1.2 | `test_draws_name_bar_and_step_before_the_first_update` · `test_the_bar_shows_the_progress_of_the_loading` | unitario | `RecordingScreen` |
+| R1.3 | `test_shows_the_name_of_each_step_in_turn` | unitario | `RecordingScreen`, `FakeClock` |
+| R1.4 | `test_draws_the_chosen_creature_standing_on_the_walking_line` · `test_pyxel_paints_every_pixel_of_the_anvil` | unitario e integración | `RecordingScreen`; Pyxel sin ventana |
+| R2.1 | `test_each_update_runs_only_the_next_step_in_order` | unitario | `FakeClock` |
+| R2.2 | `test_progress_follows_the_steps_when_they_are_behind_the_time` · `test_progress_follows_the_time_when_it_is_behind_the_steps` | unitario | `FakeClock` |
+| R2.3 | `test_finished_exactly_at_the_minimum_duration` | unitario | `FakeClock` |
+| R2.4 | `test_progress_does_not_decrease_when_the_clock_goes_back` | unitario | `FakeClock` |
+| R2.5 | `test_without_steps_progress_depends_only_on_time` | unitario | `FakeClock` |
+| R3.1 | `test_returns_the_entry_at_the_random_index` · `test_covers_every_index_without_leaving_the_range` | unitario e integración | `FakeRandomSource`; `SeededRandom` real |
+| R3.2 | `test_same_seed_chooses_the_same_creature` | integración | `SeededRandom` real |
+| R3.3 | `test_returns_the_only_entry_of_the_catalog` | unitario | `FakeCatalogSource` |
+| R3.4 | `test_returns_the_fallback_when_the_catalog_is_unavailable` · `test_an_empty_catalog_ends_in_the_default_creature` | unitario e integración | `FakeCatalogSource` |
+| R4.1 | `test_shows_the_prompt_instead_of_the_step_name_when_loaded` | unitario | `RecordingScreen`, `FakeClock` |
+| R4.2 | `test_confirm_after_loading_goes_to_the_next_scene` · `test_pressing_a_confirm_key_confirms` | unitario e integración | `FakeClock`; Pyxel sin ventana |
+| R4.3 | `test_confirm_before_the_minimum_duration_is_ignored` · `test_confirm_with_pending_steps_is_ignored` | unitario | `FakeClock` |
+| R4.4 | `test_escape_is_the_key_that_quits` | E2E (humo) y prueba manual | Pyxel sin ventana |
+| R5.1 | `test_speed_is_constant_between_the_ends` · `test_never_leaves_the_walking_area` | unitario | — |
+| R5.2 | `test_turns_around_on_reaching_each_end_exactly` · `test_the_creature_is_flipped_when_it_turns_around` | unitario | `RecordingScreen` |
+| R5.3 | `test_alternates_both_frames_at_a_constant_rate` | unitario | — |
+| R5.4 | `test_single_frame_is_always_shown` | unitario | — |
+| R6.1 | `test_replacing_a_field_validates_the_drawing_again` · `test_accepts_admitted_sizes` | unitario (dominio) | — |
+| R6.2 | `test_rejects_identifier_outside_length_limits` · `test_rejects_name_outside_length_limits` · `test_rejects_value_that_is_not_an_exact_str` | seguridad (negativo) | — |
+| R6.3 | `test_rejects_sizes_that_are_not_admitted` · `test_rejects_forbidden_characters` · `test_rejects_a_frame_without_painted_pixels` | seguridad (negativo) | — |
+| R6.4 | `test_rejects_a_repeated_identifier_naming_the_field` | seguridad (negativo) | — |
+| R6.5 | `test_error_message_names_the_failing_field` · `test_error_message_names_the_field_and_not_the_value` | seguridad (negativo) | — |
+| R7.1 | `test_a_failure_preparing_the_first_scene_shows_the_generic_error` | E2E (humo) | Pyxel sin ventana, `caplog` |
+| R7.2 | `test_an_error_shows_the_generic_message_without_its_detail` · `test_an_unexpected_error_while_playing_shows_the_generic_error` | unitario y E2E (humo) | escena que lanza, `RecordingScreen`, `caplog` |
 
-Las reglas de `Creature` y de `PixelSprite`, y `choose`, tienen tests unitarios con los valores justo en el límite y justo fuera (0, 1, 24, 25…). Así el dominio llega al 100 % de cobertura. El pintado de `PyxelScreen` se prueba sin ventana, leyendo los píxeles de la pantalla (también el negro, la transparencia y el volteo). Los nombres de los tests de las tareas ya hechas se ajustan a los reales en la tarea de documentación.
+Las reglas de `Creature` y de `PixelSprite`, y `choose`, tienen tests unitarios con los valores justo en el límite y justo fuera (0, 1, 24, 25…). Así el dominio llega al 100 % de cobertura. El pintado de `PyxelScreen` se prueba sin ventana, leyendo los píxeles de la pantalla (también el negro, la transparencia y el volteo).
 
 ## Decisiones de diseño
 

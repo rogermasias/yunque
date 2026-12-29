@@ -62,9 +62,9 @@ El código vive en [core/](core/README.md) (las reglas del juego), [game/](game/
 
 ### Instalar y ejecutar
 
-> Todavía no está disponible: llega con las primeras tareas técnicas.
+> De momento solo se ve la pantalla de carga: todavía no hay juego.
 
-Está previsto que se instale y se ejecute así, con Python 3.12 y [uv](https://docs.astral.sh/uv/):
+Se instala y se ejecuta así, con Python 3.12 y [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync

@@ -2,7 +2,7 @@
 
 Paquete compartido con las **reglas del juego**: la capa `domain` de la Clean Architecture (decisiones 0004 y 0026). Lo usan el juego (`game/`) y el servidor (`server/`), para que los dos apliquen exactamente las mismas reglas.
 
-**Estado:** el paquete ya está en el workspace de uv, todavía sin código (tarea 4). El código llega con el esqueleto andante (tarea 10).
+**Estado:** con las primeras reglas, las de la spec `001-pantalla-de-carga`: `Creature`, `PixelSprite` (el dibujo de una criatura) y la elección al azar en `shared/`.
 
 ## Qué contiene
 
