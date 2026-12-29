@@ -79,7 +79,7 @@ Las decisiones importantes del proyecto se resumen en [DECISIONES.md](../DECISIO
 
 Son ideas, no compromisos. Cada una se convertirá en una fase cuando llegue su momento.
 
-- Concepto del juego: GDD del RPG por turnos.
+- Concepto del juego: GDD del RPG por turnos. Al definir los monstruos, la pantalla de carga de la Fase 0 podrá elegir al azar entre ellos (decisión 0033).
 - MVP jugable offline con guardado local y BD local SQLite con los mundos (offline-first, decisión 0017).
 - Generación de contenido con IA en tiempo real: mundos, monstruos y más, con Genkit y la IA del propio jugador (BYOK) u Ollama en local, cubriendo OWASP GenAI LLM Top 10 2026. Va después del concepto del juego (decisiones 0015 y 0016).
 - Backend con FastAPI: cuentas, JWT, ranking, partidas en la nube y **repositorio de mundos** en PostgreSQL, con validación automática, moderación de un administrador y descarga al cliente (decisión 0017).

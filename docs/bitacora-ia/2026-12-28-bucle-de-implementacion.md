@@ -35,6 +35,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - después, varios evaluadores con roles, criterios o criticidades distintos, para tener varios puntos de vista y poder determinar si un bug es real, aunque se gasten más tokens.
 - **Bloque 9**, pedido por `rogermasias` antes de empezar la spec: que todo lo reutilizable en el código Python, de UI o de otros niveles, vaya en una carpeta `shared/`, para poder reutilizar componentes en varios puntos.
 - **Bloque 10**, pedido por `rogermasias`: "adelante con los permisos del git", es decir, poner en `.claude/settings.json` los permisos de Git del bucle que fija la decisión 0030.
+- **Bloque 11**, pedido por `rogermasias`: empezar la spec del esqueleto andante (tarea 10) para probar todo el ciclo. Propuso que, en lugar de una prueba que se tira, fuera una **pantalla de carga** con una criatura en pixel art, elegida al azar entre los monstruos del mundo, con una por defecto para la prueba. A mitad del bloque preguntó si la criatura podía ser mayor de 16 × 16, para que tuviera más detalle.
 
 ## Qué hizo la IA
 
@@ -135,6 +136,24 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Escribió las reglas** (4 de permitir, 29 de preguntar y 24 de prohibir) y añadió, por coherencia con la decisión, `git pull`, `git rebase`, `git clean`, `--mirror`, el `+` en la rama y `core.hooksPath`. Claude Code avisó de que una regla, `git push *:*`, no funcionaba, porque acabar en `:*` es la sintaxis antigua de prefijo, y la IA la cambió por `*:spec/*`.
 - **Probó cada tipo de regla** con comandos que no hacen nada aunque se ejecuten (`--dry-run` y una rama inexistente): 12 prohibiciones bloqueadas en Bash y en PowerShell, la subida a una rama `spec/*` sin preguntar y 7 comandos que pidieron permiso. La IA no podía ver si salía el aviso, así que se lo preguntó al autor, que confirmó que salieron los 7.
 - Lo documentó en `docs/entorno/git-y-github.md` (reglas, pruebas y límites), `CLAUDE.md`, el plan y `CONTINUIDAD.md`.
+- **Explicó qué es un esqueleto andante** (la funcionalidad más pequeña que atraviesa todo el sistema, que no tiene por qué tirarse) y por qué la pantalla de carga es mejor candidata que el sprite de prueba: usa el azar inyectado en el dominio, un JSON validado (seguridad) y los componentes de `presentation/shared/`. Avisó del límite de la decisión 0008: los monstruos del mundo son diseño del juego, así que la criatura se queda en imagen y nombre.
+- **Preguntó lo que no estaba claro.** El autor eligió:
+  - la pantalla de carga y, después, mover la criatura por una cuadrícula con las teclas. Como son dos funcionalidades, la IA preguntó si iban en una spec o en dos, y el autor eligió **dos**: `001-pantalla-de-carga` y, cuando esté integrada, `002-movimiento-en-cuadricula`;
+  - una criatura provisional dibujada por Claude;
+  - la elección al azar ya, con un catálogo de una sola criatura;
+  - el nombre `pantalla-de-carga`, que describe lo que hace y que citarán los tests, los commits y la rama.
+- **Sobre el tamaño de la criatura**, explicó los límites de Pyxel (bancos de imágenes de 256 × 256 y paleta de 16 colores) y el del tamaño de la ventana, y lo dejó como punto de duda de la spec, con la propuesta de 32 × 32 para la criatura por defecto y de 16 a 64 píxeles en el catálogo.
+- **Escribió `requirements.md`** en borrador: siete requisitos (mostrar la pantalla, progreso, elegir la criatura, continuar y salir, la criatura camina, catálogo validado y errores sin detalles), dos de ellos de seguridad, y ocho puntos de duda, todos con una propuesta.
+- **Registró la decisión 0033**, que sustituye en parte a la 0008 (solo lo que construye la Fase 0), y la propagó: el plan (tarea 10, que pasa a "En curso", criterios de salida y la idea para la fase de diseño), `specs/README.md`, `CLAUDE.md`, `DECISIONES.md` y `CONTINUIDAD.md`.
+- **El autor aprobó `requirements.md`**: aceptó las ocho propuestas de los puntos de duda, entre ellas la criatura por defecto de 32 × 32 píxeles. La IA las anotó en la sección "Decisiones" de la spec.
+- **Comprobó en la documentación de Pyxel** (la referencia de la API y el fichero de tipos del paquete) lo que usa el diseño: `init` con el título y la tecla de salida, `blt` con el ancho negativo para voltear la imagen, `btnp`, los tres bancos de imágenes de 256 × 256, `load` y el modo sin ventana para los tests de humo. No encontró qué caracteres tiene la fuente integrada.
+- **Escribió `design.md`** en borrador:
+  - el dominio, mínimo: la criatura (identificador y nombre) y una elección al azar genérica, con la aleatoriedad inyectada;
+  - en `application`, la carga por pasos (con el reloj inyectado), los puertos del catálogo, del reloj y del azar, y el caso de uso que elige la criatura;
+  - en `infrastructure`, las rutas seguras y la lectura de JSON con límites, en `shared/`, y el catálogo con un parser estricto escrito a mano, sin dependencias nuevas;
+  - en `presentation`, las escenas dibujan sobre un puerto `Screen`, para probar lo que se ve sin abrir una ventana, y los componentes genéricos (barra de progreso, paseo de la criatura, texto centrado) van en `presentation/shared/`;
+  - la tabla de seguridad (A03, A05, A06, A08, A09 y A10), dos riesgos aceptados y un test por cada uno de los 28 criterios;
+  - los textos, sin tildes de momento ("Muy pronto" en lugar de "Próximamente"), hasta comprobar la fuente con la tarea 4.
 
 ## Decisiones tomadas
 
@@ -147,6 +166,7 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - [0030 — Una rama por spec, commits del bucle e integración con el unificador](../decisiones/0030-ramas-por-spec-e-integracion.md). Aceptada. Sustituye en parte a la [0024](../decisiones/0024-implementacion-en-bucle.md): los commits y el cierre de la funcionalidad.
 - [0031 — Panel de evaluación: evaluadores especialistas y verificador de hallazgos](../decisiones/0031-panel-de-evaluacion.md). Aceptada. Sustituye en parte a la 0024: el evaluador único.
 - [0032 — Código reutilizable en una carpeta `shared/` por capa](../decisiones/0032-carpetas-shared-por-capa.md). Aceptada. Completa la [0004](../decisiones/0004-clean-architecture.md) y la [0026](../decisiones/0026-paquete-core-compartido.md).
+- [0033 — Esqueleto andante: pantalla de carga con una criatura y movimiento por la cuadrícula](../decisiones/0033-esqueleto-andante-pantalla-de-carga.md). Aceptada. Sustituye en parte a la [0008](../decisiones/0008-diseno-del-juego-aplazado.md): solo lo que construye la Fase 0.
 
 ## Correcciones del autor
 
@@ -162,7 +182,8 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
   - `docs/decisiones/0024-implementacion-en-bucle.md`, `0025-carpeta-specs.md`, `0026-paquete-core-compartido.md`, `0027-plan-de-salida-de-uv.md`, `0028-nombre-del-juego.md` y `0029-repositorio-licencia-e-identidad.md`;
   - `docs/entorno/sin-uv.md` y `docs/entorno/git-y-github.md`;
   - `README.md` y `LICENSE`, en la raíz;
-  - `docs/decisiones/0030-ramas-por-spec-e-integracion.md`, `0031-panel-de-evaluacion.md` y `0032-carpetas-shared-por-capa.md`;
+  - `docs/decisiones/0030-ramas-por-spec-e-integracion.md`, `0031-panel-de-evaluacion.md`, `0032-carpetas-shared-por-capa.md` y `0033-esqueleto-andante-pantalla-de-carga.md`;
+  - `specs/001-pantalla-de-carga/requirements.md`, aprobado, y `design.md`, en borrador;
   - `.claude/agents/tester.md`, `generador.md` y `evaluador.md`;
   - `.claude/agents/evaluador-arquitectura.md`, `evaluador-seguridad.md`, `verificador.md` y `unificador.md`;
   - `.claude/skills/implementar/plantillas/ficha.md`;
@@ -204,10 +225,12 @@ Reorganizar cómo se implementan las specs: en bucle, con roles separados (espec
 - **Una regla de seguridad que no se ha probado no es una regla.** Una de las 57 estaba mal escrita y no habría hecho nada; solo se vio al escribirla y probarla. Las pruebas, con comandos inofensivos aunque la regla falle, no ponen nada en riesgo.
 - **Si la IA no puede ver el resultado, lo pregunta.** Que un comando se ejecute no dice si antes salió el aviso: eso solo lo sabe el autor.
 - **"Compartido" tiene que respetar las capas.** Una sola carpeta para todo lo reutilizable choca con la regla de que Pyxel solo vive en la presentación. Una `shared/` en cada capa da lo mismo al autor sin romper la arquitectura, y un criterio objetivo ("no importa nada del resto de su capa") lo puede comprobar una herramienta.
+- **Lo que la documentación no dice, no se supone.** La de Pyxel no dice si su fuente tiene tildes. El diseño lo deja escrito como duda, con una salida que funciona en los dos casos, en lugar de dar por hecho que sí.
 - **Separar pronto lo que comparten el cliente y el servidor sale barato.** Hoy cuesta una carpeta y un README; hacerlo con código escrito obligaría a mover módulos y tests, y a rehacer los contratos de capas.
 
 ## Siguiente paso
 
 - Tarea 4: instalar uv, con la confirmación del autor, y crear el workspace con los paquetes `core` y `game`, con un `pyproject.toml` estándar y `requirements-lock.txt`. Probar a mano los pasos de `docs/entorno/sin-uv.md`.
-- Probar el bucle por primera vez con la tarea 10 (esqueleto andante), con su spec pequeña en `specs/001-esqueleto-andante/`, cuando el autor arranque la parte técnica (tareas 4 y 5). Será también la primera rama `spec/001-esqueleto-andante`, el primer panel de evaluación y la primera medida de cuántos agentes actúan por tarea.
+- Spec `001-pantalla-de-carga`: el autor revisa y aprueba `design.md`, con sus riesgos aceptados (se registran con `/decision`); después, `tasks.md`.
+- Probar el bucle por primera vez con esa spec, cuando estén hechas las tareas 4 y 5. Será también la primera rama, `spec/001-pantalla-de-carga`, el primer panel de evaluación y la primera medida de cuántos agentes actúan por tarea.
 - Mientras tanto, seguir con la tarea 2 (visión y requisitos transversales) o la tarea 7 (arquitectura).

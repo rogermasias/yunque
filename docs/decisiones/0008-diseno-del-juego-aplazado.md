@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Aceptada |
+| **Estado** | Sustituida en parte por 0033 (qué construye la Fase 0: el esqueleto andante pasa a ser la pantalla de carga y el movimiento por la cuadrícula) |
 | **Fecha** | 2026-12-17 |
 | **Tipo** | Alcance |
 | **Fase** | Fase 0 – Cimientos |

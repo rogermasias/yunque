@@ -64,7 +64,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `CONTINUIDAD.md` | **Estado y punto de continuidad entre sesiones** (lo carga el hook; se actualiza por bloques y con `/cierre`) | Existe |
 | `DECISIONES.md` | **Resumen de todas las decisiones** (qué y por qué) | Existe |
 | `plan/` | Qué y cuándo: fases y tareas | Existe |
-| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe, todavía sin specs |
+| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, aprobada (decisión 0033) |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
 | `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv (`sin-uv.md`, decisión 0027), y el repositorio de GitHub, la identidad de los commits y las ramas de las specs (`git-y-github.md`, decisiones 0029 y 0030) | Existe |

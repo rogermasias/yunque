@@ -40,6 +40,8 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Ramas | **Una rama por spec**, `spec/NNN-<funcionalidad>`, y una sola abierta a la vez. Claude hace un commit por tarea en la rama, sin coautor, y la sube a GitHub. El unificador comprueba la lista de integración, y el merge a `main` solo se hace cuando el autor dice "integra" (0030) |
 | Paquetes | **Tres paquetes en el workspace**: `core/` (las reglas del juego, en Python puro y sin dependencias), `game/` (el cliente Pyxel) y `server/` (el backend). Los dos últimos dependen de `core/` y no se importan entre sí, así que el servidor valida con las mismas reglas sin instalar Pyxel (0026) |
 | Código reutilizable | **Una carpeta `shared/` por capa**: los componentes de UI con Pyxel en `presentation/shared/`, las utilidades de E/S en `infrastructure/shared/`, lo común de los casos de uso en `application/shared/` y lo común del dominio en `core/.../shared/`. Va allí lo genérico, que no importa nada del resto de su capa, y lo específico pasa allí con su segundo uso. Lo comprueba import-linter (0032) |
+| Esqueleto andante | **La pantalla de carga y, después, el movimiento por la cuadrícula**, en dos specs: `001-pantalla-de-carga` y `002-movimiento-en-cuadricula`. Una criatura en pixel art, solo imagen y nombre, elegida al azar de un catálogo validado; hoy, una provisional dibujada por Claude (0033) |
+| Riesgos aceptados | **De la spec 001**: el jugador puede modificar el catálogo y los dibujos de su copia (se validan, pero no se impide), y `assets/` se busca a partir del código fuente hasta que se aborde el empaquetado (0034) |
 | Specs | **Carpeta `specs/` en la raíz**, con una carpeta numerada por spec (y sus fichas) y un índice con el estado de cada una: hechas, en curso, aplazadas o descartadas (0025) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
@@ -120,7 +122,7 @@ Resumen. El detalle y el estado de cada tarea están en [tareas.md](tareas.md).
 7. `docs/`: registro de decisiones, arquitectura y bitácora de IA.
 8. `CLAUDE.md`.
 9. Skills y agentes del proyecto, y `.claude/settings.json`.
-10. Esqueleto andante con Pyxel.
+10. Esqueleto andante con Pyxel: la pantalla de carga y el movimiento por la cuadrícula, en dos specs (decisión 0033).
 11. Cierre de la Fase 0.
 
 ## Skills del proyecto (`.claude/skills/`)
@@ -154,8 +156,9 @@ Subagentes del bucle de `/implementar` (decisiones 0024, 0030 y 0031). Empiezan 
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0032 se tomaron en esta fase. Tres están sustituidas en parte:
+Las decisiones 0001 a 0034 se tomaron en esta fase. Cuatro están sustituidas en parte:
 - la 0004, por la 0026, que lleva el dominio a `core/`;
+- la 0008, por la 0033, que convierte el esqueleto andante en la pantalla de carga y el movimiento por la cuadrícula;
 - la 0007, por la 0025, que cambia dónde viven las specs;
 - la 0024, por la 0030, que añade la rama por spec, los commits del bucle y la integración, y por la 0031, que cambia el evaluador único por un panel.
 
@@ -177,7 +180,7 @@ La carpeta `.git` también se sincroniza. Si dos equipos trabajan a la vez sobre
 - [ ] `bandit` y `pip-audit` sin hallazgos.
 - [ ] `pre-commit run --all-files` en verde.
 - [ ] El proyecto se instala sin uv, con `venv` y `pip` desde `requirements-lock.txt`, y pasa los tests: lo comprueba un job del CI (decisión 0027).
-- [ ] El esqueleto andante abre la ventana de Pyxel y el sprite se mueve.
-- [ ] La lógica del esqueleto andante se ha hecho con TDD (rojo → verde → refactor), en bucle (decisión 0024) y a partir de su spec en `specs/`. Sus fichas y la bitácora lo recogen.
-- [ ] El esqueleto andante se ha implementado en su rama, `spec/001-esqueleto-andante`, con un commit por tarea, el panel de evaluación y el unificador, y se ha integrado en `main` cuando el autor dijo "integra" (decisiones 0030 y 0031).
+- [ ] El esqueleto andante abre la ventana de Pyxel, muestra la pantalla de carga con la criatura caminando y, después, el jugador mueve la criatura por la cuadrícula (decisión 0033).
+- [ ] La lógica del esqueleto andante se ha hecho con TDD (rojo → verde → refactor), en bucle (decisión 0024) y a partir de sus dos specs en `specs/`. Sus fichas y la bitácora lo recogen.
+- [ ] Cada spec del esqueleto andante se ha implementado en su rama (`spec/001-pantalla-de-carga` y `spec/002-movimiento-en-cuadricula`), con un commit por tarea, el panel de evaluación y el unificador, y se ha integrado en `main` cuando el autor dijo "integra" (decisiones 0030 y 0031).
 - [ ] Las skills y los agentes aparecen en Claude Code (`/agents` muestra el `tester`, el `generador`, el `evaluador`, el `evaluador-arquitectura`, el `evaluador-seguridad`, el `verificador` y el `unificador`). `/estado` resume correctamente el plan.

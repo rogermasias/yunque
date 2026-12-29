@@ -1,0 +1,123 @@
+# Tareas — Pantalla de carga
+
+Diseño: [design.md](design.md) · Estados: `Pendiente` · `En curso` · `Hecho` · **Estado:** Aprobado · **Aprobado por:** `rogermasias` (2026-12-29)
+
+Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la rama `spec/001-pantalla-de-carga` (decisión 0030). Su ficha está en `fichas/tarea-NN.md`.
+
+**Antes de empezar:**
+- las tareas 4 (uv y workspace) y 5 (herramientas de calidad) de la Fase 0 están hechas;
+- la spec está aprobada y subida a `main`;
+- el bucle se ejecuta fuera del modo plan.
+
+**Orden:** de dentro hacia fuera. Primero el dominio, después `application`, `infrastructure` y `presentation`, y al final los recursos y el composition root. Así cada tarea solo usa lo que ya existe y está probado.
+
+**Panel de cada tarea** (decisión 0031): el `evaluador` funcional actúa siempre. Los especialistas que se indican son una propuesta; la ficha lo confirma.
+
+- [ ] 1. `Creature` e `InvalidCreatureError`, en `core/src/yunque_core/creature.py` (cubre R6.2 y R6.3: los límites del identificador y del nombre) · ficha: `fichas/tarea-01.md` · panel: funcional y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 2. `choose`, la elección al azar genérica, en `core/src/yunque_core/shared/random_choice.py` (cubre R3.1 y R3.3) · ficha: `fichas/tarea-02.md` · panel: funcional y arquitectura (primer `shared/`)
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 3. `SpriteFrames`, `CatalogEntry`, `CatalogUnavailableError` y el puerto `CreatureCatalogSource`, en `game/src/yunque/application/creature_catalog.py` (cubre R6.3: tamaños admitidos y fotogramas dentro del Banco_De_Imágenes) · ficha: `fichas/tarea-03.md` · panel: funcional, arquitectura y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 4. Caso de uso `ChooseLoadingCreature` y puerto `RandomSource` (`application/choose_loading_creature.py` y `application/shared/random_source.py`), con *fakes* del catálogo y del azar (cubre R3.1, R3.3 y R3.4) · ficha: `fichas/tarea-04.md` · panel: funcional y arquitectura
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 5. La Carga: `LoadingStep`, `Loading` y el puerto `Clock` (`application/shared/loading.py` y `application/shared/clock.py`), con un reloj falso (cubre R2.1, R2.2, R2.3, R2.4 y R2.5) · ficha: `fichas/tarea-05.md` · panel: funcional
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 6. Rutas seguras: `resolve_inside` y `UnsafePathError`, en `infrastructure/shared/safe_paths.py` (cubre R6.4) · ficha: `fichas/tarea-06.md` · panel: funcional y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 7. Lectura de JSON con límites: `read_json` y `JsonFileError`, en `infrastructure/shared/json_files.py` (cubre R6.2: tamaño, JSON no válido, `NaN`, claves duplicadas, codificación y anidación) · ficha: `fichas/tarea-07.md` · panel: funcional y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 8. Catálogo de criaturas: `JsonCreatureCatalog` (`infrastructure/json_creature_catalog.py`), con el parser estricto y el log sin contenido, y `game_assets.py`, con la carpeta de recursos y `DEFAULT_CREATURE` (cubre R6.1, R6.2, R6.3, R6.4 y R6.5) · ficha: `fichas/tarea-08.md` · panel: funcional, arquitectura y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 9. Reloj y azar reales: `MonotonicClock` y `SeededRandom` (`infrastructure/monotonic_clock.py` y `infrastructure/seeded_random.py`), con el `# nosec B311` justificado (cubre R3.1 y R3.2) · ficha: `fichas/tarea-09.md` · panel: funcional y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 10. El paseo de la criatura: `Walker`, en `presentation/shared/walker.py`, sin Pyxel (cubre R5.1, R5.2, R5.3 y R5.4) · ficha: `fichas/tarea-10.md` · panel: funcional
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 11. Componentes de pantalla en `presentation/shared/`: el puerto `Screen` y `PyxelScreen`, `Scene`, `InputState` y `read_input`, la barra de progreso y el texto centrado, con `RecordingScreen` en los tests (cubre R1.2: la Barra_De_Progreso) · ficha: `fichas/tarea-11.md` · panel: funcional y arquitectura
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 12. `LoadingScene`, con `texts.py` (los textos y `GAME_NAME`) y `layout.py` (cubre R1.2, R1.3, R1.4, R4.1, R4.2 y R4.3) · ficha: `fichas/tarea-12.md` · panel: funcional y arquitectura
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 13. `ComingSoonScene`, `ErrorScene` y `App`, que cambia de escena y protege `update` y `draw` (cubre R4.2 y R7.2) · ficha: `fichas/tarea-13.md` · panel: funcional y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 14. La Criatura_Por_Defecto y el catálogo real: el script de `game/tools/` que la dibuja (32 × 32, dos fotogramas, mirando a la derecha) y guarda `game/assets/yunque.pyxres`, y `game/assets/creatures.json`, con un test que comprueba que el catálogo real es válido y que los fotogramas no están vacíos (cubre R6.1 y R3.3) · ficha: `fichas/tarea-14.md` · panel: funcional
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 15. Composition root: `main.py` y `__main__.py` (log, ventana, carga de los recursos, adaptadores y escenas), con tests de humo de Pyxel sin ventana (cubre R1.1, R4.4 y R7.1) · ficha: `fichas/tarea-15.md` · panel: funcional, arquitectura y seguridad
+  - [ ] Ficha (especificador), con los especialistas que actúan
+  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [ ] Implementación mínima (verde)
+  - [ ] Refactor y quality gate
+  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [ ] Commit en la rama
+- [ ] 16. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R7.2) aparece en el docstring de al menos un test
+- [ ] 17. Panel final sobre la spec entera (decisión 0031) y documentación al día (esta spec, `specs/README.md`, el plan, la bitácora y `CONTINUIDAD.md`)
+- [ ] 18. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (`uv run --package game python -m yunque`). El merge, cuando el autor diga "integra" (decisión 0030)

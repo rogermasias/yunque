@@ -1,0 +1,53 @@
+# Sesión 2026-12-29 — Diseño y tareas de la pantalla de carga
+
+**Fase:** Fase 0 – Cimientos · **Tareas / specs:** tarea 10 (esqueleto andante), spec `001-pantalla-de-carga`, y tarea 7 (decisiones y bitácora) · **Usuarios:** `rogermasias`
+
+## Objetivo de la sesión
+
+Terminar la spec `001-pantalla-de-carga`: aprobar el `design.md` que se escribió al final de la sesión 5 y escribir `tasks.md`, para que la spec quede lista para subirla a `main` e implementarla en bucle cuando estén hechas las tareas 4 y 5.
+
+## Qué se pidió a la IA
+
+- **Bloque 1**, pedido por `rogermasias`: seguir con la aprobación de `design.md`. La sesión 5 había pasado de la medianoche, y el autor eligió abrir una sesión nueva, con su entrada en la bitácora.
+
+## Qué hizo la IA
+
+- **Pidió la aprobación de `design.md`**, junto con dos preguntas: cómo escribir los textos mientras no se sepa si la fuente de Pyxel tiene tildes, y dónde registrar el trabajo de hoy. El autor eligió los textos **sin tildes** ("Muy pronto") y una **sesión nueva**.
+- **Explicó los dos riesgos aceptados**, porque el autor preguntó cuáles eran antes de aprobar:
+  - el jugador puede modificar el catálogo y los dibujos de su copia del juego. El juego los valida y no se rompe, pero no lo impide, porque en local solo se afecta a sí mismo y así se añaden criaturas sin tocar el código. Deja de valer con el servidor y el ranking;
+  - la carpeta `assets/` se busca a partir del código fuente. Vale en desarrollo, y el empaquetado lo revisará en su fase. Ofreció también la alternativa de quitar este riesgo ya, metiendo los recursos dentro del paquete y leyéndolos con `importlib.resources`, a cambio de cambiar la estructura documentada.
+- **El autor aprobó `design.md`** con los dos riesgos. La IA lo marcó como aprobado, anotó la decisión de los textos y **registró la decisión 0034** (Seguridad), que propagó a `DECISIONES.md`, al plan y a `CONTINUIDAD.md`.
+- **Añadió la fila de la sesión 5** al historial de `CONTINUIDAD.md`, que se había quedado sin `/cierre` al pasar la medianoche.
+- **Escribió `tasks.md`** en borrador: 15 tareas de implementación, cada una con su ficha, su vuelta del bucle y su commit en la rama, más la trazabilidad, el panel final y el unificador.
+  - Van de dentro hacia fuera: el dominio, `application`, `infrastructure`, `presentation`, los recursos y, al final, el composition root. Así cada tarea solo usa lo que ya está probado.
+  - Cada tarea indica los criterios que cubre y propone qué especialistas del panel actúan según su riesgo; la ficha lo confirma.
+  - La prueba manual del autor va en el último paso, antes de decir "integra".
+- **El autor aprobó `tasks.md`**, y con él la spec entera, que pasa a `Aprobada` en `specs/README.md`, el plan, `CLAUDE.md` y `CONTINUIDAD.md`. La IA le preparó el mensaje del commit para subirla a `main`, sin coautor.
+
+## Decisiones tomadas
+
+- [0034 — Riesgos aceptados de la pantalla de carga: ficheros del juego modificables y recursos junto al código](../decisiones/0034-riesgos-aceptados-pantalla-de-carga.md). Aceptada.
+
+## Correcciones del autor
+
+- **Un riesgo no se acepta sin entenderlo.** La pregunta de aprobación resumía los riesgos en una línea, y el autor preguntó cuáles eran antes de aprobar. La IA los explicó con lo que sí se controla, lo que no, por qué se acepta y cuándo deja de valer, y añadió una opción para eliminar el segundo.
+
+## Ficheros creados o modificados
+
+- Nuevos:
+  - `docs/decisiones/0034-riesgos-aceptados-pantalla-de-carga.md`;
+  - `specs/001-pantalla-de-carga/tasks.md`, aprobado;
+  - esta entrada.
+- `specs/001-pantalla-de-carga/design.md`: aprobado, con el enlace a la 0034 y la decisión de los textos.
+- `specs/README.md` (la spec 001, `Aprobada`), `CLAUDE.md`, `DECISIONES.md`, `plan/fase-00-cimientos/README.md` y `plan/fase-00-cimientos/tareas.md`.
+- `CONTINUIDAD.md` y `docs/bitacora-ia/README.md`.
+
+## Aprendizajes y prompts útiles
+
+- **Un riesgo aceptado se explica en cuatro partes:** qué se controla, qué no, por qué se acepta y cuándo deja de valer. Con eso, el autor puede decidir, y el panel de evaluación sabe qué no tiene que señalar como fallo.
+- **Ordenar las tareas de dentro hacia fuera** hace que cada vuelta del bucle use solo piezas ya probadas, y que el tester pueda trabajar con *fakes* de los puertos desde la primera tarea de `application`.
+
+## Siguiente paso
+
+- El autor sube la spec aprobada a `main`.
+- Después, las tareas 4 (uv y workspace) y 5 (herramientas de calidad) de la Fase 0, y la primera prueba real del bucle en la rama `spec/001-pantalla-de-carga`.

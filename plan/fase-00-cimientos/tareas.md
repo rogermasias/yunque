@@ -13,7 +13,8 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 7 | `docs/`: decisiones, arquitectura y bitácora | En curso | `rogermasias` |
 | 8 | `CLAUDE.md` | Hecho (2026-12-17) | `rogermasias` |
 | 9 | Skills y agentes del proyecto | En curso | `rogermasias` |
-| 10 | Esqueleto andante con Pyxel | Pendiente | — |
+| 10 | Esqueleto andante con Pyxel: pantalla de carga y movimiento por la cuadrícula | En curso | `rogermasias` |
+| Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | Aprobada (2026-12-29) | `rogermasias` |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
 ## Detalle
@@ -79,6 +80,8 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0029 (repositorio `yunque` en la cuenta `rogermasias`, licencia AGPL-3.0 y SHA-1) y `docs/entorno/git-y-github.md`, aceptada el 2026-12-28.
 - [x] Decisiones 0030 (una rama por spec, commits del bucle e integración con el unificador) y 0031 (panel de evaluación con verificador de hallazgos), que sustituyen en parte a la 0024, aceptadas el 2026-12-28.
 - [x] Decisión 0032 (código reutilizable en una carpeta `shared/` por capa), aceptada el 2026-12-28. Se aplica desde la tarea 10.
+- [x] Decisión 0033 (el esqueleto andante es la pantalla de carga con una criatura y el movimiento por la cuadrícula, en dos specs), que sustituye en parte a la 0008, aceptada el 2026-12-28.
+- [x] Decisión 0034 (riesgos aceptados de la pantalla de carga: ficheros del juego modificables y recursos junto al código), aceptada el 2026-12-29 al aprobar el `design.md` de la spec 001.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -86,6 +89,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Entrada de la sesión 2 en `docs/bitacora-ia/` (2026-12-21).
 - [x] Entrada de la sesión 3 en `docs/bitacora-ia/` (2026-12-23).
 - [x] Entradas de las sesiones 4 (2026-12-24) y 5 (2026-12-28) en `docs/bitacora-ia/`.
+- [x] Entrada de la sesión 6 (2026-12-29) en `docs/bitacora-ia/`.
 
 ### 8. `CLAUDE.md` — Hecho
 - [x] Proyecto, stack y mapa de carpetas.
@@ -126,12 +130,15 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
 - [x] Permisos de Git del bucle en `.claude/settings.json` (decisión 0030), confirmados por `rogermasias` el 2026-12-28: el merge, el push a `main`, el borrado de ramas y `git reset --hard` piden permiso siempre; el push forzado y `--no-verify` están prohibidos; y el push de las ramas `spec/*` no pregunta. Reglas para Bash y para PowerShell, probadas una a una (`docs/entorno/git-y-github.md`).
 
-### 10. Esqueleto andante — Pendiente
-- [ ] Ventana Pyxel con un sprite que se mueve por una cuadrícula. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
-- [ ] Lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`.
-- [ ] La lógica del dominio y de `application` se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
-- [ ] Spec pequeña `specs/001-esqueleto-andante/`, para implementar esa lógica en bucle (decisión 0024). Es también la primera prueba real del bucle.
-- [ ] Implementarla en la rama `spec/001-esqueleto-andante`, con el panel de evaluación, e integrarla en `main` cuando el autor diga "integra" (decisiones 0030 y 0031).
+### 10. Esqueleto andante — En curso
+Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustituye en parte a la 0008):
+- [ ] Spec `specs/001-pantalla-de-carga/`: al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo JSON validado, que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
+  - [x] `requirements.md` (aprobado por `rogermasias` el 2026-12-28), `design.md` (con los riesgos aceptados de la decisión 0034) y `tasks.md` (15 tareas de implementación), aprobados por `rogermasias` el 2026-12-29.
+  - [ ] El autor sube la spec a `main`.
+  - [ ] La criatura por defecto, provisional, dibujada por Claude en los recursos de Pyxel.
+  - [ ] Implementarla en la rama `spec/001-pantalla-de-carga`, después de las tareas 4 y 5, con el panel de evaluación, e integrarla en `main` cuando el autor diga "integra" (decisiones 0030 y 0031). Es la primera prueba real del bucle.
+- [ ] Spec `specs/002-movimiento-en-cuadricula/`, cuando la 001 esté integrada: después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/002-movimiento-en-cuadricula`.
+- [ ] En las dos, lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`. La lógica se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
 
 ### 11. Cierre de la Fase 0 — Pendiente
 - [ ] Cumplir todos los criterios de salida del [README](README.md#criterios-de-salida).
