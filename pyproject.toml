@@ -62,10 +62,17 @@ layers = [
 containers = ["yunque"]
 
 [[tool.importlinter.contracts]]
-name = "core no depende del cliente, del servidor ni de librerias externas (decision 0026)"
+# The full "standard library only" rule is checked by core/tests/test_dependencies.py.
+name = "core no importa el cliente ni pyxel (decision 0026)"
 type = "forbidden"
 source_modules = ["yunque_core"]
 forbidden_modules = ["yunque", "pyxel"]
+
+[[tool.importlinter.contracts]]
+name = "core.shared no importa el resto de core (decision 0032)"
+type = "forbidden"
+source_modules = ["yunque_core.shared"]
+forbidden_modules = ["yunque_core.*"]
 
 [[tool.importlinter.contracts]]
 name = "pyxel solo en presentation y main (CLAUDE.md)"
