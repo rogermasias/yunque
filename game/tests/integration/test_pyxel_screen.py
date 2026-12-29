@@ -14,10 +14,6 @@ from yunque_core.pixel_sprite import PIXEL_COLORS, TRANSPARENT_PIXEL, PixelSprit
 pytestmark = pytest.mark.usefixtures("headless_pyxel")
 
 BACKGROUND = 1
-# Region of 4 x 2 pixels without horizontal symmetry. Color 0 is used as transparent.
-PATTERN = ["2304", "5006"]
-PATTERN_U = 8
-PATTERN_V = 16
 
 
 @pytest.fixture
@@ -25,14 +21,6 @@ def screen() -> Screen:
     """Adapter under test, over a screen already filled with the background color."""
     pyxel.cls(BACKGROUND)
     return PyxelScreen()
-
-
-@pytest.fixture
-def pattern_bank() -> int:
-    """Load the pattern in image bank 1 and return the bank."""
-    pyxel.images[1].cls(0)
-    pyxel.images[1].set(PATTERN_U, PATTERN_V, PATTERN)
-    return 1
 
 
 def pixels(x: int, y: int, width: int, height: int) -> list[list[int]]:
@@ -87,29 +75,6 @@ def test_rectb_draws_only_the_border(screen: Screen) -> None:
         (x, y) for x in range(3, 8) for y in range(4, 8) if x in (3, 7) or y in (4, 7)
     }
     assert pyxel.screen.pget(5, 5) == BACKGROUND
-
-
-def test_sprite_draws_the_region_of_the_bank_without_the_transparent_color(
-    screen: Screen, pattern_bank: int
-) -> None:
-    """pantalla-de-carga R1.2: the image is drawn and its transparent color is not."""
-    screen.sprite(10, 12, pattern_bank, PATTERN_U, PATTERN_V, 4, 2, 0)
-
-    assert pixels(10, 12, 4, 2) == [[2, 3, BACKGROUND, 4], [5, BACKGROUND, BACKGROUND, 6]]
-
-
-def test_sprite_uses_the_given_transparent_color(screen: Screen, pattern_bank: int) -> None:
-    """pantalla-de-carga R1.2: any color of the palette can be the transparent one."""
-    screen.sprite(10, 12, pattern_bank, PATTERN_U, PATTERN_V, 4, 2, 3)
-
-    assert pixels(10, 12, 4, 2) == [[2, BACKGROUND, 0, 4], [5, 0, 0, 6]]
-
-
-def test_sprite_with_negative_width_is_flipped(screen: Screen, pattern_bank: int) -> None:
-    """pantalla-de-carga R5.2: the creature is drawn facing the other way."""
-    screen.sprite(10, 12, pattern_bank, PATTERN_U, PATTERN_V, -4, 2, 0)
-
-    assert pixels(10, 12, 4, 2) == [[4, BACKGROUND, 3, 2], [6, BACKGROUND, BACKGROUND, 5]]
 
 
 @pytest.mark.parametrize("height", [1, 2])
@@ -176,7 +141,7 @@ def test_pixel_sprite_paints_the_sixteen_colors_with_their_index(screen: Screen)
     frame = (PIXEL_COLORS,) * 16
     screen.clear(11)
 
-    screen.pixel_sprite(10, 12, drawing(frame), 0, False)
+    screen.sprite(10, 12, drawing(frame), 0, False)
 
     assert whole_screen() == expected_screen(10, 12, frame, background=11)
 
@@ -185,7 +150,7 @@ def test_pixel_sprite_leaves_what_is_below_the_transparent_pixels(screen: Screen
     """pantalla-de-carga R1.4: a ``.`` pixel is not painted over what was there."""
     screen.rect(10, 12, 2, 1, 9)
 
-    screen.pixel_sprite(10, 12, drawing(framed(".0.7")), 0, False)
+    screen.sprite(10, 12, drawing(framed(".0.7")), 0, False)
 
     assert pixels(10, 12, 4, 2) == [[9, 0, BACKGROUND, 7], [BACKGROUND] * 4]
 
@@ -195,7 +160,7 @@ def test_pixel_sprite_paints_the_requested_frame(screen: Screen, index: int) -> 
     """pantalla-de-carga R1.4: the frame asked for is the one on screen."""
     frames = (framed("23", "4"), framed("..56", ".7"))
 
-    screen.pixel_sprite(3, 4, drawing(*frames), index, False)
+    screen.sprite(3, 4, drawing(*frames), index, False)
 
     assert whole_screen() == expected_screen(3, 4, frames[index])
 
@@ -210,7 +175,7 @@ def test_pixel_sprite_paints_a_drawing_that_is_not_square(
     rows += ["4" + "." * (width - 2) + "5"]
     frame = tuple(rows)
 
-    screen.pixel_sprite(7, 9, drawing(frame), 0, False)
+    screen.sprite(7, 9, drawing(frame), 0, False)
 
     assert whole_screen() == expected_screen(7, 9, frame)
 
@@ -220,7 +185,7 @@ def test_pixel_sprite_is_mirrored_only_when_flipped(screen: Screen, flipped: boo
     """pantalla-de-carga R5.2: the creature can face the other way in the same rectangle."""
     frame = framed("23.4", "5..6", "0" * 9)
 
-    screen.pixel_sprite(10, 12, drawing(frame), 0, flipped)
+    screen.sprite(10, 12, drawing(frame), 0, flipped)
 
     assert whole_screen() == expected_screen(10, 12, frame, flipped=flipped)
 
@@ -232,7 +197,7 @@ def test_pixel_sprite_changes_direction_between_two_paintings(screen: Screen) ->
 
     for flipped in (False, True, False):
         screen.clear(BACKGROUND)
-        screen.pixel_sprite(10, 12, sprite, 0, flipped)
+        screen.sprite(10, 12, sprite, 0, flipped)
 
         assert whole_screen() == expected_screen(10, 12, frame, flipped=flipped)
 
@@ -244,7 +209,7 @@ def test_pixel_sprite_does_not_confuse_drawings_or_frames(screen: Screen) -> Non
 
     for sprite, index in [(first, 0), (second, 0), (first, 1), (second, 1), (first, 0)]:
         screen.clear(BACKGROUND)
-        screen.pixel_sprite(10, 12, sprite, index, False)
+        screen.sprite(10, 12, sprite, index, False)
 
         assert whole_screen() == expected_screen(10, 12, sprite.frames[index])
 
@@ -263,14 +228,14 @@ def test_pixel_sprite_creates_one_image_per_different_frame(
     monkeypatch.setattr(pyxel, "Image", counting_image)
     frames = (framed("abcdef"), framed("fedcba"))
 
-    screen.pixel_sprite(0, 0, drawing(*frames), 0, False)
-    screen.pixel_sprite(0, 0, drawing(*frames), 0, True)
-    screen.pixel_sprite(0, 0, drawing(*frames), 0, False)
+    screen.sprite(0, 0, drawing(*frames), 0, False)
+    screen.sprite(0, 0, drawing(*frames), 0, True)
+    screen.sprite(0, 0, drawing(*frames), 0, False)
 
     assert created == [(16, 16)]
 
-    screen.pixel_sprite(0, 0, drawing(*frames), 1, False)
-    screen.pixel_sprite(0, 0, drawing(*frames), 1, False)
+    screen.sprite(0, 0, drawing(*frames), 1, False)
+    screen.sprite(0, 0, drawing(*frames), 1, False)
 
     assert created == [(16, 16), (16, 16)]
 
@@ -281,7 +246,7 @@ def test_pixel_sprite_rejects_a_frame_out_of_range(screen: Screen, index: int) -
     sprite = drawing(framed("22"), framed("33"))
 
     with pytest.raises(ValueError):
-        screen.pixel_sprite(10, 12, sprite, index, False)
+        screen.sprite(10, 12, sprite, index, False)
 
     assert painted(BACKGROUND) == {(x, y) for x in range(pyxel.width) for y in range(pyxel.height)}
 
@@ -302,8 +267,8 @@ assert len(original) == 16, len(original)
 
 sprite = PixelSprite(width=16, height=16, frames=(("0" * 16,) * 16, ("." * 15 + "f",) * 16))
 for screen in (first, second, first):
-    screen.pixel_sprite(0, 0, sprite, 0, False)
-    screen.pixel_sprite(0, 0, sprite, 1, True)
+    screen.sprite(0, 0, sprite, 0, False)
+    screen.sprite(0, 0, sprite, 1, True)
 
 assert len(pyxel.colors) == 17, len(pyxel.colors)
 assert list(pyxel.colors)[:16] == original, "the first 16 colors changed"
@@ -334,7 +299,7 @@ def test_pixel_sprite_mirrors_every_size_within_its_rectangle(
     frame = tuple(rows)
     x, y = (pyxel.width - width) // 2, (pyxel.height - height) // 2
 
-    screen.pixel_sprite(x, y, drawing(frame), 0, True)
+    screen.sprite(x, y, drawing(frame), 0, True)
 
     assert whole_screen() == expected_screen(x, y, frame, flipped=True)
 
@@ -344,6 +309,6 @@ def test_pixel_sprite_mirrors_the_requested_frame_over_what_was_there(screen: Sc
     screen.clear(11)
     frames = (framed("22"), framed("3..0.4"))
 
-    screen.pixel_sprite(10, 12, drawing(*frames), 1, True)
+    screen.sprite(10, 12, drawing(*frames), 1, True)
 
     assert whole_screen() == expected_screen(10, 12, frames[1], flipped=True, background=11)

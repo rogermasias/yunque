@@ -1,6 +1,7 @@
 """Tests of ``LoadingScene``, with fakes of the ports and a recording screen."""
 
 from collections.abc import Callable, Sequence
+from typing import Any
 
 import pytest
 from recording_screen import RecordingScreen
@@ -9,7 +10,6 @@ from yunque.application.choose_loading_creature import ChooseLoadingCreature
 from yunque.application.creature_catalog import (
     CatalogEntry,
     CatalogUnavailableError,
-    SpriteFrames,
 )
 from yunque.application.shared.loading import LoadingStep
 from yunque.presentation import layout, texts
@@ -20,13 +20,14 @@ from yunque.presentation.shared.scene import Scene
 from yunque.presentation.shared.screen import Screen
 from yunque.presentation.shared.text_layout import centered_x
 from yunque_core.creature import Creature
+from yunque_core.pixel_sprite import PixelSprite
 
 NO_INPUT = InputState(confirm=False)
 CONFIRM = InputState(confirm=True)
 EXTRA_STEP = "Paso extra"
 OTHER_STEP = "Otro paso"
 
-Call = tuple[str | int, ...]
+Call = tuple[Any, ...]
 
 
 def build_entry(
@@ -34,15 +35,13 @@ def build_entry(
     width: int = 16,
     height: int = 16,
     frame_count: int = 2,
-    bank: int = 1,
-    u: int = 32,
-    v: int = 48,
 ) -> CatalogEntry:
-    sprite = SpriteFrames(bank=bank, u=u, v=v, width=width, height=height, frame_count=frame_count)
+    frames = tuple((color * width,) * height for color in "37"[:frame_count])
+    sprite = PixelSprite(width=width, height=height, frames=frames)
     return CatalogEntry(creature=Creature(creature_id=creature_id, name="Baba"), sprite=sprite)
 
 
-FALLBACK = build_entry("default-imp", width=24, height=32, bank=2, u=8, v=16)
+FALLBACK = build_entry("default-imp", width=24, height=32)
 
 
 class FakeCatalogSource:
@@ -56,7 +55,7 @@ class FakeCatalogSource:
     def load(self) -> Sequence[CatalogEntry]:
         self.load_count += 1
         if not self._available:
-            raise CatalogUnavailableError("missing file")
+            raise CatalogUnavailableError("no entries")
         return self._entries
 
 
@@ -168,18 +167,8 @@ def bar_calls(percent: int) -> list[Call]:
 
 
 def sprite_call(entry: CatalogEntry, x: int, frame: int = 0, *, facing_left: bool = False) -> Call:
-    sprite = entry.sprite
-    return (
-        "sprite",
-        x,
-        layout.CREATURE_BOTTOM_Y - sprite.height,
-        sprite.bank,
-        sprite.u + frame * sprite.width,
-        sprite.v,
-        -sprite.width if facing_left else sprite.width,
-        sprite.height,
-        layout.TRANSPARENT_COLOR,
-    )
+    y = layout.CREATURE_BOTTOM_Y - entry.sprite.height
+    return ("sprite", x, y, entry.sprite, frame, facing_left)
 
 
 def sprites(calls: list[Call]) -> list[Call]:
@@ -192,7 +181,7 @@ def only_sprite(harness: Harness) -> Call:
     return drawn[0]
 
 
-def messages(calls: list[Call]) -> list[str | int]:
+def messages(calls: list[Call]) -> list[str]:
     return [call[3] for call in calls if call[0] == "text" and call[2] == layout.MESSAGE_Y]
 
 
@@ -468,15 +457,15 @@ def test_the_creature_alternates_its_two_frames() -> None:
 
 
 def test_a_single_frame_creature_always_shows_it() -> None:
-    """pantalla-de-carga R5.4: with one frame, the source region never changes."""
+    """pantalla-de-carga R5.4: with one frame, the painted frame never changes."""
     entry = build_entry(frame_count=1)
     harness = Harness(entry)
-    regions = set()
+    frames = set()
     for _ in range(layout.TICKS_PER_FRAME * 4):
         harness.update()
-        regions.add(only_sprite(harness)[4])
+        frames.add(only_sprite(harness)[4])
 
-    assert regions == {entry.sprite.u}
+    assert frames == {0}
 
 
 def test_the_player_reads_the_name_and_the_prompt_of_the_spec() -> None:
@@ -490,17 +479,16 @@ def test_the_player_reads_the_name_and_the_prompt_of_the_spec() -> None:
 
 
 def test_a_left_facing_creature_alternates_its_own_two_frames() -> None:
-    """pantalla-de-carga R5.2: flipping keeps the source region of each frame (R5.3)."""
-    entry = build_entry(width=64, height=64, frame_count=2, u=128)
-    harness = Harness(entry)
-    regions = set()
+    """pantalla-de-carga R5.2: flipping keeps the frame alternation (R5.3)."""
+    harness = Harness(build_entry(width=64, height=64, frame_count=2))
+    painted = set()
     for _ in range(400):
         harness.update()
-        call = only_sprite(harness)
-        if int(call[6]) < 0:
-            regions.add((call[4], call[6]))
+        *_, frame, flipped = only_sprite(harness)
+        if flipped:
+            painted.add(frame)
 
-    assert regions == {(128, -64), (192, -64)}
+    assert painted == {0, 1}
 
 
 def test_the_largest_creature_does_not_cover_the_name_or_the_bar() -> None:
@@ -530,3 +518,18 @@ def test_a_failing_step_is_not_swallowed_and_does_not_leave_the_screen() -> None
 
     assert harness.next_scene_calls == 0
     assert messages(harness.draw()) == [EXTRA_STEP]
+
+
+@pytest.mark.parametrize(("width", "height"), [(64, 16), (16, 64)], ids=["wide", "tall"])
+def test_the_walk_uses_the_width_and_the_floor_uses_the_height(width: int, height: int) -> None:
+    """pantalla-de-carga R1.4: a drawing that is not square stays in the walking area (R5.1)."""
+    harness = Harness(build_entry(width=width, height=height))
+    positions, floors = [], set()
+    for _ in range(700):
+        harness.update()
+        _, x, y, *_ = only_sprite(harness)
+        positions.append(int(x))
+        floors.add(int(y) + height)
+
+    assert (min(positions), max(positions)) == (layout.WALK_LEFT, layout.WALK_RIGHT - width)
+    assert floors == {layout.CREATURE_BOTTOM_Y}

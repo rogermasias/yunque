@@ -32,20 +32,6 @@ class RecordingScreen:
         """Record a ``rectb`` call."""
         self.calls.append(("rectb", x, y, width, height, color))
 
-    def sprite(
-        self,
-        x: int,
-        y: int,
-        bank: int,
-        u: int,
-        v: int,
-        width: int,
-        height: int,
-        transparent_color: int,
-    ) -> None:
+    def sprite(self, x: int, y: int, sprite: PixelSprite, frame: int, flipped: bool) -> None:
         """Record a ``sprite`` call."""
-        self.calls.append(("sprite", x, y, bank, u, v, width, height, transparent_color))
-
-    def pixel_sprite(self, x: int, y: int, sprite: PixelSprite, frame: int, flipped: bool) -> None:
-        """Record a ``pixel_sprite`` call."""
-        self.calls.append(("pixel_sprite", x, y, sprite, frame, flipped))
+        self.calls.append(("sprite", x, y, sprite, frame, flipped))

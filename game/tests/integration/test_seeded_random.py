@@ -12,9 +12,10 @@ from collections.abc import Iterator, Sequence
 import pytest
 
 from yunque.application.choose_loading_creature import ChooseLoadingCreature
-from yunque.application.creature_catalog import CatalogEntry, SpriteFrames
+from yunque.application.creature_catalog import CatalogEntry
 from yunque.infrastructure.seeded_random import SeededRandom
 from yunque_core.creature import Creature
+from yunque_core.pixel_sprite import PixelSprite
 
 SEED = 1234
 
@@ -38,7 +39,7 @@ class FakeCatalogSource:
 
 
 def build_entry(index: int) -> CatalogEntry:
-    sprite = SpriteFrames(bank=0, u=0, v=0, width=16, height=16, frame_count=1)
+    sprite = PixelSprite(width=16, height=16, frames=(("0" * 16,) * 16,))
     creature = Creature(creature_id=f"creature-{index}", name=f"Creature {index}")
     return CatalogEntry(creature=creature, sprite=sprite)
 

@@ -2,7 +2,7 @@
 
 El juego, **Realmsmith**: un RPG por turnos en pixel art, hecho con Pyxel (decisión 0003). En el código, el paquete se llama `yunque`, el nombre interno (decisión 0028). Las reglas del juego no están aquí, sino en `core/` (decisión 0026).
 
-**Estado:** el paquete ya está en el workspace de uv, todavía sin código (tarea 4). El código llega con el esqueleto andante (tarea 10). El diseño del juego tendrá su propia fase (decisión 0008).
+**Estado:** en desarrollo la spec `001-pantalla-de-carga` (tarea 10), la primera parte del esqueleto andante. El diseño del juego tendrá su propia fase (decisión 0008).
 
 ## Capas, de dentro hacia fuera
 
@@ -24,8 +24,10 @@ El juego, **Realmsmith**: un RPG por turnos en pixel art, hecho con Pyxel (decis
 
 - Va a `shared/` lo **genérico**: lo que no sabe quién lo usa (no importa escenas, casos de uso ni adaptadores concretos) y recibe por parámetros lo que cambia (textos, posiciones, colores, acciones).
 - Lo que nace específico pasa a `shared/` cuando aparece su segundo uso, con un refactor y los tests en verde.
-- Los módulos se llaman por lo que hacen (`button.py`, `safe_paths.py`), nunca `utils.py`, `helpers.py` ni `common.py`.
+- Los módulos se llaman por lo que hacen (`walker.py`, `progress_bar.py`), nunca `utils.py`, `helpers.py` ni `common.py`.
 - Las carpetas se crean cuando hay algo que poner.
+
+Los dibujos de las criaturas no son ficheros de recursos: son datos, hoy en memoria (`infrastructure/builtin_creatures.py`) y más adelante en SQLite (decisión 0035).
 
 ## Reglas
 
@@ -48,6 +50,5 @@ game/
 │   ├── presentation/
 │   │   └── shared/         ← componentes de UI: botón, panel, menú…
 │   └── main.py
-├── assets/                 ← recursos de Pyxel (.pyxres): sprites, mapas y sonido
 └── tests/{unit,integration}/
 ```

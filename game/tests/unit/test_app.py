@@ -8,7 +8,7 @@ import pyxel
 from recording_screen import RecordingScreen
 
 from yunque.application.choose_loading_creature import ChooseLoadingCreature
-from yunque.application.creature_catalog import CatalogEntry, SpriteFrames
+from yunque.application.creature_catalog import CatalogEntry
 from yunque.presentation import layout, texts
 from yunque.presentation.app import App
 from yunque.presentation.scenes.coming_soon_scene import ComingSoonScene
@@ -19,6 +19,7 @@ from yunque.presentation.shared.scene import Scene
 from yunque.presentation.shared.screen import Screen
 from yunque.presentation.shared.text_layout import CHAR_WIDTH, centered_x
 from yunque_core.creature import Creature
+from yunque_core.pixel_sprite import PixelSprite
 
 NO_INPUT = InputState(confirm=False)
 CONFIRM = InputState(confirm=True)
@@ -356,7 +357,7 @@ class OneCreatureSource:
     """Catalog with a single creature."""
 
     def load(self) -> list[CatalogEntry]:
-        sprite = SpriteFrames(bank=0, u=0, v=0, width=32, height=32, frame_count=2)
+        sprite = PixelSprite(width=32, height=32, frames=(("0" * 32,) * 32, ("7" * 32,) * 32))
         return [CatalogEntry(Creature("slime", "Slime"), sprite)]
 
 

@@ -9,13 +9,13 @@ from yunque.application.choose_loading_creature import ChooseLoadingCreature
 from yunque.application.creature_catalog import (
     CatalogEntry,
     CatalogUnavailableError,
-    SpriteFrames,
 )
 from yunque_core.creature import Creature
+from yunque_core.pixel_sprite import PixelSprite
 
 
 def build_entry(creature_id: str, name: str) -> CatalogEntry:
-    sprite = SpriteFrames(bank=0, u=0, v=0, width=16, height=16, frame_count=1)
+    sprite = PixelSprite(width=16, height=16, frames=(("0" * 16,) * 16,))
     return CatalogEntry(creature=Creature(creature_id=creature_id, name=name), sprite=sprite)
 
 
@@ -83,7 +83,7 @@ def test_returns_the_only_entry_of_the_catalog() -> None:
 
 def test_returns_the_fallback_when_the_catalog_is_unavailable() -> None:
     """pantalla-de-carga R3.4: an unusable catalog gives the default creature, without chance."""
-    source = FakeCatalogSource(error=CatalogUnavailableError("missing file"))
+    source = FakeCatalogSource(error=CatalogUnavailableError("no entries"))
     random_source = FakeRandomSource()
     use_case = ChooseLoadingCreature(source, random_source, FALLBACK)
 

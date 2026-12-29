@@ -30,5 +30,3 @@ BACKGROUND_COLOR: Final = 1
 TEXT_COLOR: Final = 7
 BAR_FILL_COLOR: Final = 11
 BAR_BORDER_COLOR: Final = 7
-TRANSPARENT_COLOR: Final = 0
-"""Color of the creature images that is not drawn."""

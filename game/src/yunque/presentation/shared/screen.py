@@ -45,25 +45,7 @@ class Screen(Protocol):
         """Draw only the border of a rectangle."""
         ...
 
-    def sprite(
-        self,
-        x: int,
-        y: int,
-        bank: int,
-        u: int,
-        v: int,
-        width: int,
-        height: int,
-        transparent_color: int,
-    ) -> None:
-        """Draw at ``(x, y)`` the region at ``(u, v)`` of the image bank ``bank``.
-
-        A negative ``width`` draws the image flipped horizontally. Pixels of
-        ``transparent_color`` are not drawn.
-        """
-        ...
-
-    def pixel_sprite(self, x: int, y: int, sprite: PixelSprite, frame: int, flipped: bool) -> None:
+    def sprite(self, x: int, y: int, sprite: PixelSprite, frame: int, flipped: bool) -> None:
         """Draw frame ``frame`` of ``sprite`` with its top-left corner at ``(x, y)``.
 
         ``flipped`` mirrors it horizontally within the same rectangle. Transparent
@@ -96,25 +78,7 @@ class PyxelScreen:
         """Draw only the border of a rectangle."""
         pyxel.rectb(x, y, width, height, color)
 
-    def sprite(
-        self,
-        x: int,
-        y: int,
-        bank: int,
-        u: int,
-        v: int,
-        width: int,
-        height: int,
-        transparent_color: int,
-    ) -> None:
-        """Draw at ``(x, y)`` the region at ``(u, v)`` of the image bank ``bank``.
-
-        A negative ``width`` draws the image flipped horizontally. Pixels of
-        ``transparent_color`` are not drawn.
-        """
-        pyxel.blt(x, y, bank, u, v, width, height, transparent_color)
-
-    def pixel_sprite(self, x: int, y: int, sprite: PixelSprite, frame: int, flipped: bool) -> None:
+    def sprite(self, x: int, y: int, sprite: PixelSprite, frame: int, flipped: bool) -> None:
         """Draw frame ``frame`` of ``sprite`` with its top-left corner at ``(x, y)``.
 
         ``flipped`` mirrors it horizontally within the same rectangle. Transparent

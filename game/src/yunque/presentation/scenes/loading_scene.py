@@ -4,7 +4,6 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from yunque.application.choose_loading_creature import ChooseLoadingCreature
-from yunque.application.creature_catalog import SpriteFrames
 from yunque.application.shared.clock import Clock
 from yunque.application.shared.loading import Loading, LoadingStep
 from yunque.presentation import layout, texts
@@ -14,13 +13,14 @@ from yunque.presentation.shared.scene import Scene
 from yunque.presentation.shared.screen import Screen
 from yunque.presentation.shared.text_layout import draw_centered_text
 from yunque.presentation.shared.walker import Walker
+from yunque_core.pixel_sprite import PixelSprite
 
 
 @dataclass(frozen=True)
 class _WalkingCreature:
-    """Frames of the chosen creature and the walk that places them."""
+    """Drawing of the chosen creature and the walk that places them."""
 
-    sprite: SpriteFrames
+    sprite: PixelSprite
     walker: Walker
 
 
@@ -100,7 +100,7 @@ class LoadingScene:
             left=layout.WALK_LEFT,
             right=layout.WALK_RIGHT - sprite.width,
             speed=layout.WALK_SPEED,
-            frame_count=sprite.frame_count,
+            frame_count=len(sprite.frames),
             ticks_per_frame=layout.TICKS_PER_FRAME,
         )
         self._creature = _WalkingCreature(sprite, walker)
@@ -108,13 +108,5 @@ class LoadingScene:
 
 def _draw_creature(screen: Screen, creature: _WalkingCreature) -> None:
     sprite, walker = creature.sprite, creature.walker
-    screen.sprite(
-        walker.x,
-        layout.CREATURE_BOTTOM_Y - sprite.height,
-        sprite.bank,
-        sprite.u + walker.frame * sprite.width,
-        sprite.v,
-        -sprite.width if walker.facing_left else sprite.width,
-        sprite.height,
-        layout.TRANSPARENT_COLOR,
-    )
+    y = layout.CREATURE_BOTTOM_Y - sprite.height
+    screen.sprite(walker.x, y, sprite, walker.frame, walker.facing_left)
