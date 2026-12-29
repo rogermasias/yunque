@@ -1,0 +1,74 @@
+# Root of the uv workspace (decisions 0026 and 0027). It is not a package.
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "detect-secrets>=1.5.0",
+    "import-linter>=2.18",
+    "mypy>=2.5.0",
+    "pip-audit>=2.10.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv.workspace]
+members = ["core", "game"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["core/src", "game/src"]
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "C4", "C901", "SIM", "PTH", "RUF", "DTZ"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = ["core/src", "game/src"]
+explicit_package_bases = true
+files = ["core/src", "core/tests", "game/src", "game/tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["core/tests", "game/tests"]
+addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+xfail_strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["yunque_core", "yunque"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.importlinter]
+root_packages = ["yunque_core", "yunque"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Capas del cliente (decision 0004)"
+type = "layers"
+layers = [
+    "infrastructure | presentation",
+    "application",
+]
+containers = ["yunque"]
+
+[[tool.importlinter.contracts]]
+name = "core no depende del cliente, del servidor ni de librerias externas (decision 0026)"
+type = "forbidden"
+source_modules = ["yunque_core"]
+forbidden_modules = ["yunque", "pyxel"]
+
+[[tool.importlinter.contracts]]
+name = "pyxel solo en presentation y main (CLAUDE.md)"
+type = "forbidden"
+source_modules = ["yunque.application", "yunque.infrastructure"]
+forbidden_modules = ["pyxel"]

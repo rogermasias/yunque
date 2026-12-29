@@ -1,0 +1,17 @@
+[project]
+name = "yunque"
+version = "0.1.0"
+description = "El cliente del juego, hecho con Pyxel."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pyxel>=3.0.8",
+    "yunque-core",
+]
+
+[tool.uv.sources]
+yunque-core = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

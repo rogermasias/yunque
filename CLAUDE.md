@@ -73,8 +73,8 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `.claude/agents/` | Subagentes del bucle de implementación: `tester`, `generador`, el panel de evaluación (`evaluador`, `evaluador-arquitectura`, `evaluador-seguridad` y `verificador`) y el `unificador` (decisiones 0024, 0030 y 0031) | Existe |
 | `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Permisos de Git del bucle (decisión 0030): el push de las ramas `spec/*` no pregunta; el merge, el push a `main`, el borrado de ramas y `git reset --hard` preguntan siempre; el push forzado y `--no-verify`, prohibidos. Detalle y pruebas, en `docs/entorno/git-y-github.md`. Los permisos de calidad llegan con la tarea 5 | Existe |
 | `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits. Remoto `origin`: el repositorio privado `yunque` de la cuenta `rogermasias` en GitHub, por SSH (decisión 0029; tarea 6). Cada spec se implementa en su rama, `spec/NNN-<funcionalidad>`, y solo hay una abierta a la vez (decisión 0030) | Existe |
-| `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026). Lo común a varios módulos, en `shared/` (decisión 0032) | Solo el README; el código, con las tareas 4 y 10 |
-| `game/` | Cliente Pyxel: `src/yunque/`, `tests/`, `assets/`. Depende de `core/`. Cada capa tiene su `shared/` para lo reutilizable, como los componentes de UI en `presentation/shared/` (decisión 0032) | Solo el README; el código, con las tareas 4 y 10 |
+| `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026). Lo común a varios módulos, en `shared/` (decisión 0032) | Paquete `yunque_core`, todavía vacío; el código, con la tarea 10 |
+| `game/` | Cliente Pyxel: `src/yunque/`, `tests/`, `assets/`. Depende de `core/`. Cada capa tiene su `shared/` para lo reutilizable, como los componentes de UI en `presentation/shared/` (decisión 0032) | Paquete `yunque`, con las capas vacías; el código, con la tarea 10 |
 | `server/` | Backend FastAPI: API REST pública (decisión 0019), con su contrato `openapi.json` versionado (decisión 0022), y repositorio de mundos (PostgreSQL). Depende de `core/` | Solo el README; fase futura |
 
 ## Stack
@@ -238,7 +238,7 @@ Reglas de codificación segura:
 
 ## Comandos
 
-> Disponibles cuando se completen las tareas 4 y 5 de la Fase 0.
+> Con uv en el `PATH` (tareas 4 y 5 de la Fase 0, hechas). `python -m yunque` existirá con la spec 001.
 
 ```bash
 uv sync                                    # instalar dependencias
@@ -247,8 +247,9 @@ uv run pytest --cov                        # tests y cobertura (≥ 80 % de lín
 uv run ruff check . && uv run ruff format --check .
 uv run mypy
 uv run lint-imports                        # contratos de capas
-uv run bandit -r core/src game/src && uv run pip-audit
-uv run pre-commit run --all-files          # quality gate local: lint, tipos, secretos y tests unitarios
+uv run bandit -r core/src game/src && uv run pip-audit --skip-editable
+uv run coverage report --include=core/src/* --fail-under=100   # después de pytest --cov
+uv run pre-commit run --all-files          # quality gate local: lint, tipos, capas, secretos y tests unitarios
 ```
 
 Sin uv, con `venv` y `pip`: ver [docs/entorno/sin-uv.md](docs/entorno/sin-uv.md) (decisión 0027).

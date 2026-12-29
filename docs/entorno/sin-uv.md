@@ -2,7 +2,7 @@
 
 El proyecto usa **uv** por facilidad ([decisión 0005](../decisiones/0005-uv-monorepo.md)), pero no depende de él: también se instala y se ejecuta solo con las herramientas estándar de Python, `venv` y `pip` ([decisión 0027](../decisiones/0027-plan-de-salida-de-uv.md)).
 
-> **Estado:** todavía no existe el workspace. Estos pasos son el diseño previsto. Se prueban a mano por primera vez en la tarea 4 y, desde la tarea 6, el CI los comprueba en cada cambio. Si algo no funciona tal como está escrito aquí, se corrige este documento.
+> **Estado:** probado a mano el 2026-12-29 (tarea 4), en un entorno limpio: la instalación, los tests, ruff, mypy, import-linter y bandit funcionan sin uv. Arrancar el juego se probará con la spec 001, que crea `python -m yunque`. Desde la tarea 6, el CI comprobará estos pasos en cada cambio. Si algo no funciona tal como está escrito aquí, se corrige este documento.
 
 ## Cuándo se usa
 
@@ -55,8 +55,8 @@ Con el entorno activado:
 | `uv run mypy` | `mypy` |
 | `uv run lint-imports` | `lint-imports` |
 | `uv run bandit -r core/src game/src` | `bandit -r core/src game/src` |
-| `uv run pip-audit` | `pip-audit` |
-| `uv run pre-commit run --all-files` | `pre-commit run --all-files` |
+| `uv run pip-audit --skip-editable` | `pip-audit --skip-editable` |
+| `uv run pre-commit run --all-files` | No hay equivalente: los hooks llaman a `uv run`. Sin uv, se ejecutan a mano los comandos de arriba |
 
 ## 3. Cómo se mantiene al día `requirements-lock.txt`
 
@@ -71,7 +71,7 @@ Con el entorno activado:
   - `--no-emit-workspace`: sin los propios paquetes del proyecto, que se instalan aparte;
   - los hashes se incluyen por defecto.
 
-  Las opciones exactas se comprueban en la tarea 4.
+  Opciones comprobadas en la tarea 4, con uv 0.14.
 - **Se regenera solo:** el hook `uv-export` del pre-commit lo vuelve a exportar cada vez que cambia `uv.lock`, y se versiona en el mismo commit.
 - **Se comprueba en el CI:** el pre-commit también corre en el CI, así que un lock desfasado lo hace fallar. Además, el job "sin uv" instala el proyecto con los pasos del apartado 1 y pasa los tests.
 

@@ -2,7 +2,7 @@
 
 El juego, **Realmsmith**: un RPG por turnos en pixel art, hecho con Pyxel (decisión 0003). En el código, el paquete se llama `yunque`, el nombre interno (decisión 0028). Las reglas del juego no están aquí, sino en `core/` (decisión 0026).
 
-**Estado:** solo existe esta carpeta. El código y su `pyproject.toml` llegan con la tarea 4 (uv) y con el esqueleto andante (tarea 10). El diseño del juego tendrá su propia fase (decisión 0008).
+**Estado:** el paquete ya está en el workspace de uv, todavía sin código (tarea 4). El código llega con el esqueleto andante (tarea 10). El diseño del juego tendrá su propia fase (decisión 0008).
 
 ## Capas, de dentro hacia fuera
 

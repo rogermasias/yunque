@@ -2,7 +2,7 @@
 
 Paquete compartido con las **reglas del juego**: la capa `domain` de la Clean Architecture (decisiones 0004 y 0026). Lo usan el juego (`game/`) y el servidor (`server/`), para que los dos apliquen exactamente las mismas reglas.
 
-**Estado:** solo existe esta carpeta. El código y su `pyproject.toml` llegan con la tarea 4 (uv) y con el esqueleto andante (tarea 10).
+**Estado:** el paquete ya está en el workspace de uv, todavía sin código (tarea 4). El código llega con el esqueleto andante (tarea 10).
 
 ## Qué contiene
 

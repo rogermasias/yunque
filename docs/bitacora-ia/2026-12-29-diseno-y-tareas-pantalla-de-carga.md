@@ -12,6 +12,12 @@ Terminar la spec `001-pantalla-de-carga`: aprobar el `design.md` que se escribi�
 
 ## Qué hizo la IA
 
+### Bloque 2: tareas 4 y 5
+
+Pedido por `rogermasias`, que autorizó instalar uv y las dependencias. La IA instaló uv 0.14, creó el workspace (`core/` y `game/`) y configuró ruff, mypy strict, pytest con cobertura, import-linter, bandit, pip-audit, detect-secrets y el pre-commit. Probó que el quality gate pasa, que un `import pyxel` en `application` y una clave falsa se rechazan, y que la instalación sin uv funciona. Dos hallazgos: import-linter no admite un contrato sobre una carpeta que no existe, así que el de `shared/` se añadirá cuando se cree cada una; y los hooks locales necesitan uv, lo que se anotó en `docs/entorno/sin-uv.md`.
+
+### Bloque 1: diseño y tareas de la spec
+
 - **Pidió la aprobación de `design.md`**, junto con dos preguntas: cómo escribir los textos mientras no se sepa si la fuente de Pyxel tiene tildes, y dónde registrar el trabajo de hoy. El autor eligió los textos **sin tildes** ("Muy pronto") y una **sesión nueva**.
 - **Explicó los dos riesgos aceptados**, porque el autor preguntó cuáles eran antes de aprobar:
   - el jugador puede modificar el catálogo y los dibujos de su copia del juego. El juego los valida y no se rompe, pero no lo impide, porque en local solo se afecta a sí mismo y así se añaden criaturas sin tocar el código. Deja de valer con el servidor y el ranking;
@@ -49,5 +55,6 @@ Terminar la spec `001-pantalla-de-carga`: aprobar el `design.md` que se escribi�
 
 ## Siguiente paso
 
-- El autor sube la spec aprobada a `main`.
+- El autor sube a `main` el workspace y las herramientas.
+- Empieza el bucle en la rama `spec/001-pantalla-de-carga`.
 - Después, las tareas 4 (uv y workspace) y 5 (herramientas de calidad) de la Fase 0, y la primera prueba real del bucle en la rama `spec/001-pantalla-de-carga`.

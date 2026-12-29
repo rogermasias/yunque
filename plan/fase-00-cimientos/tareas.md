@@ -7,8 +7,8 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 1 | Guardar el plan en `plan/` como Fase 0 | Hecho (2026-12-17) | `rogermasias` |
 | 2 | Completar `plan/` (visión global y requisitos transversales) | En curso | `rogermasias` |
 | 3 | Git: repositorio, `.gitignore` y `.gitattributes` | Hecho (2026-12-23) | `rogermasias` |
-| 4 | uv y workspace | En curso | `rogermasias` |
-| 5 | Herramientas de calidad | Pendiente | — |
+| 4 | uv y workspace | Hecho (2026-12-29) | `rogermasias` |
+| 5 | Herramientas de calidad | Hecho (2026-12-29) | `rogermasias` |
 | 6 | Repositorio en GitHub y CI con GitHub Actions | En curso | `rogermasias` |
 | 7 | `docs/`: decisiones, arquitectura y bitácora | En curso | `rogermasias` |
 | 8 | `CLAUDE.md` | Hecho (2026-12-17) | `rogermasias` |
@@ -36,25 +36,27 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Primer commit (`2303bc2`), hecho por el autor el 2026-12-23. La IA preparó el mensaje, como él pidió.
 - Sin remoto hasta el 2026-12-28. La conexión con GitHub va en la tarea 6 (decisión 0029).
 
-### 4. uv y workspace — En curso
+### 4. uv y workspace — Hecho
 - [x] Carpetas de los tres paquetes, solo con su `README.md`: `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura). Decisión [0026](../../docs/decisiones/0026-paquete-core-compartido.md), pedida por el autor (2026-12-28).
-- [ ] Instalar uv (`winget install astral-sh.uv`), **previa confirmación**.
+- [x] Instalar uv (`winget install astral-sh.uv`), **previa confirmación**.
 - [x] Plan de salida de uv, pedido por el autor: decisión [0027](../../docs/decisiones/0027-plan-de-salida-de-uv.md) y los pasos en [docs/entorno/sin-uv.md](../../docs/entorno/sin-uv.md) (2026-12-28).
 - [x] Nombre del juego, pedido por el autor: interno `yunque` y comercial Realmsmith (decisión [0028](../../docs/decisiones/0028-nombre-del-juego.md), 2026-12-28). Se decidió antes de crear los paquetes para no tener que renombrarlos.
-- [ ] `pyproject.toml` raíz con el workspace y los paquetes `core/` (`yunque_core`) y `game/` (`yunque`), fijados a Python 3.12. `core/` sin dependencias; `game/` depende de `core/`. `server/` entra en el workspace en su fase.
-- [ ] Los `pyproject.toml`, en formato estándar (decisión 0027): `[project]` (PEP 621), `[dependency-groups]` (PEP 735) y `hatchling` como sistema de empaquetado, **previa confirmación**. Lo único propio de uv: `[tool.uv.workspace]`, `[tool.uv.sources]` y `uv.lock`.
-- [ ] `requirements-lock.txt` exportado con hashes (`uv export`) y versionado junto a `uv.lock`.
-- [ ] Probar a mano los pasos de `docs/entorno/sin-uv.md` en un entorno limpio, y corregir el documento si algo no funciona tal como está escrito.
-- [ ] Dependencias de `game/`: `pyxel`.
-- [ ] Dependencias de desarrollo: `pytest`, `pytest-cov`, `ruff`, `mypy`, `import-linter`, `bandit`, `pip-audit`, `pre-commit`, `detect-secrets`.
+- [x] `pyproject.toml` raíz con el workspace y los paquetes `core/` (`yunque_core`) y `game/` (`yunque`), fijados a Python 3.12. `core/` sin dependencias; `game/` depende de `core/`. `server/` entra en el workspace en su fase.
+- [x] Los `pyproject.toml`, en formato estándar (decisión 0027): `[project]` (PEP 621), `[dependency-groups]` (PEP 735) y `hatchling` como sistema de empaquetado, **previa confirmación**. Lo único propio de uv: `[tool.uv.workspace]`, `[tool.uv.sources]` y `uv.lock`.
+- [x] `requirements-lock.txt` exportado con hashes (`uv export`) y versionado junto a `uv.lock`.
+- [x] Probar a mano los pasos de `docs/entorno/sin-uv.md` en un entorno limpio, y corregir el documento si algo no funciona tal como está escrito.
+- [x] Dependencias de `game/`: `pyxel`.
+- [x] Dependencias de desarrollo: `pytest`, `pytest-cov`, `ruff`, `mypy`, `import-linter`, `bandit`, `pip-audit`, `pre-commit`, `detect-secrets`.
 
-### 5. Herramientas de calidad — Pendiente
-- [ ] ruff (lint y formato), con la regla de complejidad C901 y un máximo de 10 (decisión 0020).
-- [ ] mypy en modo `strict`.
-- [ ] pytest con cobertura de líneas y ramas: mínimo del 80 % global y del 100 % en el dominio, `core/` (decisiones 0020 y 0026).
-- [ ] import-linter: contrato de capas de `game/`; `core` sin imports de `game`, `server` ni librerías externas; `game` y `server` independientes entre sí; y `pyxel` prohibido en `core` y en `application` (decisión 0026). Además, en cada capa, `shared/` sin imports del resto de su capa (decisión 0032).
-- [ ] `.pre-commit-config.yaml` con ruff, mypy, detect-secrets y los tests unitarios. La suite completa con cobertura, en el pre-push y en el CI (decisión 0020).
-- [ ] Hook `uv-export` en el pre-commit, que regenera `requirements-lock.txt` cada vez que cambia `uv.lock` (decisión 0027), **previa confirmación**.
+### 5. Herramientas de calidad — Hecho
+- [x] ruff (lint y formato), con la regla de complejidad C901 y un máximo de 10 (decisión 0020).
+- [x] mypy en modo `strict`.
+- [x] pytest con cobertura de líneas y ramas: mínimo del 80 % global y del 100 % en el dominio, `core/` (decisiones 0020 y 0026).
+- [x] import-linter: contrato de capas de `game/`; `core` sin imports de `game`, `server` ni librerías externas; `game` y `server` independientes entre sí; y `pyxel` prohibido en `core` y en `application` (decisión 0026). Además, en cada capa, `shared/` sin imports del resto de su capa (decisión 0032).
+- [x] `.pre-commit-config.yaml` con ruff, mypy, detect-secrets y los tests unitarios. La suite completa con cobertura, en el pre-push y en el CI (decisión 0020).
+- [x] Hook `uv-export` en el pre-commit, que regenera `requirements-lock.txt` cada vez que cambia `uv.lock` (decisión 0027), **previa confirmación**.
+- [x] Hooks locales en el pre-commit, con las versiones de `uv.lock`: necesitan uv. Cobertura del 100 % de `core/` comprobada en el pre-push. Probado en positivo y en negativo (un `import pyxel` en `application` y una clave falsa se rechazan) (2026-12-29).
+- El contrato de `shared/` se añade a `pyproject.toml` con la tarea de cada spec que cree una carpeta `shared/`, porque import-linter falla si el módulo no existe. Es un contrato `forbidden` de `<capa>.shared` a `<capa>.*`.
 
 ### 6. Repositorio en GitHub y CI — En curso
 - [x] Repositorio, licencia e identidad de los commits, pedido por el autor: decisión [0029](../../docs/decisiones/0029-repositorio-licencia-e-identidad.md) y los pasos en [docs/entorno/git-y-github.md](../../docs/entorno/git-y-github.md) (2026-12-28).
@@ -134,7 +136,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustituye en parte a la 0008):
 - [ ] Spec `specs/001-pantalla-de-carga/`: al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo JSON validado, que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
   - [x] `requirements.md` (aprobado por `rogermasias` el 2026-12-28), `design.md` (con los riesgos aceptados de la decisión 0034) y `tasks.md` (15 tareas de implementación), aprobados por `rogermasias` el 2026-12-29.
-  - [ ] El autor sube la spec a `main`.
+  - [x] El autor sube la spec a `main` (`f536548`).
   - [ ] La criatura por defecto, provisional, dibujada por Claude en los recursos de Pyxel.
   - [ ] Implementarla en la rama `spec/001-pantalla-de-carga`, después de las tareas 4 y 5, con el panel de evaluación, e integrarla en `main` cuando el autor diga "integra" (decisiones 0030 y 0031). Es la primera prueba real del bucle.
 - [ ] Spec `specs/002-movimiento-en-cuadricula/`, cuando la 001 esté integrada: después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/002-movimiento-en-cuadricula`.
