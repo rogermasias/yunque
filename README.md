@@ -68,7 +68,7 @@ Está previsto que se instale y se ejecute así, con Python 3.12 y [uv](https://
 
 ```bash
 uv sync
-uv run --package game python -m yunque
+uv run --package yunque python -m yunque
 ```
 
 También se podrá instalar sin uv, solo con `venv` y `pip`: ver [docs/entorno/sin-uv.md](docs/entorno/sin-uv.md).

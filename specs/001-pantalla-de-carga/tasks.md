@@ -27,13 +27,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 3. `SpriteFrames`, `CatalogEntry`, `CatalogUnavailableError` y el puerto `CreatureCatalogSource`, en `game/src/yunque/application/creature_catalog.py` (cubre R6.3: tamaños admitidos y fotogramas dentro del Banco_De_Imágenes) · ficha: `fichas/tarea-03.md` · panel: funcional, arquitectura y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 3. `SpriteFrames`, `CatalogEntry`, `CatalogUnavailableError` y el puerto `CreatureCatalogSource`, en `game/src/yunque/application/creature_catalog.py` (cubre R6.3: tamaños admitidos y fotogramas dentro del Banco_De_Imágenes) · ficha: `fichas/tarea-03.md` · panel: funcional, arquitectura y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-03.md](fichas/tarea-03.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
+  - [x] Commit en la rama
 - [ ] 4. Caso de uso `ChooseLoadingCreature` y puerto `RandomSource` (`application/choose_loading_creature.py` y `application/shared/random_source.py`), con *fakes* del catálogo y del azar (cubre R3.1, R3.3 y R3.4) · ficha: `fichas/tarea-04.md` · panel: funcional y arquitectura
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
@@ -120,4 +120,4 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [ ] Commit en la rama
 - [ ] 16. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R7.2) aparece en el docstring de al menos un test
 - [ ] 17. Panel final sobre la spec entera (decisión 0031) y documentación al día (esta spec, `specs/README.md`, el plan, la bitácora y `CONTINUIDAD.md`)
-- [ ] 18. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (`uv run --package game python -m yunque`). El merge, cuando el autor diga "integra" (decisión 0030)
+- [ ] 18. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (`uv run --package yunque python -m yunque`). El merge, cuando el autor diga "integra" (decisión 0030)

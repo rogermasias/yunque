@@ -242,7 +242,7 @@ Reglas de codificación segura:
 
 ```bash
 uv sync                                    # instalar dependencias
-uv run --package game python -m yunque     # ejecutar el juego
+uv run --package yunque python -m yunque     # ejecutar el juego
 uv run pytest --cov                        # tests y cobertura (≥ 80 % de líneas y ramas; 100 % en el dominio, core/)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy
