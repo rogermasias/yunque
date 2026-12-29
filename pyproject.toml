@@ -81,6 +81,12 @@ source_modules = ["yunque.application.shared"]
 forbidden_modules = ["yunque.application.*"]
 
 [[tool.importlinter.contracts]]
+name = "infrastructure.shared no importa el resto de infrastructure (decision 0032)"
+type = "forbidden"
+source_modules = ["yunque.infrastructure.shared"]
+forbidden_modules = ["yunque.infrastructure.*"]
+
+[[tool.importlinter.contracts]]
 name = "pyxel solo en presentation y main (CLAUDE.md)"
 type = "forbidden"
 source_modules = ["yunque.application", "yunque.infrastructure"]
