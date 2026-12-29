@@ -12,7 +12,7 @@ from yunque.presentation.shared.input import InputState
 from yunque.presentation.shared.progress_bar import draw_progress_bar
 from yunque.presentation.shared.scene import Scene
 from yunque.presentation.shared.screen import Screen
-from yunque.presentation.shared.text_layout import centered_x
+from yunque.presentation.shared.text_layout import draw_centered_text
 from yunque.presentation.shared.walker import Walker
 
 
@@ -73,7 +73,9 @@ class LoadingScene:
         the prompt to continue. The creature is drawn only after it has been chosen.
         """
         screen.clear(layout.BACKGROUND_COLOR)
-        _draw_centered(screen, layout.TITLE_Y, texts.GAME_NAME)
+        draw_centered_text(
+            screen, texts.GAME_NAME, layout.TITLE_Y, layout.SCREEN_WIDTH, layout.TEXT_COLOR
+        )
         if self._creature is not None:
             _draw_creature(screen, self._creature)
         draw_progress_bar(
@@ -88,7 +90,9 @@ class LoadingScene:
         )
         step_name = self._loading.current_step_name
         message = texts.PRESS_TO_CONTINUE if step_name is None else step_name
-        _draw_centered(screen, layout.MESSAGE_Y, message)
+        draw_centered_text(
+            screen, message, layout.MESSAGE_Y, layout.SCREEN_WIDTH, layout.TEXT_COLOR
+        )
 
     def _load_creature(self) -> None:
         sprite = self._choose_creature.execute().sprite
@@ -100,10 +104,6 @@ class LoadingScene:
             ticks_per_frame=layout.TICKS_PER_FRAME,
         )
         self._creature = _WalkingCreature(sprite, walker)
-
-
-def _draw_centered(screen: Screen, y: int, text: str) -> None:
-    screen.text(centered_x(text, layout.SCREEN_WIDTH), y, text, layout.TEXT_COLOR)
 
 
 def _draw_creature(screen: Screen, creature: _WalkingCreature) -> None:
