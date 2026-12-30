@@ -16,7 +16,7 @@
 ## Dónde estamos
 
 - **Fase actual: Fase 0 – Cimientos**, en curso. El autor quiere quedarse en ella un tiempo e ir poco a poco.
-- **Existen la documentación, el método y un repositorio Git local** (rama `main`, con el primer commit, `2303bc2`, que hizo el autor el 2026-12-23; tarea 3), **subido a GitHub** desde el 2026-12-28 (el repositorio privado `yunque`, con `LICENSE` y el README de la raíz; decisión 0029). Existen las carpetas de los tres paquetes, `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura), (decisión 0026); `server/`, solo con su README. Ya existen el workspace de uv, los `pyproject.toml`, `requirements-lock.txt` y el pre-commit (2026-12-29). El primer código de producto, la pantalla de carga (spec 001), está **integrado en `main`** y subido a GitHub desde el 2026-12-30.
+- **Existen la documentación, el método y un repositorio Git local** (rama `main`, con el primer commit, `2303bc2`, que hizo el autor el 2026-12-23; tarea 3), **subido a GitHub** desde el 2026-12-28 (el repositorio privado `yunque`, con `LICENSE` y el README de la raíz; decisión 0029). Existen las carpetas de los tres paquetes, `core/` (reglas del juego), `game/` (cliente Pyxel) y `server/` (backend, fase futura), (decisión 0026); `server/`, solo con su README. Ya existen el workspace de uv, los `pyproject.toml`, `requirements-lock.txt` y el pre-commit (2026-12-29). El primer código de producto, la pantalla de carga (spec 001), está **integrado en `main`** y subido a GitHub desde el 2026-12-30. Ese día se integró y se subió también la spec 002: el juego tiene sus textos en `es-ES` y `en-US` y la fuente PixelMplus10, con tildes. El idioma se fija con `LANGUAGE` en `game/src/yunque/main.py`; no hay menú de idioma. **No hay ninguna rama abierta.**
 - **Autoría (decisión 0021):** todos los registros llevan el usuario de Git (`rogermasias`), que el hook muestra al empezar. Solo el nombre, nunca el email.
 - **Hecho:**
   - `plan/` (índice y Fase 0);
@@ -35,8 +35,9 @@
   - en curso: 2 (completar `plan/`), 7 (`docs/`; falta la arquitectura) y 9 (skills y agentes; faltan los permisos de calidad en `.claude/settings.json`, que el autor tiene que confirmar, el bucle ya está probado);
   - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya está en GitHub, con el primer push, `LICENSE` y el README de la raíz; falta el CI;
   - en curso también: 10 (esqueleto andante), con la spec 001 integrada; falta la 003, el movimiento por la cuadrícula;
-  - hecha: la spec 002, `textos-multiidioma` (decisión 0036), integrada en `main` el 2026-12-30. La rama `spec/002-textos-multiidioma` sigue en local y en GitHub hasta que el autor confirme que se borre;
+  - hecha: la spec 002, `textos-multiidioma` (decisión 0036), integrada en `main` el 2026-12-30. Su rama está borrada en local y en GitHub;
   - pendiente: 11 (cierre de fase).
+- **Entorno:** el juego se abre con `uv run --package yunque python -m yunque`. Quality gate en `main` al cerrar la sesión 7: 695 tests y cobertura del 100 %.
 
 ## Siguiente paso recomendado
 
@@ -54,7 +55,6 @@ Propón estas opciones al autor, en este orden, y deja que elija:
 - Repositorio en GitHub (decisión 0029): `yunque`, privado y con SHA-1, conectado como `origin` por SSH. El primer push lo hizo el autor el 2026-12-28. Los pushes de `main`, solo cuando él lo pida; las ramas `spec/*` del bucle se suben sin preguntar (decisión 0030). Los commits siguen con el correo de esa cuenta; en GitHub no debe activar "Block command line pushes that expose my email". `LICENSE` y el README de la raíz ya están hechos; falta el CI. `gh` no está instalado y no hace falta.
 - Excluir `.venv` y las cachés de la sincronización de Synology Drive: acción manual del autor, cuando exista el entorno.
 - Comprobar en TMview (https://www.tmdn.org/tmview/) que **Realmsmith** no es una marca registrada, sobre todo en las clases 9 (software y videojuegos) y 41 (entretenimiento). Lo hace el autor; si lo fuera, se cambia el nombre comercial sin tocar el código (decisión 0028).
-- **Spec 002**: si se sube `main` a GitHub y si se borra la rama `spec/002-textos-multiidioma`, en local y en GitHub (2026-12-30).
 - **Diseño del juego (RPG por turnos): aplazado** (decisión 0008). No propongas nada de diseño hasta que el autor abra su fase. La 0033 solo cambia el esqueleto andante de la Fase 0: la criatura de la pantalla de carga es solo imagen y nombre.
 
 ## Ideas ya decididas para fases futuras
@@ -119,6 +119,8 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
 - Windows 11, VS Code con Claude Code, PowerShell y Git Bash.
 - Python 3.12 y 3.15 (lanzador `py`). Se usa el 3.12 (decisión 0002).
 - git 2.56. El usuario de Git (`git config user.name`) es `rogermasias`, que el autor confirmó que es también su usuario de GitHub. En los registros se usa solo ese nombre, nunca el email (decisión 0021). La configuración del sistema crea la rama `master` por defecto, pero el repositorio usa `main`.
+- Spec 002: en `PyxelScreen`, la fuente de Pyxel se salta los caracteres que no tiene. La carpeta `game/assets/` está vacía y no se usa; los recursos van en `game/src/yunque/assets/` (decisión 0037).
+- Quedan menores sin corregir de la spec 002, para cuando el autor quiera: se acepta un nombre de idioma hecho de caracteres invisibles; un elemento que no es `Language` en la lista da `AttributeError`; una fuente truncada puede cargarse y no pintar nada; y el punto de duda 3 de su `requirements.md` dice que las tildes salen "en blanco", cuando se saltan.
 - **Git dentro de Synology Drive:** la carpeta `.git` también se sincroniza. No trabajes desde dos equipos a la vez sobre el repositorio; la copia de seguridad de verdad será GitHub.
 - uv 0.14 instalado con winget el 2026-12-29; los terminales abiertos antes no lo ven hasta reiniciarse.
 - **No están instalados:** `gh` ni poppler completo. `pdftotext` sí está disponible en Git Bash.
@@ -134,6 +136,7 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
 - Cuando añadas una tecnología al Stack, añade también la norma de seguridad que la acompaña (en la sesión 2, el autor pidió añadir OWASP GenAI LLM junto a Genkit).
 - **Lo que solo está en `CONTINUIDAD.md` se puede perder cuando la conversación se resume automáticamente.** En la sesión 2, después del resumen, se volvió a llamar a ExitPlanMode. Por eso las preferencias permanentes van también a `CLAUDE.md`, y el hook vuelve a cargar este fichero después de cada resumen (decisión 0018).
 - **Antes de recomendar una herramienta, comprueba si está en el máster y explica qué aporta.** En la sesión 3, la IA marcó oasdiff y Schemathesis como "Recomendado" sin explicarlas. El autor preguntó para qué servían, y se descartaron. Además, lo de que Schemathesis era "experimental" venía de una página antigua de su documentación: mira la versión y la fecha de lo que citas.
+- **Ningún comando puede quedarse esperando la entrada estándar.** En la sesión 7, un `cat` suelto dejó colgada una orden varios minutos y el autor tuvo que preguntar. Añade `< /dev/null` a los comandos de uv y git, y ve diciendo en pocas palabras qué se está esperando.
 - Más detalle en la [bitácora](docs/bitacora-ia/README.md).
 
 ## Historial de sesiones
@@ -146,3 +149,4 @@ Están registradas como decisiones aceptadas, pero **no se implementa nada** has
 | 4 | 2026-12-24 | `rogermasias` | Duda sobre middlewares en la API (explicada, sin registro). Cada decisión se justifica por sí misma: el material de referencia se revisa, pero no se cita (regla estable). Alojamiento del servidor (0023): la API y PostgreSQL juntos en Railway, con un VPS en la UE como plan B, al coste mínimo pero realista (regla estable de coste). La sesión terminó sin `/cierre`; esta fila se añadió en la sesión 5 | [entrada](docs/bitacora-ia/2026-12-24-middleware-y-justificacion.md) |
 | 5 | 2026-12-28 | `rogermasias` | Implementación en bucle con especificador y fichas (0024), carpeta `specs/` (0025), paquete compartido `core/` (0026), plan de salida de uv (0027), nombre del juego Realmsmith y `yunque` (0028), repositorio privado en GitHub con AGPL-3.0 y SHA-1 (0029), una rama por spec con el unificador (0030), panel de evaluación con verificador (0031) y `shared/` por capa (0032). Permisos de Git del bucle en `.claude/settings.json`, probados uno a uno. El esqueleto andante pasa a ser la pantalla de carga y el movimiento por la cuadrícula, en dos specs (0033); `requirements.md` de la spec 001 aprobado y `design.md` en borrador. La sesión siguió pasada la medianoche; esta fila se añadió en la sesión 6 | [entrada](docs/bitacora-ia/2026-12-28-bucle-de-implementacion.md) |
 | 6 | 2026-12-29 | `rogermasias` | uv y herramientas de calidad (tareas 4 y 5). `design.md` y `tasks.md` de la spec 001, riesgos aceptados (0034), dibujos de las criaturas como datos (0035) e implementación en bucle: 516 tests y cobertura del 100 % | [2026-12-29](docs/bitacora-ia/2026-12-29-diseno-y-tareas-pantalla-de-carga.md) |
+| 7 | 2026-12-30 | `rogermasias` | Spec 001, probada e integrada en `main`. Specs pequeñas, con una sola capacidad (0036). Spec 002, `textos-multiidioma`, especificada, implementada en bucle, integrada y subida: idiomas con códigos ISO, traducciones es-ES y en-US y fuente con tildes (0037); 695 tests y cobertura del 100 %. La cuadrícula pasa a ser la spec 003 | [entrada](docs/bitacora-ia/2026-12-30-specs-pequenas-y-textos-multiidioma.md) |

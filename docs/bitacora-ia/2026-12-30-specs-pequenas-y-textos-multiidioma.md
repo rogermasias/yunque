@@ -51,6 +51,7 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 
 - Pedido por `rogermasias`: probar el juego en español e inglés e integrar.
 - La IA lo abrió en los dos idiomas (en inglés, cambiando `LANGUAGE` y restaurándolo al cerrar), sin errores en el log. Al decir el autor "integra", hizo el merge (`073c0f8`, `--no-ff`) en local; en `main`, 695 tests y cobertura del 100 %.
+- Después, el autor hizo el commit de los registros y pidió subir `main`, que pasó la suite completa del pre-push, y borrar la rama en local y en GitHub.
 
 ## Decisiones tomadas
 
@@ -60,6 +61,8 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 ## Correcciones del autor
 
 - **La spec 001 era demasiado grande.** La IA había propuesto dividir el esqueleto andante en dos specs, y aun así la primera juntaba varias capacidades.
+- **El código de idioma tenía que ser el de la ISO.** La primera versión del requisito admitía `en` a secas.
+- **Una orden colgada.** La IA dejó un `cat` esperando la entrada estándar; el autor preguntó por qué tardaba tanto, y la IA paró la orden y la repitió.
 
 ## Ficheros creados o modificados
 
@@ -69,6 +72,7 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 ## Aprendizajes y prompts útiles
 
 - **Contar la spec en una frase.** Si hace falta una "y", probablemente son dos.
+- **La ficha también se revisa.** El único bug confirmado venía de una suposición de la ficha sobre Pyxel que no se había comprobado.
 
 ## Siguiente paso
 
