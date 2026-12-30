@@ -35,7 +35,7 @@
   - en curso: 2 (completar `plan/`), 7 (`docs/`; falta la arquitectura) y 9 (skills y agentes; faltan los permisos de calidad en `.claude/settings.json`, que el autor tiene que confirmar, el bucle ya está probado);
   - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya está en GitHub, con el primer push, `LICENSE` y el README de la raíz; falta el CI;
   - en curso también: 10 (esqueleto andante), con la spec 001 integrada; falta la 003, el movimiento por la cuadrícula;
-  - en curso también: la spec 002, `textos-multiidioma` (decisión 0036), aprobada el 2026-12-30 y pendiente del commit del autor en `main`;
+  - en curso también: la spec 002, `textos-multiidioma` (decisión 0036), en curso en su rama, `spec/002-textos-multiidioma` (abierta el 2026-12-30);
   - pendiente: 11 (cierre de fase).
 
 ## Siguiente paso recomendado

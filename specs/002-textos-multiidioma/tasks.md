@@ -12,13 +12,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
 
 **Panel de cada tarea** (decisión 0031): el `evaluador` funcional actúa siempre. Los especialistas que se indican son una propuesta; la ficha lo confirma.
 
-- [ ] 1. `Language` y `Languages`, en `application/languages.py`: la forma del código, el nombre, los códigos repetidos y el idioma por defecto (cubre R4.1 a R4.5) · ficha: `fichas/tarea-01.md` · panel: funcional
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 1. `Language` y `Languages`, en `application/languages.py`: la forma del código, el nombre, los códigos repetidos y el idioma por defecto (cubre R4.1 a R4.5) · ficha: `fichas/tarea-01.md` · panel: funcional
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-01.md](fichas/tarea-01.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 2. `TextId`, `Translation` y `Translator`, en `application/translator.py`: idioma activo, alternativas, aviso único en el log y traducciones de un idioma ajeno (cubre R1.1, R3.1 a R3.4 y R4.6) · ficha: `fichas/tarea-02.md` · panel: funcional y arquitectura
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
