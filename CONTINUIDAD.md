@@ -36,7 +36,7 @@
   - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya está en GitHub, con el primer push, `LICENSE` y el README de la raíz; falta el CI;
   - en curso también: 10 (esqueleto andante), con la spec 001 integrada; falta la 004, el movimiento por la cuadrícula;
   - hecha: la spec 002, `textos-multiidioma` (decisión 0036), integrada en `main` el 2026-12-30. Su rama está borrada en local y en GitHub;
-  - en curso también: la spec 003, `inicio-de-sesion` (decisión 0038), aprobada el 2026-12-30 y en implementación en la rama `spec/003-inicio-de-sesion`, sin integrar;
+  - en curso también: la spec 003, `inicio-de-sesion` (decisión 0038), aprobada el 2026-12-30 y en implementación en la rama `spec/003-inicio-de-sesion`, sin integrar. Hechas las tareas 1 a 3; la 4 espera a que el autor confirme la instalación de `argon2-cffi`;
   - pendiente: 11 (cierre de fase).
 - **Entorno:** el juego se abre con `uv run --package yunque python -m yunque`. Quality gate en `main` al cerrar la sesión 7: 695 tests y cobertura del 100 %.
 

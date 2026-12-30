@@ -30,13 +30,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 3. Los puertos `CredentialStore` y `PasswordHasher`, y el caso de uso `LogIn`: los cinco resultados, el hash de relleno y el log sin datos (cubre R1.4, R3.3, R5.3, R5.5, R6.1, R6.2 y R6.5) · ficha: `fichas/tarea-03.md` · panel: funcional, arquitectura y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 3. Los puertos `CredentialStore` y `PasswordHasher`, y el caso de uso `LogIn`: los cinco resultados, el hash de relleno y el log sin datos (cubre R1.4, R3.3, R5.3, R5.5, R6.1, R6.2 y R6.5) · ficha: `fichas/tarea-03.md` · panel: funcional, arquitectura y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-03.md](fichas/tarea-03.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 4. `Argon2PasswordHasher`: instalar `argon2-cffi`, los dos locks, el contrato de import-linter y medir que tarda menos de 0,5 segundos (cubre R5.1, R5.2, R5.3 y R5.5) · ficha: `fichas/tarea-04.md` · panel: funcional, arquitectura y seguridad
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
