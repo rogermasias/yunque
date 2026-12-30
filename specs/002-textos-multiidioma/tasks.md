@@ -40,13 +40,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
   - [x] Commit en la rama
-- [ ] 5. Las escenas, `App` y `main.py` con el `Translator`: `LANGUAGE = "es-ES"`, la escena de error recibida y `texts.py` solo con `GAME_NAME` (cubre R1.2 a R1.4) · ficha: `fichas/tarea-05.md` · panel: funcional y arquitectura
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 5. Las escenas, `App` y `main.py` con el `Translator`: `LANGUAGE = "es-ES"`, la escena de error recibida y `texts.py` solo con `GAME_NAME` (cubre R1.2 a R1.4) · ficha: `fichas/tarea-05.md` · panel: funcional y arquitectura
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-05.md](fichas/tarea-05.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 6. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R6.2) aparece en el docstring de al menos un test
 - [ ] 7. Panel final sobre la spec entera (decisión 0031) y documentación al día: esta spec, `specs/README.md`, la nota de la fuente en el `design.md` de la 001, la cita de la fuente en el `README.md`, el plan, la bitácora y `CONTINUIDAD.md`
 - [ ] 8. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (con `es-ES` y, cambiando `LANGUAGE`, con `en-US`). El merge, cuando el autor diga "integra" (decisión 0030)

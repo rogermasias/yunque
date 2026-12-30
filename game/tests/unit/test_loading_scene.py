@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 from recording_screen import RecordingScreen
+from translators import game_translator
 
 from yunque.application.choose_loading_creature import ChooseLoadingCreature
 from yunque.application.creature_catalog import (
@@ -12,6 +13,8 @@ from yunque.application.creature_catalog import (
     CatalogUnavailableError,
 )
 from yunque.application.shared.loading import LoadingStep
+from yunque.application.translator import TextId, Translation, Translator
+from yunque.infrastructure.builtin_translations import LANGUAGES, SPANISH
 from yunque.presentation import layout, texts
 from yunque.presentation.scenes.loading_scene import LoadingScene
 from yunque.presentation.shared.input import InputState
@@ -26,6 +29,8 @@ NO_INPUT = InputState(confirm=False)
 CONFIRM = InputState(confirm=True)
 EXTRA_STEP = "Paso extra"
 OTHER_STEP = "Otro paso"
+LOADING_CREATURES = "Cargando criaturas"
+PRESS_TO_CONTINUE = "Pulsa Intro para continuar"
 
 Call = tuple[Any, ...]
 
@@ -96,17 +101,24 @@ class Harness:
         available: bool = True,
         min_duration: float | None = 0.0,
         extra_steps: Sequence[LoadingStep] = (),
+        translator: Translator | None = None,
     ) -> None:
+        translator = translator or game_translator()
         self.source = FakeCatalogSource((entry or build_entry(),), available)
         self.clock = FakeClock()
         self.following = FakeScene()
         self.next_scene_calls = 0
         choose_creature = ChooseLoadingCreature(self.source, FirstRandomSource(), FALLBACK)
         if min_duration is None:
-            self.scene = LoadingScene(choose_creature, self.clock, self._next_scene)
+            self.scene = LoadingScene(choose_creature, self.clock, self._next_scene, translator)
         else:
             self.scene = LoadingScene(
-                choose_creature, self.clock, self._next_scene, min_duration, extra_steps
+                choose_creature,
+                self.clock,
+                self._next_scene,
+                translator,
+                min_duration,
+                extra_steps,
             )
 
     def _next_scene(self) -> Scene:
@@ -204,7 +216,7 @@ def test_draws_name_bar_and_step_before_the_first_update() -> None:
         ("clear", layout.BACKGROUND_COLOR),
         title_call(),
         *bar_calls(0),
-        message_call(texts.LOADING_CREATURES),
+        message_call(LOADING_CREATURES),
     ]
 
 
@@ -243,7 +255,7 @@ def test_shows_the_name_of_each_step_in_turn() -> None:
     """pantalla-de-carga R1.3: the message is the name of the current step."""
     log: list[str] = []
     harness = Harness(extra_steps=steps(log, EXTRA_STEP, OTHER_STEP))
-    assert messages(harness.draw()) == [texts.LOADING_CREATURES]
+    assert messages(harness.draw()) == [LOADING_CREATURES]
 
     harness.update()
     assert messages(harness.draw()) == [EXTRA_STEP]
@@ -255,7 +267,7 @@ def test_shows_the_name_of_each_step_in_turn() -> None:
     assert log == [EXTRA_STEP]
 
     harness.update()
-    assert messages(harness.draw()) == [texts.PRESS_TO_CONTINUE]
+    assert messages(harness.draw()) == [PRESS_TO_CONTINUE]
     assert log == [EXTRA_STEP, OTHER_STEP]
     assert harness.source.load_count == 1
 
@@ -265,7 +277,7 @@ def test_keeps_the_step_name_while_the_minimum_duration_has_not_passed() -> None
     harness = Harness(min_duration=2.0)
     harness.update(3)
 
-    assert messages(harness.draw()) == [texts.LOADING_CREATURES]
+    assert messages(harness.draw()) == [LOADING_CREATURES]
 
 
 @pytest.mark.parametrize("side", [16, 64])
@@ -306,9 +318,9 @@ def test_shows_the_prompt_instead_of_the_step_name_when_loaded() -> None:
 
     calls = harness.draw()
 
-    assert messages(calls) == [texts.PRESS_TO_CONTINUE]
-    assert message_call(texts.PRESS_TO_CONTINUE) in calls
-    assert message_call(texts.LOADING_CREATURES) not in calls
+    assert messages(calls) == [PRESS_TO_CONTINUE]
+    assert message_call(PRESS_TO_CONTINUE) in calls
+    assert message_call(LOADING_CREATURES) not in calls
 
 
 def test_confirm_after_loading_goes_to_the_next_scene() -> None:
@@ -408,7 +420,7 @@ def test_the_creature_keeps_walking_after_the_loading_is_over() -> None:
     harness = Harness(entry)
     harness.update(11)
 
-    assert messages(harness.draw()) == [texts.PRESS_TO_CONTINUE]
+    assert messages(harness.draw()) == [PRESS_TO_CONTINUE]
     assert only_sprite(harness) == sprite_call(entry, layout.WALK_LEFT + 10 * layout.WALK_SPEED)
 
 
@@ -533,3 +545,47 @@ def test_the_walk_uses_the_width_and_the_floor_uses_the_height(width: int, heigh
 
     assert (min(positions), max(positions)) == (layout.WALK_LEFT, layout.WALK_RIGHT - width)
     assert floors == {layout.CREATURE_BOTTOM_Y}
+
+
+@pytest.mark.parametrize(
+    ("code", "step", "prompt"),
+    [
+        ("es-ES", "Cargando criaturas", "Pulsa Intro para continuar"),
+        ("en-US", "Loading creatures", "Press Enter to continue"),
+    ],
+)
+def test_shows_its_step_and_prompt_in_the_active_language(
+    code: str, step: str, prompt: str
+) -> None:
+    """textos-multiidioma R1.2: step and prompt are translated; R1.4: the name is not."""
+    harness = Harness(translator=game_translator(code))
+    title_x = centered_x(RecordingScreen().text_width("Realmsmith"), layout.SCREEN_WIDTH)
+    title = ("text", title_x, layout.TITLE_Y, "Realmsmith", layout.TEXT_COLOR)
+
+    loading = harness.draw()
+    harness.update()
+    loaded = harness.draw()
+
+    assert title in loading
+    assert title in loaded
+    assert message_call(step) in loading
+    assert messages(loading) == [step]
+    assert message_call(prompt) in loaded
+    assert messages(loaded) == [prompt]
+
+
+def test_asks_the_translator_for_the_step_and_the_prompt() -> None:
+    """textos-multiidioma R1.1: the texts come from the translator, not from the scene."""
+    translator = Translator(
+        LANGUAGES,
+        [
+            Translation(SPANISH, TextId.LOADING_CREATURES, "Otro paso de carga"),
+            Translation(SPANISH, TextId.PRESS_TO_CONTINUE, "Otro aviso"),
+        ],
+        "es-ES",
+    )
+    harness = Harness(translator=translator)
+
+    assert messages(harness.draw()) == ["Otro paso de carga"]
+    harness.update()
+    assert messages(harness.draw()) == ["Otro aviso"]

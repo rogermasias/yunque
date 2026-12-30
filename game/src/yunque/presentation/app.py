@@ -6,7 +6,6 @@ from typing import Final
 
 import pyxel
 
-from yunque.presentation.scenes.error_scene import ErrorScene
 from yunque.presentation.shared.input import InputState
 from yunque.presentation.shared.scene import Scene
 from yunque.presentation.shared.screen import Screen
@@ -18,7 +17,11 @@ class App:
     """Run one scene at a time, showing a generic error screen if it fails."""
 
     def __init__(
-        self, first_scene: Scene, screen: Screen, read_input: Callable[[], InputState]
+        self,
+        first_scene: Scene,
+        screen: Screen,
+        read_input: Callable[[], InputState],
+        error_scene: Scene,
     ) -> None:
         """Start on ``first_scene``.
 
@@ -26,10 +29,13 @@ class App:
             first_scene: Scene shown first.
             screen: Surface on which the scenes are drawn.
             read_input: Source of the actions of the player on each frame.
+            error_scene: Scene shown after an unexpected error. It may also be
+                ``first_scene``.
         """
         self._scene = first_scene
         self._screen = screen
         self._read_input = read_input
+        self._error_scene = error_scene
 
     def update(self) -> None:
         """Read the input, update the current scene and switch if it asks to.
@@ -67,9 +73,9 @@ class App:
         pyxel.run(self.update, self.draw)
 
     def _showing_error(self) -> bool:
-        return isinstance(self._scene, ErrorScene)
+        return self._scene is self._error_scene
 
     def _show_error(self) -> None:
         """Log the exception being handled and switch to the error scene."""
         _logger.exception("Unexpected error in the game loop")
-        self._scene = ErrorScene()
+        self._scene = self._error_scene
