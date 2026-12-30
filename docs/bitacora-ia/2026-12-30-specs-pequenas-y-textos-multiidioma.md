@@ -31,6 +31,22 @@ Integrar la pantalla de carga en `main` y empezar la siguiente spec, más peque�
 - La IA probó las fuentes que trae Pyxel, comprobó la licencia de PixelMplus y escribió `requirements.md`, `design.md` y `tasks.md` (5 tareas de código), aprobados uno a uno.
 - En el diseño, sustituyó su primera idea (cambiar el ancho fijo de letra) por que la pantalla mida cada texto, para que el centrado valga con la fuente de reserva.
 
+### Bloque 4: implementación de la spec 002
+
+Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/002-textos-multiidioma`.
+
+| Tarea | Qué falló en rojo | Panel | Hallazgos | Vueltas de corrección |
+|---|---|---|---|---|
+| 1. `Language` y `Languages` | Las comprobaciones del código, el nombre y la lista | Funcional | Dos menores, para el autor | 0 |
+| 2. `Translator` | Las alternativas y los avisos | Funcional y arquitectura | Ninguno | 0 |
+| 3. Traducciones | Los idiomas y sus textos | Funcional | Ninguno | 0 |
+| 4. Fuente | La carga, la reserva y el centrado | Los tres | Uno confirmado y corregido; una fuente truncada, anotada para el autor | 1 |
+| 5. Pantallas y arranque | 105 tests, porque las pantallas no usaban el `Translator` | Funcional y arquitectura | Ninguno | 0 |
+
+- El único hallazgo confirmado, en la tarea 4, venía de un error de la IA en la ficha: medía el texto sin fuente como si todos los caracteres ocuparan sitio, y la fuente de Pyxel se salta los que no tiene.
+- Trazabilidad: los 22 criterios, citados en algún test.
+- Panel final (funcional, arquitectura y seguridad): ningún hallazgo, así que no hizo falta el verificador. Quality gate: 695 tests y cobertura del 100 %.
+
 ## Decisiones tomadas
 
 - [0036 — Specs pequeñas: una sola capacidad por spec](../decisiones/0036-specs-pequenas.md). Aceptada.
@@ -51,4 +67,4 @@ Integrar la pantalla de carga en `main` y empezar la siguiente spec, más peque�
 
 ## Siguiente paso
 
-- El autor sube la spec 002 a `main`, y se implementa con `/implementar 002`.
+- El autor prueba el juego a mano y decide si integra la spec 002.

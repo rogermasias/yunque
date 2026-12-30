@@ -20,7 +20,7 @@
 - **Autoría (decisión 0021):** todos los registros llevan el usuario de Git (`rogermasias`), que el hook muestra al empezar. Solo el nombre, nunca el email.
 - **Hecho:**
   - `plan/` (índice y Fase 0);
-  - `specs/` en la raíz, con su índice `specs/README.md` (decisión 0025). La primera spec, `specs/001-pantalla-de-carga/`, está **aprobada** (2026-12-29): `requirements.md` (el autor aceptó las ocho propuestas de los puntos de duda), `design.md` y `tasks.md`, subidas a `main`. El 2026-12-29 cambió con la decisión 0035 (los dibujos de las criaturas son datos y el catálogo vive en memoria), y el autor aprobó los tres ficheros ese mismo día. **Implementada** ese día e **integrada en `main`** el 2026-12-30 (`98503e3`), con su rama ya borrada en local y en GitHub. La segunda, `specs/002-textos-multiidioma/`, tiene el `requirements.md` **en borrador**, pendiente de que el autor lo apruebe;
+  - `specs/` en la raíz, con su índice `specs/README.md` (decisión 0025). La primera spec, `specs/001-pantalla-de-carga/`, está **aprobada** (2026-12-29): `requirements.md` (el autor aceptó las ocho propuestas de los puntos de duda), `design.md` y `tasks.md`, subidas a `main`. El 2026-12-29 cambió con la decisión 0035 (los dibujos de las criaturas son datos y el catálogo vive en memoria), y el autor aprobó los tres ficheros ese mismo día. **Implementada** ese día e **integrada en `main`** el 2026-12-30 (`98503e3`), con su rama ya borrada en local y en GitHub. La segunda, `specs/002-textos-multiidioma/`, está **implementada en su rama** (2026-12-30), pendiente de la prueba a mano y de integrar;
   - `CLAUDE.md`, con "Reglas estables", "Automatismos" y "Matriz de propagación" (decisión 0018);
   - 10 skills en `.claude/skills/`: `estado`, `fase`, `spec`, `implementar`, `revision-arquitectura`, `revision-seguridad`, `decision`, `bitacora`, `coherencia`, `cierre`;
   - 7 agentes en `.claude/agents/` para el bucle de `/implementar` (decisiones 0024, 0030 y 0031): `tester` y `generador` (Sonnet); el panel de evaluación, con `evaluador` (funcional, Opus), `evaluador-arquitectura` (Sonnet), `evaluador-seguridad` (Opus) y `verificador` (Opus); y `unificador` (Sonnet). Claude Code ya reconocía los tres primeros; los cuatro nuevos se comprueban con `/agents`. El bucle se probó con la spec 001 (2026-12-29);
@@ -35,14 +35,14 @@
   - en curso: 2 (completar `plan/`), 7 (`docs/`; falta la arquitectura) y 9 (skills y agentes; faltan los permisos de calidad en `.claude/settings.json`, que el autor tiene que confirmar, el bucle ya está probado);
   - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya está en GitHub, con el primer push, `LICENSE` y el README de la raíz; falta el CI;
   - en curso también: 10 (esqueleto andante), con la spec 001 integrada; falta la 003, el movimiento por la cuadrícula;
-  - en curso también: la spec 002, `textos-multiidioma` (decisión 0036), en curso en su rama, `spec/002-textos-multiidioma` (abierta el 2026-12-30);
+  - en curso también: la spec 002, `textos-multiidioma` (decisión 0036), implementada en su rama, `spec/002-textos-multiidioma` (abierta el 2026-12-30), y sin integrar;
   - pendiente: 11 (cierre de fase).
 
 ## Siguiente paso recomendado
 
 Propón estas opciones al autor, en este orden, y deja que elija:
 
-1. **Spec 002 `textos-multiidioma`** (retomada por el autor el 2026-12-30): spec aprobada el 2026-12-30; faltan el commit del autor en `main` y `/implementar`. Más adelante, la spec `003-movimiento-en-cuadricula` (tarea 10).
+1. **Spec 002 `textos-multiidioma`** (retomada por el autor el 2026-12-30): implementada en su rama; faltan la prueba a mano y que el autor diga "integra". Más adelante, la spec `003-movimiento-en-cuadricula` (tarea 10).
 2. **Tarea 2**, completar `plan/00-global/`:
    - `vision.md`: objetivo, alcance y lo que queda fuera;
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).
@@ -54,7 +54,7 @@ Propón estas opciones al autor, en este orden, y deja que elija:
 - Repositorio en GitHub (decisión 0029): `yunque`, privado y con SHA-1, conectado como `origin` por SSH. El primer push lo hizo el autor el 2026-12-28. Los pushes de `main`, solo cuando él lo pida; las ramas `spec/*` del bucle se suben sin preguntar (decisión 0030). Los commits siguen con el correo de esa cuenta; en GitHub no debe activar "Block command line pushes that expose my email". `LICENSE` y el README de la raíz ya están hechos; falta el CI. `gh` no está instalado y no hace falta.
 - Excluir `.venv` y las cachés de la sincronización de Synology Drive: acción manual del autor, cuando exista el entorno.
 - Comprobar en TMview (https://www.tmdn.org/tmview/) que **Realmsmith** no es una marca registrada, sobre todo en las clases 9 (software y videojuegos) y 41 (entretenimiento). Lo hace el autor; si lo fuera, se cambia el nombre comercial sin tocar el código (decisión 0028).
-- **Spec 002 `textos-multiidioma`**: hacer el commit de la spec aprobada en `main` (2026-12-30).
+- **Spec 002 `textos-multiidioma`**: probar el juego a mano en la rama (con `es-ES` y con `en-US`) y decir "integra" (2026-12-30).
 - **Diseño del juego (RPG por turnos): aplazado** (decisión 0008). No propongas nada de diseño hasta que el autor abra su fase. La 0033 solo cambia el esqueleto andante de la Fase 0: la criatura de la pantalla de carga es solo imagen y nombre.
 
 ## Ideas ya decididas para fases futuras

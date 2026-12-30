@@ -15,7 +15,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 9 | Skills y agentes del proyecto | En curso | `rogermasias` |
 | 10 | Esqueleto andante con Pyxel: pantalla de carga y movimiento por la cuadrícula | En curso | `rogermasias` |
 | Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | Hecho (2026-12-30) | `rogermasias` |
-| Spec 002 | [`textos-multiidioma`](../../specs/002-textos-multiidioma/requirements.md) | En curso | `rogermasias` |
+| Spec 002 | [`textos-multiidioma`](../../specs/002-textos-multiidioma/requirements.md) | En curso (implementada, sin integrar) | `rogermasias` |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
 ## Detalle
@@ -151,8 +151,9 @@ Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustitu
 ### Spec 002 `textos-multiidioma` — En curso
 Pedida por `rogermasias` el 2026-12-30, con la decisión 0036. El juego muestra sus textos en el idioma configurado.
 - [x] `requirements.md`, `design.md` y `tasks.md`, aprobados el 2026-12-30, y decisión [0037](../../docs/decisiones/0037-fuente-y-recursos-en-el-paquete.md).
-- [ ] El autor sube la spec a `main`.
-- [ ] Implementarla en la rama `spec/002-textos-multiidioma` e integrarla cuando el autor diga "integra".
+- [x] El autor sube la spec a `main` (`c0a07cf`).
+- [x] Implementada en la rama `spec/002-textos-multiidioma` (2026-12-30): 5 tareas de código, trazabilidad de los 22 criterios y panel final sin hallazgos.
+- [ ] Prueba a mano del autor e integrarla cuando diga "integra".
 
 ### 11. Cierre de la Fase 0 — Pendiente
 - [ ] Cumplir todos los criterios de salida del [README](README.md#criterios-de-salida).
