@@ -16,13 +16,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
 
 **Panel de cada tarea** (decisión 0031): el `evaluador` funcional actúa siempre. Los especialistas que se indican son una propuesta; la ficha lo confirma.
 
-- [ ] 1. `EmailAddress` y `User`, en `core/`: normalizar y validar el correo, y el identificador propio (cubre R3.1, R3.2 y R3.4) · ficha: `fichas/tarea-01.md` · panel: funcional y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 1. `EmailAddress` y `User`, en `core/`: normalizar y validar el correo, y el identificador propio (cubre R3.1, R3.2 y R3.4) · ficha: `fichas/tarea-01.md` · panel: funcional y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-01.md](fichas/tarea-01.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 2. `AttemptLimiter`, en `application/attempt_limiter.py`: los fallos seguidos, la espera que se duplica, su máximo y la vuelta a cero (cubre R6.3, R6.4 y R6.6) · ficha: `fichas/tarea-02.md` · panel: funcional y seguridad
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)

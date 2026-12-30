@@ -36,7 +36,7 @@
   - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya está en GitHub, con el primer push, `LICENSE` y el README de la raíz; falta el CI;
   - en curso también: 10 (esqueleto andante), con la spec 001 integrada; falta la 004, el movimiento por la cuadrícula;
   - hecha: la spec 002, `textos-multiidioma` (decisión 0036), integrada en `main` el 2026-12-30. Su rama está borrada en local y en GitHub;
-  - en curso también: la spec 003, `inicio-de-sesion` (decisión 0038), aprobada el 2026-12-30 y pendiente de que el autor la suba a `main` y de implementarla;
+  - en curso también: la spec 003, `inicio-de-sesion` (decisión 0038), aprobada el 2026-12-30 y en implementación en la rama `spec/003-inicio-de-sesion`, sin integrar;
   - pendiente: 11 (cierre de fase).
 - **Entorno:** el juego se abre con `uv run --package yunque python -m yunque`. Quality gate en `main` al cerrar la sesión 7: 695 tests y cobertura del 100 %.
 
@@ -44,7 +44,7 @@
 
 Propón estas opciones al autor, en este orden, y deja que elija:
 
-1. **Spec 003 `inicio-de-sesion`**: subir la spec a `main` (commit del autor) y empezar con `/implementar 003`. Después, la `004-movimiento-en-cuadricula` (tarea 10), la segunda parte del esqueleto andante, y una spec para crear cuentas.
+1. **Spec 003 `inicio-de-sesion`**: terminar `/implementar 003` en su rama. Después, la `004-movimiento-en-cuadricula` (tarea 10), la segunda parte del esqueleto andante, y una spec para crear cuentas.
 2. **Tarea 2**, completar `plan/00-global/`:
    - `vision.md`: objetivo, alcance y lo que queda fuera;
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).
