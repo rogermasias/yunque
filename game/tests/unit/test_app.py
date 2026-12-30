@@ -6,10 +6,12 @@ from collections.abc import Callable
 import pytest
 import pyxel
 from recording_screen import RecordingScreen
+from translators import game_translator
 
 from yunque.application.choose_loading_creature import ChooseLoadingCreature
 from yunque.application.creature_catalog import CatalogEntry
-from yunque.presentation import layout, texts
+from yunque.application.translator import TextId
+from yunque.presentation import layout
 from yunque.presentation.app import App
 from yunque.presentation.scenes.coming_soon_scene import ComingSoonScene
 from yunque.presentation.scenes.error_scene import ErrorScene
@@ -17,7 +19,7 @@ from yunque.presentation.scenes.loading_scene import LoadingScene
 from yunque.presentation.shared.input import InputState
 from yunque.presentation.shared.scene import Scene
 from yunque.presentation.shared.screen import Screen
-from yunque.presentation.shared.text_layout import CHAR_WIDTH, centered_x
+from yunque.presentation.shared.text_layout import centered_x
 from yunque_core.creature import Creature
 from yunque_core.pixel_sprite import PixelSprite
 
@@ -25,6 +27,9 @@ NO_INPUT = InputState(confirm=False)
 CONFIRM = InputState(confirm=True)
 MARKER = "MARKER-DETAIL C:/private/save.json"
 PLACES = ["read_input", "update", "draw"]
+ERROR_MESSAGE = "Ha ocurrido un error. Pulsa Esc para salir."
+ENGLISH_ERROR_MESSAGE = "Something went wrong. Press Esc to quit."
+SPANISH_CHARACTERS = "áéíóúüñÁÉÍÓÚÜÑ¿¡"
 
 Call = tuple[str | int, ...]
 
@@ -73,9 +78,12 @@ class BrokenScreen(RecordingScreen):
         raise RuntimeError("broken screen")
 
 
-def error_screen() -> list[Call]:
-    message = texts.UNEXPECTED_ERROR
-    x = centered_x(message, layout.SCREEN_WIDTH)
+def error_scene(code: str = "es-ES") -> ErrorScene:
+    return ErrorScene(game_translator(code))
+
+
+def error_screen(message: str = ERROR_MESSAGE) -> list[Call]:
+    x = centered_x(RecordingScreen().text_width(message), layout.SCREEN_WIDTH)
     return [
         ("clear", layout.BACKGROUND_COLOR),
         ("text", x, layout.CENTER_Y, message, layout.TEXT_COLOR),
@@ -110,7 +118,7 @@ def test_creating_the_app_neither_updates_nor_draws() -> None:
     """pantalla-de-carga R4.2: the scenes only run when the loop asks for it."""
     scene, screen = FakeScene(), RecordingScreen()
 
-    App(scene, screen, FakeInput())
+    App(scene, screen, FakeInput(), error_scene())
 
     assert scene.inputs == []
     assert screen.calls == []
@@ -119,7 +127,7 @@ def test_creating_the_app_neither_updates_nor_draws() -> None:
 def test_passes_the_input_of_each_frame_to_the_scene() -> None:
     """pantalla-de-carga R4.2: the key that the player presses reaches the scene."""
     scene, source = FakeScene(), FakeInput()
-    app = App(scene, RecordingScreen(), source)
+    app = App(scene, RecordingScreen(), source, error_scene())
 
     app.update()
     source.state = CONFIRM
@@ -133,7 +141,7 @@ def test_passes_the_input_of_each_frame_to_the_scene() -> None:
 def test_stays_on_the_scene_while_update_returns_none() -> None:
     """pantalla-de-carga R4.2: without a new scene, the same one keeps running."""
     scene, screen = FakeScene(), RecordingScreen()
-    app = App(scene, screen, FakeInput())
+    app = App(scene, screen, FakeInput(), error_scene())
 
     for _ in range(5):
         app.update()
@@ -145,7 +153,7 @@ def test_stays_on_the_scene_while_update_returns_none() -> None:
 def test_switches_to_the_scene_that_update_returns() -> None:
     """pantalla-de-carga R4.2: the app passes to the next scene and stays on it."""
     first, second, screen = FakeScene(), FakeScene("second"), RecordingScreen()
-    app = App(first, screen, FakeInput())
+    app = App(first, screen, FakeInput(), error_scene())
     app.update()
     first.following = second
 
@@ -163,7 +171,7 @@ def test_switches_to_the_scene_that_update_returns() -> None:
 def test_an_error_shows_the_generic_message_without_its_detail(place: str) -> None:
     """pantalla-de-carga R7.2: neither the text of the exception nor the traceback."""
     scene, source, screen = FakeScene(), FakeInput(), RecordingScreen()
-    app = App(scene, screen, source)
+    app = App(scene, screen, source, error_scene())
     fail_at(place, scene, source, RuntimeError(MARKER))
 
     run_step(app, place)
@@ -181,7 +189,7 @@ def test_an_error_shows_the_generic_message_without_its_detail(place: str) -> No
 def test_an_error_is_logged_with_its_detail(place: str, caplog: pytest.LogCaptureFixture) -> None:
     """pantalla-de-carga R7.2: the detail goes to the log, once, with the traceback."""
     scene, source = FakeScene(), FakeInput()
-    app = App(scene, RecordingScreen(), source)
+    app = App(scene, RecordingScreen(), source, error_scene())
     error = RuntimeError(MARKER)
     fail_at(place, scene, source, error)
 
@@ -199,7 +207,7 @@ def test_a_draw_error_shows_the_error_scene_on_the_same_frame() -> None:
     """pantalla-de-carga R7.2: a half drawn frame is covered by the generic message."""
     scene, screen = FakeScene(), RecordingScreen()
     scene.draw_error = ValueError(MARKER)
-    app = App(scene, screen, FakeInput())
+    app = App(scene, screen, FakeInput(), error_scene())
 
     app.draw()
 
@@ -210,7 +218,7 @@ def test_a_draw_error_shows_the_error_scene_on_the_same_frame() -> None:
 def test_the_failed_scene_never_runs_again(place: str, caplog: pytest.LogCaptureFixture) -> None:
     """pantalla-de-carga R7.2: the error scene stays, also when the player confirms."""
     scene, source, screen = FakeScene(), FakeInput(), RecordingScreen()
-    app = App(scene, screen, source)
+    app = App(scene, screen, source, error_scene())
     fail_at(place, scene, source, RuntimeError(MARKER))
     run_step(app, place)
     source.error = None
@@ -232,7 +240,7 @@ def test_an_update_error_after_the_error_scene_is_not_caught(
     """pantalla-de-carga R7.2: nothing better to show, and the log is not flooded."""
     source = FakeInput()
     source.error = RuntimeError("broken input")
-    app = App(FakeScene(), RecordingScreen(), source)
+    app = App(FakeScene(), RecordingScreen(), source, error_scene())
     app.update()
 
     with pytest.raises(RuntimeError, match="broken input"):
@@ -243,7 +251,7 @@ def test_an_update_error_after_the_error_scene_is_not_caught(
 
 def test_a_failing_error_scene_is_not_caught(caplog: pytest.LogCaptureFixture) -> None:
     """pantalla-de-carga R7.2: if the generic message cannot be drawn, the error goes up."""
-    app = App(FakeScene(), BrokenScreen(), FakeInput())
+    app = App(FakeScene(), BrokenScreen(), FakeInput(), error_scene())
 
     with pytest.raises(RuntimeError, match="broken screen"):
         app.draw()
@@ -260,7 +268,7 @@ def test_the_requests_to_quit_are_not_caught(
 ) -> None:
     """pantalla-de-carga R7.2: quitting is not an unexpected error."""
     scene, source, screen = FakeScene(), FakeInput(), RecordingScreen()
-    app = App(scene, screen, source)
+    app = App(scene, screen, source, error_scene())
     fail_at(place, scene, source, error_type())
 
     with pytest.raises(error_type):
@@ -278,7 +286,7 @@ def test_run_hands_update_and_draw_to_the_pyxel_loop(monkeypatch: pytest.MonkeyP
         loops.append((update, draw))
 
     monkeypatch.setattr(pyxel, "run", fake_run)
-    app = App(FakeScene(), RecordingScreen(), FakeInput())
+    app = App(FakeScene(), RecordingScreen(), FakeInput(), error_scene())
 
     app.run()
 
@@ -293,7 +301,7 @@ def test_an_error_of_a_later_scene_is_also_protected(
     first, second, screen = FakeScene(), FakeScene("second"), RecordingScreen()
     source = FakeInput()
     first.following = second
-    app = App(first, screen, source)
+    app = App(first, screen, source, error_scene())
     app.update()
     fail_at(place, second, source, RuntimeError(MARKER))
 
@@ -310,7 +318,7 @@ def test_any_kind_of_exception_shows_the_generic_message(
     """pantalla-de-carga R7.2: any other unexpected error, whatever its type."""
     scene, screen = FakeScene(), RecordingScreen()
     scene.update_error = error_type(MARKER)
-    app = App(scene, screen, FakeInput())
+    app = App(scene, screen, FakeInput(), error_scene())
 
     app.update()
 
@@ -324,7 +332,8 @@ def test_an_error_scene_given_as_first_scene_is_shown_and_logs_nothing(
     """pantalla-de-carga R7.1: the composition root can start on the generic message."""
     source, screen = FakeInput(), RecordingScreen()
     source.state = CONFIRM
-    app = App(ErrorScene(), screen, source)
+    generic = error_scene()
+    app = App(generic, screen, source, generic)
 
     for _ in range(3):
         app.update()
@@ -333,14 +342,20 @@ def test_an_error_scene_given_as_first_scene_is_shown_and_logs_nothing(
     assert caplog.records == []
 
 
-@pytest.mark.parametrize("message", [texts.COMING_SOON, texts.UNEXPECTED_ERROR])
-def test_the_messages_of_the_new_scenes_fit_in_the_window(message: str) -> None:
-    """pantalla-de-carga R7.2: the whole message is visible, with plain characters."""
-    x = centered_x(message, layout.SCREEN_WIDTH)
+@pytest.mark.parametrize("code", ["es-ES", "en-US"])
+@pytest.mark.parametrize("text_id", [TextId.COMING_SOON, TextId.UNEXPECTED_ERROR])
+def test_the_messages_of_the_new_scenes_fit_in_the_window(text_id: TextId, code: str) -> None:
+    """pantalla-de-carga R7.2: the whole message is visible, with characters of the font.
+
+    Also textos-multiidioma R1.2.
+    """
+    message = game_translator(code).text(text_id)
+    width = len(message) * pyxel.FONT_WIDTH
+    x = centered_x(width, layout.SCREEN_WIDTH)
 
     assert x >= 0
-    assert x + len(message) * CHAR_WIDTH <= layout.SCREEN_WIDTH
-    assert message.isascii()
+    assert x + width <= layout.SCREEN_WIDTH
+    assert all(char.isascii() or char in SPANISH_CHARACTERS for char in message)
 
 
 class FrozenClock:
@@ -372,13 +387,14 @@ def loading_app(
     clock = FrozenClock()
     fallback = OneCreatureSource().load()[0]
     choose_creature = ChooseLoadingCreature(OneCreatureSource(), FirstIndex(), fallback)
-    return App(LoadingScene(choose_creature, clock, next_scene), screen, source), clock
+    loading = LoadingScene(choose_creature, clock, next_scene, game_translator())
+    return App(loading, screen, source, error_scene()), clock
 
 
 def test_confirming_after_the_loading_passes_to_the_coming_soon_scene() -> None:
     """pantalla-de-carga R4.2: from the real loading scene to the real next scene."""
     screen, source = RecordingScreen(), FakeInput()
-    app, clock = loading_app(ComingSoonScene, screen, source)
+    app, clock = loading_app(lambda: ComingSoonScene(game_translator()), screen, source)
     app.update()
     clock.time = 2.0
     app.update()
@@ -386,7 +402,7 @@ def test_confirming_after_the_loading_passes_to_the_coming_soon_scene() -> None:
 
     app.update()
 
-    assert shown(app, screen)[1][3] == texts.COMING_SOON
+    assert shown(app, screen)[1][3] == "Próximamente"
 
 
 def test_a_failing_factory_of_the_next_scene_shows_the_generic_message(
@@ -407,3 +423,68 @@ def test_a_failing_factory_of_the_next_scene_shows_the_generic_message(
 
     assert shown(app, screen) == error_screen()
     assert len(caplog.records) == 1
+
+
+def test_the_error_scene_received_is_the_one_shown_after_an_error() -> None:
+    """textos-multiidioma R1.2: the app shows the scene it is given, already translated."""
+    first, generic, screen = FakeScene(), FakeScene("generic"), RecordingScreen()
+    first.update_error = RuntimeError(MARKER)
+    app = App(first, screen, FakeInput(), generic)
+
+    app.update()
+
+    assert shown(app, screen) == [name_call("generic")]
+
+
+@pytest.mark.parametrize("place", ["update", "draw"])
+def test_the_error_scene_is_told_apart_by_identity_not_by_its_type(place: str) -> None:
+    """textos-multiidioma R1.2: another scene of the same type as the error one is protected."""
+    first, generic, screen = FakeScene(), FakeScene("generic"), RecordingScreen()
+    source = FakeInput()
+    app = App(first, screen, source, generic)
+    fail_at(place, first, source, RuntimeError(MARKER))
+
+    run_step(app, place)
+
+    assert shown(app, screen) == [name_call("generic")]
+
+
+def test_an_error_scene_that_is_not_the_one_of_the_app_is_replaced() -> None:
+    """textos-multiidioma R1.2: only the very scene received counts as the error screen."""
+    screen = RecordingScreen()
+    source = FakeInput()
+    source.error = RuntimeError(MARKER)
+    app = App(error_scene("es-ES"), screen, source, error_scene("en-US"))
+
+    app.update()
+
+    assert shown(app, screen) == error_screen(ENGLISH_ERROR_MESSAGE)
+
+
+@pytest.mark.parametrize("place", ["update", "draw"])
+def test_a_failure_of_the_given_error_scene_is_not_caught(place: str) -> None:
+    """textos-multiidioma R1.2: once the given error scene is shown, nothing is caught."""
+    generic = FakeScene("generic")
+    source = FakeInput()
+    app = App(generic, RecordingScreen(), source, generic)
+    fail_at(place, generic, source, RuntimeError(MARKER))
+
+    with pytest.raises(RuntimeError, match=MARKER):
+        run_step(app, place)
+
+
+@pytest.mark.parametrize(
+    ("code", "message"), [("es-ES", ERROR_MESSAGE), ("en-US", ENGLISH_ERROR_MESSAGE)]
+)
+@pytest.mark.parametrize("place", ["update", "draw"])
+def test_an_error_shows_the_message_in_the_active_language(
+    place: str, code: str, message: str
+) -> None:
+    """textos-multiidioma R1.2: the error screen is read in the active language."""
+    scene, source, screen = FakeScene(), FakeInput(), RecordingScreen()
+    app = App(scene, screen, source, error_scene(code))
+    fail_at(place, scene, source, RuntimeError(MARKER))
+
+    run_step(app, place)
+
+    assert shown(app, screen) == error_screen(message)

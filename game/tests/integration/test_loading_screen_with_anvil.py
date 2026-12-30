@@ -3,6 +3,7 @@
 import pytest
 import pyxel
 from recording_screen import RecordingScreen
+from translators import game_translator
 
 from yunque.application.choose_loading_creature import ChooseLoadingCreature
 from yunque.application.creature_catalog import CatalogEntry
@@ -44,7 +45,10 @@ def test_the_loading_scene_shows_the_anvil(entries: tuple[CatalogEntry, ...]) ->
     choose_creature = ChooseLoadingCreature(
         InMemoryCreatureCatalog(entries), SeededRandom(1234), ANVIL
     )
-    scene = LoadingScene(choose_creature, MonotonicClock(), ComingSoonScene)
+    translator = game_translator()
+    scene = LoadingScene(
+        choose_creature, MonotonicClock(), lambda: ComingSoonScene(translator), translator
+    )
     screen = RecordingScreen()
 
     scene.update(InputState(confirm=False))

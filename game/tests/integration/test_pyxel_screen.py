@@ -8,7 +8,6 @@ import pyxel
 
 from yunque.presentation.shared.progress_bar import draw_progress_bar
 from yunque.presentation.shared.screen import PyxelScreen, Screen
-from yunque.presentation.shared.text_layout import CHAR_WIDTH
 from yunque_core.pixel_sprite import PIXEL_COLORS, TRANSPARENT_PIXEL, PixelSprite
 
 pytestmark = pytest.mark.usefixtures("headless_pyxel")
@@ -95,12 +94,13 @@ def test_progress_bar_is_painted_with_a_one_pixel_border(screen: Screen) -> None
     }
 
 
-def test_char_width_is_the_width_of_the_built_in_font(screen: Screen) -> None:
+def test_text_width_without_a_font_is_the_one_of_the_built_in_font(screen: Screen) -> None:
     """pantalla-de-carga R1.2: the centering uses the real width of each character."""
-    assert CHAR_WIDTH == pyxel.FONT_WIDTH
+    assert screen.text_width("MMMM") == 4 * pyxel.FONT_WIDTH
+    assert screen.text_width("") == 0
     screen.text(0, 0, "MMMM", 7)
 
-    assert 3 * CHAR_WIDTH <= max(x for x, _ in painted(7)) < 4 * CHAR_WIDTH
+    assert 3 * pyxel.FONT_WIDTH <= max(x for x, _ in painted(7)) < 4 * pyxel.FONT_WIDTH
 
 
 Frame = tuple[str, ...]

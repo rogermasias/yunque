@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from yunque.application.choose_loading_creature import ChooseLoadingCreature
 from yunque.application.shared.clock import Clock
 from yunque.application.shared.loading import Loading, LoadingStep
+from yunque.application.translator import TextId, Translator
 from yunque.presentation import layout, texts
 from yunque.presentation.shared.input import InputState
 from yunque.presentation.shared.progress_bar import draw_progress_bar
@@ -32,6 +33,7 @@ class LoadingScene:
         choose_creature: ChooseLoadingCreature,
         clock: Clock,
         next_scene: Callable[[], Scene],
+        translator: Translator,
         min_duration: float = 2.0,
         extra_steps: Sequence[LoadingStep] = (),
     ) -> None:
@@ -42,13 +44,15 @@ class LoadingScene:
             clock: Source of time of the loading.
             next_scene: Factory of the scene that follows, called only when the
                 player leaves this one.
+            translator: Source of the texts in the active language.
             min_duration: Minimum seconds that the loading lasts.
             extra_steps: Steps run after choosing the creature.
         """
         self._choose_creature = choose_creature
         self._next_scene = next_scene
+        self._translator = translator
         self._creature: _WalkingCreature | None = None
-        first_step = LoadingStep(texts.LOADING_CREATURES, self._load_creature)
+        first_step = LoadingStep(translator.text(TextId.LOADING_CREATURES), self._load_creature)
         self._loading = Loading((first_step, *extra_steps), min_duration, clock)
 
     def update(self, input_state: InputState) -> Scene | None:
@@ -89,7 +93,9 @@ class LoadingScene:
             layout.BAR_BORDER_COLOR,
         )
         step_name = self._loading.current_step_name
-        message = texts.PRESS_TO_CONTINUE if step_name is None else step_name
+        message = (
+            self._translator.text(TextId.PRESS_TO_CONTINUE) if step_name is None else step_name
+        )
         draw_centered_text(
             screen, message, layout.MESSAGE_Y, layout.SCREEN_WIDTH, layout.TEXT_COLOR
         )

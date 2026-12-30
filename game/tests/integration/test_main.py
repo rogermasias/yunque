@@ -12,28 +12,32 @@ import sys
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 import pytest
 import pyxel
 from recording_screen import RecordingScreen
 
+import yunque.main
 from yunque.application.choose_loading_creature import ChooseLoadingCreature
 from yunque.infrastructure.builtin_creatures import ANVIL
 from yunque.infrastructure.in_memory_creature_catalog import InMemoryCreatureCatalog
 from yunque.infrastructure.monotonic_clock import MonotonicClock
 from yunque.infrastructure.seeded_random import SeededRandom
-from yunque.main import main
+from yunque.main import FONT_PATH, main
 from yunque.presentation.app import App
 from yunque.presentation.scenes.coming_soon_scene import ComingSoonScene
 from yunque.presentation.scenes.error_scene import ErrorScene
 from yunque.presentation.scenes.loading_scene import LoadingScene
 from yunque.presentation.shared.input import InputState
 from yunque.presentation.shared.scene import Scene
+from yunque.presentation.shared.screen import PyxelScreen
 
 MARKER = "secret-marker-7f3a"
 TIMEOUT_SECONDS = 60
 ERROR_MESSAGE = "Ha ocurrido un error. Pulsa Esc para salir."
+ENGLISH_ERROR_MESSAGE = "Something went wrong. Press Esc to quit."
 
 
 @dataclass
@@ -44,6 +48,7 @@ class FakePyxel:
     init_calls: list[tuple[tuple[Any, ...], dict[str, Any]]] = field(default_factory=list)
     run_calls: int = 0
     first_scenes: list[Scene] = field(default_factory=list)
+    error_scenes: list[object] = field(default_factory=list)
 
 
 @pytest.fixture
@@ -62,6 +67,8 @@ def fake_pyxel(monkeypatch: pytest.MonkeyPatch) -> FakePyxel:
 
     def app_init(app: App, first_scene: Scene, *args: Any, **kwargs: Any) -> None:
         fake.first_scenes.append(first_scene)
+        # ``error_scene`` is the fourth argument of ``App``, after the screen and the input.
+        fake.error_scenes.append(kwargs.get("error_scene", args[2] if len(args) > 2 else None))
         real_app_init(app, first_scene, *args, **kwargs)
 
     monkeypatch.setattr(pyxel, "init", init)
@@ -137,6 +144,9 @@ def test_the_loading_screen_is_wired_with_the_anvil_and_the_next_scene(
     assert [call[3] for call in screen.calls if call[0] == "sprite"] == [ANVIL.sprite]
     assert "Realmsmith" in drawn_texts(screen)
     assert isinstance(following, ComingSoonScene)
+    coming_soon = RecordingScreen()
+    following.draw(coming_soon)
+    assert drawn_texts(coming_soon) == ["Próximamente"]
 
 
 @pytest.mark.parametrize(
@@ -163,6 +173,7 @@ def test_a_failure_preparing_the_first_scene_shows_the_generic_error(
     screen = RecordingScreen()
     scene.draw(screen)
     assert drawn_texts(screen) == [ERROR_MESSAGE]
+    assert fake_pyxel.error_scenes == [scene], "not the error scene given to the app"
     [record] = [record for record in caplog.records if record.levelno >= logging.ERROR]
     assert record.exc_info
     assert str(record.exc_info[1]) == MARKER
@@ -344,9 +355,9 @@ MonotonicClock.now = lambda self: tick / 32
 real_text, real_blt, real_run = pyxel.text, pyxel.blt, pyxel.run
 
 
-def text(x, y, content, color):
+def text(x, y, content, color, *font):
     texts.append(content)
-    real_text(x, y, content, color)
+    real_text(x, y, content, color, *font)
 
 
 def blt(x, y, image, u, v, width, height, colkey):
@@ -413,7 +424,7 @@ def test_the_whole_game_loads_and_goes_on_when_enter_is_pressed() -> None:
     loading, ready, following = frames[:64], frames[64:74], frames[74:]
     assert all(frame["texts"] == ["Realmsmith", "Cargando criaturas"] for frame in loading)
     assert all(frame["texts"] == ["Realmsmith", "Pulsa Intro para continuar"] for frame in ready)
-    assert all(frame == {"texts": ["Muy pronto"], "sprites": []} for frame in following)
+    assert all(frame == {"texts": ["Próximamente"], "sprites": []} for frame in following)
     positions = [frame["sprites"][0][0] for frame in frames[:74]]
     assert positions == list(range(24, 98))
     assert "Loading screen creature: " in log
@@ -437,4 +448,138 @@ InMemoryCreatureCatalog.load = fail
 
     assert len(frames) == 90
     assert all(frame == {"texts": [ERROR_MESSAGE], "sprites": []} for frame in frames)
+    assert log.count(f"RuntimeError: {MARKER}") == 1
+
+
+def test_main_gives_the_screen_the_font_of_the_game(
+    fake_pyxel: FakePyxel, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """textos-multiidioma R5.1: the composition root builds the screen with the game font."""
+    paths: list[object] = []
+    real_init = PyxelScreen.__init__
+
+    def init(screen: PyxelScreen, font_path: Any = None) -> None:
+        paths.append(font_path)
+        real_init(screen, font_path)
+
+    monkeypatch.setattr(PyxelScreen, "__init__", init)
+
+    run_main()
+
+    assert paths == [FONT_PATH]
+
+
+def test_the_real_game_writes_every_text_with_the_game_font() -> None:
+    """textos-multiidioma R5.1: what the player reads is painted with the loaded font."""
+    frames, log = play_headless(
+        """
+import sys
+
+recording_text = pyxel.text
+
+
+def checking_text(x, y, content, color, *font):
+    kind = "GAME-FONT" if font and font[0] is not None else "BUILT-IN-FONT"
+    print(kind, file=sys.stderr)
+    recording_text(x, y, content, color, *font)
+
+
+pyxel.text = checking_text
+"""
+    )
+
+    assert len(frames) == 90
+    assert "GAME-FONT" in log
+    assert "BUILT-IN-FONT" not in log
+
+
+def test_the_real_game_goes_on_when_the_font_cannot_be_loaded() -> None:
+    """textos-multiidioma R5.2: without the font, the game plays on and logs a warning."""
+    frames, log = play_headless(
+        """
+from pathlib import Path
+
+import yunque.main
+
+yunque.main.FONT_PATH = Path("absent-game-font.ttf").resolve()
+"""
+    )
+
+    assert len(frames) == 90
+    assert frames[0]["texts"] == ["Realmsmith", "Cargando criaturas"]
+    assert "WARNING" in log
+    assert "absent-game-font.ttf" in log
+    assert str(Path.cwd()) not in log
+    assert "Traceback" not in log
+
+
+def test_the_language_of_the_start_is_spanish() -> None:
+    """textos-multiidioma R1.3: the active language fixed at the start is es-ES."""
+    assert yunque.main.LANGUAGE == "es-ES"
+
+
+@pytest.mark.parametrize("code", ["es-ES", "en-US"])
+def test_the_window_has_the_same_title_in_every_language(
+    code: str, fake_pyxel: FakePyxel, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """textos-multiidioma R1.4: the name of the game is not translated."""
+    monkeypatch.setattr(yunque.main, "LANGUAGE", code)
+
+    run_main()
+
+    [(_, kwargs)] = fake_pyxel.init_calls
+    assert kwargs["title"] == "Realmsmith"
+
+
+def test_a_failure_preparing_the_first_scene_is_shown_in_the_active_language(
+    fake_pyxel: FakePyxel, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """textos-multiidioma R1.2: also the error screen of the start is translated."""
+
+    def fail(*args: object, **kwargs: object) -> None:
+        raise RuntimeError(MARKER)
+
+    monkeypatch.setattr(yunque.main, "LANGUAGE", "en-US")
+    monkeypatch.setattr(InMemoryCreatureCatalog, "__init__", fail)
+
+    run_main()
+
+    [scene] = fake_pyxel.first_scenes
+    screen = RecordingScreen()
+    scene.draw(screen)
+    assert drawn_texts(screen) == [ENGLISH_ERROR_MESSAGE]
+    assert fake_pyxel.error_scenes == [scene]
+
+
+def test_the_real_game_shows_every_screen_in_the_language_of_the_start() -> None:
+    """textos-multiidioma R1.2: loading and coming soon screens follow ``LANGUAGE`` (R1.3)."""
+    frames, log = play_headless('import yunque.main\n\nyunque.main.LANGUAGE = "en-US"')
+
+    assert len(frames) == 90
+    loading, ready, following = frames[:64], frames[64:74], frames[74:]
+    assert all(frame["texts"] == ["Realmsmith", "Loading creatures"] for frame in loading)
+    assert all(frame["texts"] == ["Realmsmith", "Press Enter to continue"] for frame in ready)
+    assert all(frame == {"texts": ["Coming soon"], "sprites": []} for frame in following)
+    assert "Traceback" not in log
+
+
+def test_the_real_game_shows_the_error_in_the_language_of_the_start() -> None:
+    """textos-multiidioma R1.2: an error while playing is told in the active language."""
+    frames, log = play_headless(
+        f"""
+import yunque.main
+from yunque.infrastructure.in_memory_creature_catalog import InMemoryCreatureCatalog
+
+
+def fail(*args, **kwargs):
+    raise RuntimeError("{MARKER}")
+
+
+yunque.main.LANGUAGE = "en-US"
+InMemoryCreatureCatalog.load = fail
+"""
+    )
+
+    assert len(frames) == 90
+    assert all(frame == {"texts": [ENGLISH_ERROR_MESSAGE], "sprites": []} for frame in frames)
     assert log.count(f"RuntimeError: {MARKER}") == 1

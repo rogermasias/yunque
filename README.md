@@ -77,7 +77,8 @@ También se podrá instalar sin uv, solo con `venv` y `pip`: ver [docs/entorno/s
 
 - **El código** tiene la licencia [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). Puedes usarlo, estudiarlo, modificarlo y compartirlo. Si distribuyes una versión modificada, o la ofreces como servicio en red, tienes que publicar su código con la misma licencia.
 - **Los recursos del juego** (sprites, mapas, sonido y música) **y el nombre "Realmsmith"** no están incluidos en esa licencia: todos los derechos reservados.
-- Los recursos de terceros que se usen se citarán con su autor y su licencia.
+- Los recursos de terceros se citan con su autor y su licencia:
+  - La fuente [PixelMplus10](https://github.com/itouhiro/PixelMplus), de itouhiro y el M+ FONTS PROJECT, con la [M+ FONT LICENSE](game/src/yunque/assets/fonts/LICENSE.txt).
 
 ## Autor
 

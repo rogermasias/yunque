@@ -7,8 +7,8 @@ SCREEN_HEIGHT: Final = 192
 FPS: Final = 30
 
 TITLE_Y: Final = 24
-CENTER_Y: Final = 93
-"""Line of the text centered vertically (the font is 6 pixels high)."""
+CENTER_Y: Final = 90
+"""Line of the text centered vertically, with the font of the game."""
 
 # Edges of the walking area.
 WALK_LEFT: Final = 24
