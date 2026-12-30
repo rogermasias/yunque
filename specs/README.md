@@ -11,6 +11,7 @@ Cada spec tiene su propia carpeta: `specs/NNN-<funcionalidad>/`.
 - `fichas/tarea-NN.md`: la ficha de cada tarea, que escribe el especificador antes de implementarla en bucle (decisión 0024).
 
 Reglas:
+- Cada spec hace una sola cosa, que se cuenta en una frase (decisión 0036).
 - La spec se crea con `/spec`, en modo plan, y se implementa con `/implementar`.
 - La spec aprobada se sube a `main`. Su implementación va en su propia rama, `spec/NNN-<funcionalidad>`, y solo llega a `main` cuando el autor dice "integra" (decisión 0030). Solo hay una spec en curso a la vez.
 - El número sigue el orden de creación y no se reutiliza.
@@ -31,6 +32,7 @@ Reglas:
 
 | Nº | Spec | Fase | Estado | Usuario | Resumen |
 |---|---|---|---|---|---|
-| 001 | [pantalla-de-carga](001-pantalla-de-carga/requirements.md) | Fase 0 | Implementada | `rogermasias` | Primera parte del esqueleto andante (tarea 10; decisión 0033): al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo validado, que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. Cambiada el 2026-12-29 por la decisión 0035 (dibujos píxel a píxel como datos, con el catálogo en memoria y, más adelante, en SQLite): `requirements.md`, `design.md` y `tasks.md`, aprobados con el cambio el 2026-12-29. Implementada el 2026-12-29 en la rama `spec/001-pantalla-de-carga`, pendiente de la prueba manual del autor y de integrar en `main` |
+| 001 | [pantalla-de-carga](001-pantalla-de-carga/requirements.md) | Fase 0 | Implementada | `rogermasias` | Primera parte del esqueleto andante (tarea 10; decisión 0033): al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo validado, que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. Cambiada el 2026-12-29 por la decisión 0035 (dibujos píxel a píxel como datos, con el catálogo en memoria y, más adelante, en SQLite): `requirements.md`, `design.md` y `tasks.md`, aprobados con el cambio el 2026-12-29. Implementada el 2026-12-29, probada a mano por el autor e integrada en `main` el 2026-12-30 |
+| 002 | [textos-multiidioma](002-textos-multiidioma/requirements.md) | Fase 0 | Borrador | `rogermasias` | El juego muestra sus textos en el idioma configurado: cada traducción tiene idioma, identificador y texto. Empieza con `es-ES` y `en`, con el idioma fijo en el arranque. `requirements.md`, pendiente de aprobar |
 
-La segunda parte del esqueleto andante, `002-movimiento-en-cuadricula`, se escribirá cuando la 001 esté integrada (decisión 0033).
+La segunda parte del esqueleto andante, `003-movimiento-en-cuadricula`, se escribirá después de la 002 (decisiones 0033 y 0036).

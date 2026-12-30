@@ -14,7 +14,8 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 8 | `CLAUDE.md` | Hecho (2026-12-17) | `rogermasias` |
 | 9 | Skills y agentes del proyecto | En curso | `rogermasias` |
 | 10 | Esqueleto andante con Pyxel: pantalla de carga y movimiento por la cuadrícula | En curso | `rogermasias` |
-| Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | En curso | `rogermasias` |
+| Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | Hecho (2026-12-30) | `rogermasias` |
+| Spec 002 | [`textos-multiidioma`](../../specs/002-textos-multiidioma/requirements.md) | En curso | `rogermasias` |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
 ## Detalle
@@ -85,6 +86,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0033 (el esqueleto andante es la pantalla de carga con una criatura y el movimiento por la cuadrícula, en dos specs), que sustituye en parte a la 0008, aceptada el 2026-12-28.
 - [x] Decisión 0034 (riesgos aceptados de la pantalla de carga: ficheros del juego modificables y recursos junto al código), aceptada el 2026-12-29 al aprobar el `design.md` de la spec 001.
 - [x] Decisión 0035 (dibujos de las criaturas como datos, en memoria y después en SQLite), aceptada por `rogermasias` el 2026-12-29.
+- [x] Decisión 0036 (specs pequeñas, y la cuadrícula pasa a ser la spec 003), aceptada por `rogermasias` el 2026-12-30.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -93,6 +95,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Entrada de la sesión 3 en `docs/bitacora-ia/` (2026-12-23).
 - [x] Entradas de las sesiones 4 (2026-12-24) y 5 (2026-12-28) en `docs/bitacora-ia/`.
 - [x] Entrada de la sesión 6 (2026-12-29) en `docs/bitacora-ia/`.
+- [x] Entrada de la sesión 7 (2026-12-30) en `docs/bitacora-ia/`.
 
 ### 8. `CLAUDE.md` — Hecho
 - [x] Proyecto, stack y mapa de carpetas.
@@ -135,15 +138,21 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 
 ### 10. Esqueleto andante — En curso
 Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustituye en parte a la 0008):
-- [ ] Spec `specs/001-pantalla-de-carga/`: al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo en memoria (decisión 0035), que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
+- [x] Spec `specs/001-pantalla-de-carga/`: al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo en memoria (decisión 0035), que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
   - [x] `requirements.md` (aprobado por `rogermasias` el 2026-12-28), `design.md` (con los riesgos aceptados de la decisión 0034) y `tasks.md` (15 tareas de implementación), aprobados por `rogermasias` el 2026-12-29.
   - [x] Cambio de la decisión 0035 (dibujos como datos y catálogo en memoria): spec actualizada y aprobada por `rogermasias` el 2026-12-29.
   - [x] El autor sube la spec a `main` (`f536548`).
-  - [ ] Las criaturas provisionales, dibujadas por Claude como datos (decisión 0035).
+  - [x] Las criaturas provisionales, dibujadas por Claude como datos (decisión 0035).
   - [x] Implementarla en la rama `spec/001-pantalla-de-carga` (2026-12-29).
-  - [ ] Integrarla en `main`, cuando el autor la pruebe y diga "integra". Después de las tareas 4 y 5, con el panel de evaluación (decisiones 0030 y 0031). Ha sido la primera prueba real del bucle.
-- [ ] Spec `specs/002-movimiento-en-cuadricula/`, cuando la 001 esté integrada: después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/002-movimiento-en-cuadricula`.
+  - [x] Integrada en `main` (`98503e3`, 2026-12-30), después de que el autor la probara y dijera "integra". Después de las tareas 4 y 5, con el panel de evaluación (decisiones 0030 y 0031). Ha sido la primera prueba real del bucle.
+- [ ] Spec `specs/003-movimiento-en-cuadricula/`, después de la 002 (decisión 0036): después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/003-movimiento-en-cuadricula`.
 - [ ] En las dos, lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`. La lógica se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
+
+### Spec 002 `textos-multiidioma` — En curso
+Pedida por `rogermasias` el 2026-12-30, con la decisión 0036. El juego muestra sus textos en el idioma configurado.
+- [ ] `requirements.md` (en borrador, pendiente de aprobar), `design.md` y `tasks.md`.
+- [ ] El autor sube la spec a `main`.
+- [ ] Implementarla en la rama `spec/002-textos-multiidioma` e integrarla cuando el autor diga "integra".
 
 ### 11. Cierre de la Fase 0 — Pendiente
 - [ ] Cumplir todos los criterios de salida del [README](README.md#criterios-de-salida).

@@ -76,6 +76,7 @@ Cuando el autor apruebe un fichero, cambia su estado a `Aprobado` y rellena **Ap
 ## Spec-anchored: mantener la spec viva
 
 - Si un cambio altera el comportamiento, **primero se actualiza la spec** y después el código.
+- **Una sola capacidad por spec (decisión 0036):** tiene que poder contarse en una frase, probarse a mano e integrarse por sí sola. Si no, propón al autor dividirla antes de escribir `requirements.md`. Lo que no sea imprescindible va a "Fuera de alcance".
 - Ajusta el tamaño de la spec al de la funcionalidad: un cambio pequeño puede ser una línea más en el `tasks.md` de una spec que ya existe. Así se evita el exceso de documentación, que es el riesgo que señala el máster.
 - Los tests y los commits citan los criterios así: `<funcionalidad> R<n>.<m>` (requisito n, criterio m).
 - No entres en el diseño del juego mientras su fase no esté abierta.

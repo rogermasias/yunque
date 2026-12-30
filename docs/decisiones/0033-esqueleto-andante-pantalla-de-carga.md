@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Sustituida en parte por 0035 |
+| **Estado** | Sustituida en parte por 0035 y 0036 |
 | **Fecha** | 2026-12-28 |
 | **Tipo** | Alcance |
 | **Fase** | Fase 0 – Cimientos (tarea 10) |

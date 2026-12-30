@@ -17,6 +17,7 @@ Este fichero tiene las **reglas estables** y se carga siempre, también después
 - **Sin visto bueno explícito del autor, no se hace:** código de producto, `git init`, instalaciones, acciones fuera de esta carpeta ni commits (ver "Confirmar antes de"). La única excepción son los commits del bucle de `/implementar`, solo en la rama de la spec; a `main` solo se integra cuando el autor dice "integra" (decisión 0030).
 - El **diseño del juego** (historia, combate, personajes, qué contiene un mundo…) **no se toca** hasta que el autor abra su fase (decisión 0008). Si surge una idea, se anota y se sigue.
 - **Ideas para fases futuras:** se registran como decisión, con sus controles de seguridad, pero **no se implementan** ni cambian el alcance de la fase actual.
+- **Specs pequeñas** (decisión 0036): cada spec hace una sola cosa, que se cuenta en una frase, se prueba a mano y se integra por sí sola. Si la petición trae varias, propón dividirla antes de escribir.
 - **Ante una petición ambigua, pregunta primero**, con opciones y una recomendación. No supongas.
 - No uses comandos ni herramientas que aún no existan. `CONTINUIDAD.md` indica qué está creado e instalado.
 - Alinéate con **cómo lo enseña el máster** (SDD estilo Kiro, numeración OWASP del curso…) antes de proponer un formato propio. Es una referencia de trabajo, **no una justificación**: desde el 2026-12-24, ningún registro (decisiones, `DECISIONES.md`, bitácora, plan, tareas, specs ni `CONTINUIDAD.md`) cita el máster como motivo ni enlaza su material. Cada decisión se justifica por sí misma. Lo escrito antes no se toca. Las rutas al material están en la memoria del asistente.
@@ -64,7 +65,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `CONTINUIDAD.md` | **Estado y punto de continuidad entre sesiones** (lo carga el hook; se actualiza por bloques y con `/cierre`) | Existe |
 | `DECISIONES.md` | **Resumen de todas las decisiones** (qué y por qué) | Existe |
 | `plan/` | Qué y cuándo: fases y tareas | Existe |
-| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, implementada en su rama (decisión 0033) |
+| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, integrada en `main` (decisión 0033); la 002, `textos-multiidioma`, en borrador |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
 | `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv (`sin-uv.md`, decisión 0027), y el repositorio de GitHub, la identidad de los commits y las ramas de las specs (`git-y-github.md`, decisiones 0029 y 0030) | Existe |
