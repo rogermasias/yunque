@@ -31,13 +31,14 @@ max-complexity = 10
 [tool.mypy]
 python_version = "3.12"
 strict = true
-mypy_path = ["core/src", "game/src"]
+mypy_path = ["core/src", "game/src", "game/tests/support"]
 explicit_package_bases = true
 files = ["core/src", "core/tests", "game/src", "game/tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["core/tests", "game/tests"]
 addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+pythonpath = ["game/tests/support"]
 xfail_strict = true
 
 [tool.coverage.run]
@@ -62,10 +63,29 @@ layers = [
 containers = ["yunque"]
 
 [[tool.importlinter.contracts]]
-name = "core no depende del cliente, del servidor ni de librerias externas (decision 0026)"
+# The full "standard library only" rule is checked by core/tests/test_dependencies.py.
+name = "core no importa el cliente ni pyxel (decision 0026)"
 type = "forbidden"
 source_modules = ["yunque_core"]
 forbidden_modules = ["yunque", "pyxel"]
+
+[[tool.importlinter.contracts]]
+name = "core.shared no importa el resto de core (decision 0032)"
+type = "forbidden"
+source_modules = ["yunque_core.shared"]
+forbidden_modules = ["yunque_core.*"]
+
+[[tool.importlinter.contracts]]
+name = "application.shared no importa el resto de application (decision 0032)"
+type = "forbidden"
+source_modules = ["yunque.application.shared"]
+forbidden_modules = ["yunque.application.*"]
+
+[[tool.importlinter.contracts]]
+name = "presentation.shared no importa el resto de presentation (decision 0032)"
+type = "forbidden"
+source_modules = ["yunque.presentation.shared"]
+forbidden_modules = ["yunque.presentation.*"]
 
 [[tool.importlinter.contracts]]
 name = "pyxel solo en presentation y main (CLAUDE.md)"

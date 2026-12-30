@@ -1,4 +1,4 @@
-# Sesión 2026-12-29 — Diseño y tareas de la pantalla de carga
+# Sesión 2026-12-29 — Diseño, tareas e implementación de la pantalla de carga
 
 **Fase:** Fase 0 – Cimientos · **Tareas / specs:** tarea 10 (esqueleto andante), spec `001-pantalla-de-carga`, y tarea 7 (decisiones y bitácora) · **Usuarios:** `rogermasias`
 
@@ -11,6 +11,29 @@ Terminar la spec `001-pantalla-de-carga`: aprobar el `design.md` que se escribi�
 - **Bloque 1**, pedido por `rogermasias`: seguir con la aprobación de `design.md`. La sesión 5 había pasado de la medianoche, y el autor eligió abrir una sesión nueva, con su entrada en la bitácora.
 
 ## Qué hizo la IA
+
+### Bloque 6: panel final de la spec
+
+Pedido por `rogermasias` (terminar la spec en bucle). Los tres evaluadores revisaron la rama entera contra `main`. Arquitectura, tres menores; seguridad, sin hallazgos; el funcional, probando además 23 mutaciones (todas detectadas por los tests), encontró **F1**: `Creature` no comprobaba los tipos. Era un menor de la tarea 1 que se había dejado al parser del catálogo, y la decisión 0035 eliminó ese parser: **un pendiente delegado en otra tarea se quedó sin dueño al cambiar la spec**. El verificador lo confirmó, el tester escribió el test de regresión (10 casos en rojo), el generador lo corrigió y la revisión de la corrección salió limpia. Una vuelta.
+
+### Bloque 5: resto del bucle (tareas 2 a 18)
+
+| Tareas | Qué | Hallazgos | Vueltas |
+|---|---|---|---|
+| 2 | `choose` en `core/shared/` | Menores | 0 |
+| 3 a 13 | `application`, `infrastructure` y `presentation` | Tarea 3: un hueco en los tests (importante, confirmado con mutaciones). Tarea 7: un `ValueError` con una ruta con carácter nulo, encontrado por el tester. Tarea 13: fallo persistente de lectura del teclado (confirmado, fuera de spec y menor; el autor decidió dejarlo y anotarlo) | 1 en la tarea 3 y 1 en la 7 |
+| 14 a 17 | Dibujo como datos, pintado, catálogo en memoria con el yunque y `main.py` | Ninguno | 0 |
+| 18 | Trazabilidad: los 28 criterios tienen test | Citas desfasadas, actualizadas | 0 |
+
+Cada tarea de código empezó con sus tests en rojo (`NotImplementedError`) y acabó con un commit en la rama; el detalle está en las fichas. El cambio de la decisión 0035 retiró el código y 395 tests del catálogo en fichero, incluido lo hecho en las tareas 6 a 8. Termina con 516 tests y cobertura del 100 %.
+
+### Bloque 4: los dibujos de las criaturas pasan a ser datos
+
+Pedido por `rogermasias`. Después de las tareas 1 a 13 en bucle, y con la 14 a medias, el autor paró el trabajo y preguntó si cada criatura podría tener su propio dibujo, guardado píxel a píxel, para poder crear otras dinámicamente. La IA dio su opinión y recomendó decidirlo antes de seguir, porque cambiaba el formato del catálogo. El autor eligió cambiarlo ya, con la decisión y la spec por delante del código. Se registró la [0035](../decisiones/0035-dibujos-de-criaturas-como-datos.md) y se cambiaron `requirements.md`, `design.md` y `tasks.md`, pendientes de aprobación. La IA había propuesto un fichero por criatura y lo anotó como aceptado sin que el autor lo confirmara. El autor no quiso ficheros sueltos: eligió guardar en base de datos como destino y, de momento, el catálogo en memoria. Se corrigió la 0035, que aún no estaba en ningún commit. El autor aprobó la spec cambiada y el borrado de lo que dejó a medias la antigua tarea 14.
+
+### Bloque 3: primera tarea en bucle
+
+Pedido por `rogermasias`. Se abrió la rama `spec/001-pantalla-de-carga` y se implementó la tarea 1 (`Creature`): interfaz, 37 tests en rojo, código mínimo, verificación del tester (19 casos más) y panel de tres evaluadores, sin hallazgos bloqueantes ni importantes y sin vueltas de corrección. Actuaron 7 llamadas a subagentes y no hizo falta el verificador. Quedan dos menores (nombres invisibles que se aceptan; los tipos del JSON, para la tarea 8) y un punto débil del contrato de import-linter de `core`, visto por el evaluador de arquitectura.
 
 ### Bloque 2: tareas 4 y 5
 
@@ -32,6 +55,7 @@ Pedido por `rogermasias`, que autorizó instalar uv y las dependencias. La IA in
 
 ## Decisiones tomadas
 
+- [0035 — Los dibujos de las criaturas son datos](../decisiones/0035-dibujos-de-criaturas-como-datos.md). Aceptada.
 - [0034 — Riesgos aceptados de la pantalla de carga: ficheros del juego modificables y recursos junto al código](../decisiones/0034-riesgos-aceptados-pantalla-de-carga.md). Aceptada.
 
 ## Correcciones del autor
@@ -55,6 +79,5 @@ Pedido por `rogermasias`, que autorizó instalar uv y las dependencias. La IA in
 
 ## Siguiente paso
 
-- El autor sube a `main` el workspace y las herramientas.
-- Empieza el bucle en la rama `spec/001-pantalla-de-carga`.
-- Después, las tareas 4 (uv y workspace) y 5 (herramientas de calidad) de la Fase 0, y la primera prueba real del bucle en la rama `spec/001-pantalla-de-carga`.
+- El autor prueba el juego en la rama (también que Esc lo cierra y que el yunque mira hacia donde camina) y, si le parece bien, dice "integra".
+- Después, la spec `002-movimiento-en-cuadricula`.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Aceptada |
+| **Estado** | Sustituida en parte por 0035 |
 | **Fecha** | 2026-12-29 |
 | **Tipo** | Seguridad |
 | **Fase** | Fase 0 – Cimientos (tarea 10, spec 001) |

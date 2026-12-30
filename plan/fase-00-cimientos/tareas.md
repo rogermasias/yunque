@@ -14,7 +14,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 8 | `CLAUDE.md` | Hecho (2026-12-17) | `rogermasias` |
 | 9 | Skills y agentes del proyecto | En curso | `rogermasias` |
 | 10 | Esqueleto andante con Pyxel: pantalla de carga y movimiento por la cuadrícula | En curso | `rogermasias` |
-| Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | Aprobada (2026-12-29) | `rogermasias` |
+| Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | En curso | `rogermasias` |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
 ## Detalle
@@ -84,6 +84,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0032 (código reutilizable en una carpeta `shared/` por capa), aceptada el 2026-12-28. Se aplica desde la tarea 10.
 - [x] Decisión 0033 (el esqueleto andante es la pantalla de carga con una criatura y el movimiento por la cuadrícula, en dos specs), que sustituye en parte a la 0008, aceptada el 2026-12-28.
 - [x] Decisión 0034 (riesgos aceptados de la pantalla de carga: ficheros del juego modificables y recursos junto al código), aceptada el 2026-12-29 al aprobar el `design.md` de la spec 001.
+- [x] Decisión 0035 (dibujos de las criaturas como datos, en memoria y después en SQLite), aceptada por `rogermasias` el 2026-12-29.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -128,17 +129,19 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
   - `evaluador` convertido en evaluador funcional, `tester` con el modo `REGRESIÓN` y `generador` que solo corrige hallazgos confirmados;
   - `implementar` reescrita (rama, panel, verificación, commits, panel final, unificador e integración), con la plantilla de la ficha;
   - `spec` (y su plantilla `tasks.md`), `coherencia`, `cierre`, `revision-arquitectura` y `revision-seguridad`, adaptadas.
-- [ ] Probar el bucle en la primera tarea con lógica (tarea 10), fuera del modo plan: que cada agente se lance con su modelo, que las instantáneas con `git write-tree` funcionen, que se respete la regla de no tocar los tests, que la rama, los commits y el push de `spec/*` funcionen y que el verificador filtre los falsos positivos. Medir cuántos agentes actúan por tarea (decisión 0031).
+- [x] (2026-12-29, spec 001; el verificador actuó tres veces y confirmó los tres hallazgos, así que aún no ha filtrado ningún falso positivo) Probar el bucle en la primera tarea con lógica (tarea 10), fuera del modo plan: que cada agente se lance con su modelo, que las instantáneas con `git write-tree` funcionen, que se respete la regla de no tocar los tests, que la rama, los commits y el push de `spec/*` funcionen y que el verificador filtre los falsos positivos. Medir cuántos agentes actúan por tarea (decisión 0031).
 - [ ] Permisos para los comandos de calidad en `.claude/settings.json` (cuando exista la tarea 5).
 - [x] Permisos de Git del bucle en `.claude/settings.json` (decisión 0030), confirmados por `rogermasias` el 2026-12-28: el merge, el push a `main`, el borrado de ramas y `git reset --hard` piden permiso siempre; el push forzado y `--no-verify` están prohibidos; y el push de las ramas `spec/*` no pregunta. Reglas para Bash y para PowerShell, probadas una a una (`docs/entorno/git-y-github.md`).
 
 ### 10. Esqueleto andante — En curso
 Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustituye en parte a la 0008):
-- [ ] Spec `specs/001-pantalla-de-carga/`: al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo JSON validado, que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
+- [ ] Spec `specs/001-pantalla-de-carga/`: al arrancar, el nombre del juego, una criatura en pixel art, elegida al azar de un catálogo en memoria (decisión 0035), que camina de lado a lado, y una barra de progreso; al terminar, el jugador continúa con una tecla. El título de la ventana es el nombre comercial, desde una sola constante de `presentation/` (decisión 0028).
   - [x] `requirements.md` (aprobado por `rogermasias` el 2026-12-28), `design.md` (con los riesgos aceptados de la decisión 0034) y `tasks.md` (15 tareas de implementación), aprobados por `rogermasias` el 2026-12-29.
+  - [x] Cambio de la decisión 0035 (dibujos como datos y catálogo en memoria): spec actualizada y aprobada por `rogermasias` el 2026-12-29.
   - [x] El autor sube la spec a `main` (`f536548`).
-  - [ ] La criatura por defecto, provisional, dibujada por Claude en los recursos de Pyxel.
-  - [ ] Implementarla en la rama `spec/001-pantalla-de-carga`, después de las tareas 4 y 5, con el panel de evaluación, e integrarla en `main` cuando el autor diga "integra" (decisiones 0030 y 0031). Es la primera prueba real del bucle.
+  - [ ] Las criaturas provisionales, dibujadas por Claude como datos (decisión 0035).
+  - [x] Implementarla en la rama `spec/001-pantalla-de-carga` (2026-12-29).
+  - [ ] Integrarla en `main`, cuando el autor la pruebe y diga "integra". Después de las tareas 4 y 5, con el panel de evaluación (decisiones 0030 y 0031). Ha sido la primera prueba real del bucle.
 - [ ] Spec `specs/002-movimiento-en-cuadricula/`, cuando la 001 esté integrada: después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/002-movimiento-en-cuadricula`.
 - [ ] En las dos, lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`. La lógica se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
 

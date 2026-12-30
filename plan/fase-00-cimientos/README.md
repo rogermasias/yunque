@@ -41,7 +41,8 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Paquetes | **Tres paquetes en el workspace**: `core/` (las reglas del juego, en Python puro y sin dependencias), `game/` (el cliente Pyxel) y `server/` (el backend). Los dos últimos dependen de `core/` y no se importan entre sí, así que el servidor valida con las mismas reglas sin instalar Pyxel (0026) |
 | Código reutilizable | **Una carpeta `shared/` por capa**: los componentes de UI con Pyxel en `presentation/shared/`, las utilidades de E/S en `infrastructure/shared/`, lo común de los casos de uso en `application/shared/` y lo común del dominio en `core/.../shared/`. Va allí lo genérico, que no importa nada del resto de su capa, y lo específico pasa allí con su segundo uso. Lo comprueba import-linter (0032) |
 | Esqueleto andante | **La pantalla de carga y, después, el movimiento por la cuadrícula**, en dos specs: `001-pantalla-de-carga` y `002-movimiento-en-cuadricula`. Una criatura en pixel art, solo imagen y nombre, elegida al azar de un catálogo validado; hoy, una provisional dibujada por Claude (0033) |
-| Riesgos aceptados | **De la spec 001**: el jugador puede modificar el catálogo y los dibujos de su copia (se validan, pero no se impide), y `assets/` se busca a partir del código fuente hasta que se aborde el empaquetado (0034) |
+| Dibujos de las criaturas | **Datos, no un recurso binario**: filas de texto, un carácter por píxel. El catálogo vive en memoria, definido en el código, y más adelante en SQLite (0035) |
+| Riesgos aceptados | **De la spec 001**: eran que el jugador modificara los ficheros de su copia y que `assets/` se buscara junto al código (0034). Sin ficheros de criaturas, dejan de aplicarse (0035) |
 | Specs | **Carpeta `specs/` en la raíz**, con una carpeta numerada por spec (y sus fichas) y un índice con el estado de cada una: hechas, en curso, aplazadas o descartadas (0025) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
@@ -156,7 +157,8 @@ Subagentes del bucle de `/implementar` (decisiones 0024, 0030 y 0031). Empiezan 
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0034 se tomaron en esta fase. Cuatro están sustituidas en parte:
+Las decisiones 0001 a 0035 se tomaron en esta fase. Seis están sustituidas en parte:
+- la 0033 y la 0034, por la 0035, que guarda los dibujos como datos y deja el catálogo en memoria;
 - la 0004, por la 0026, que lleva el dominio a `core/`;
 - la 0008, por la 0033, que convierte el esqueleto andante en la pantalla de carga y el movimiento por la cuadrícula;
 - la 0007, por la 0025, que cambia dónde viven las specs;
