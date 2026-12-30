@@ -131,12 +131,12 @@ def steps(log: list[str], *names: str) -> list[LoadingStep]:
 
 
 def title_call() -> Call:
-    x = centered_x(texts.GAME_NAME, layout.SCREEN_WIDTH)
+    x = centered_x(RecordingScreen().text_width(texts.GAME_NAME), layout.SCREEN_WIDTH)
     return ("text", x, layout.TITLE_Y, texts.GAME_NAME, layout.TEXT_COLOR)
 
 
 def message_call(message: str) -> Call:
-    x = centered_x(message, layout.SCREEN_WIDTH)
+    x = centered_x(RecordingScreen().text_width(message), layout.SCREEN_WIDTH)
     return ("text", x, layout.MESSAGE_Y, message, layout.TEXT_COLOR)
 
 

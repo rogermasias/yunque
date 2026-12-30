@@ -12,6 +12,7 @@ import sys
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -23,13 +24,14 @@ from yunque.infrastructure.builtin_creatures import ANVIL
 from yunque.infrastructure.in_memory_creature_catalog import InMemoryCreatureCatalog
 from yunque.infrastructure.monotonic_clock import MonotonicClock
 from yunque.infrastructure.seeded_random import SeededRandom
-from yunque.main import main
+from yunque.main import FONT_PATH, main
 from yunque.presentation.app import App
 from yunque.presentation.scenes.coming_soon_scene import ComingSoonScene
 from yunque.presentation.scenes.error_scene import ErrorScene
 from yunque.presentation.scenes.loading_scene import LoadingScene
 from yunque.presentation.shared.input import InputState
 from yunque.presentation.shared.scene import Scene
+from yunque.presentation.shared.screen import PyxelScreen
 
 MARKER = "secret-marker-7f3a"
 TIMEOUT_SECONDS = 60
@@ -344,9 +346,9 @@ MonotonicClock.now = lambda self: tick / 32
 real_text, real_blt, real_run = pyxel.text, pyxel.blt, pyxel.run
 
 
-def text(x, y, content, color):
+def text(x, y, content, color, *font):
     texts.append(content)
-    real_text(x, y, content, color)
+    real_text(x, y, content, color, *font)
 
 
 def blt(x, y, image, u, v, width, height, colkey):
@@ -438,3 +440,65 @@ InMemoryCreatureCatalog.load = fail
     assert len(frames) == 90
     assert all(frame == {"texts": [ERROR_MESSAGE], "sprites": []} for frame in frames)
     assert log.count(f"RuntimeError: {MARKER}") == 1
+
+
+def test_main_gives_the_screen_the_font_of_the_game(
+    fake_pyxel: FakePyxel, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """textos-multiidioma R5.1: the composition root builds the screen with the game font."""
+    paths: list[object] = []
+    real_init = PyxelScreen.__init__
+
+    def init(screen: PyxelScreen, font_path: Any = None) -> None:
+        paths.append(font_path)
+        real_init(screen, font_path)
+
+    monkeypatch.setattr(PyxelScreen, "__init__", init)
+
+    run_main()
+
+    assert paths == [FONT_PATH]
+
+
+def test_the_real_game_writes_every_text_with_the_game_font() -> None:
+    """textos-multiidioma R5.1: what the player reads is painted with the loaded font."""
+    frames, log = play_headless(
+        """
+import sys
+
+recording_text = pyxel.text
+
+
+def checking_text(x, y, content, color, *font):
+    kind = "GAME-FONT" if font and font[0] is not None else "BUILT-IN-FONT"
+    print(kind, file=sys.stderr)
+    recording_text(x, y, content, color, *font)
+
+
+pyxel.text = checking_text
+"""
+    )
+
+    assert len(frames) == 90
+    assert "GAME-FONT" in log
+    assert "BUILT-IN-FONT" not in log
+
+
+def test_the_real_game_goes_on_when_the_font_cannot_be_loaded() -> None:
+    """textos-multiidioma R5.2: without the font, the game plays on and logs a warning."""
+    frames, log = play_headless(
+        """
+from pathlib import Path
+
+import yunque.main
+
+yunque.main.FONT_PATH = Path("absent-game-font.ttf").resolve()
+"""
+    )
+
+    assert len(frames) == 90
+    assert frames[0]["texts"] == ["Realmsmith", "Cargando criaturas"]
+    assert "WARNING" in log
+    assert "absent-game-font.ttf" in log
+    assert str(Path.cwd()) not in log
+    assert "Traceback" not in log

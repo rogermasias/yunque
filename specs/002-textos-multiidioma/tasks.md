@@ -33,13 +33,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 4. La fuente: `PixelMplus10-Regular.ttf` y su licencia en `yunque/assets/fonts/`, `*.ttf binary` en `.gitattributes`, `Screen.text_width`, `PyxelScreen` con la ruta y su reserva, el centrado sin `CHAR_WIDTH`, `CENTER_Y` a 90 y `main.py` pasando la ruta (cubre R2.2, R2.3, R5.1 a R5.3, R6.1 y R6.2) · ficha: `fichas/tarea-04.md` · panel: funcional, arquitectura y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 4. La fuente: `PixelMplus10-Regular.ttf` y su licencia en `yunque/assets/fonts/`, `*.ttf binary` en `.gitattributes`, `Screen.text_width`, `PyxelScreen` con la ruta y su reserva, el centrado sin `CHAR_WIDTH`, `CENTER_Y` a 90 y `main.py` pasando la ruta (cubre R2.2, R2.3, R5.1 a R5.3, R6.1 y R6.2) · ficha: `fichas/tarea-04.md` · panel: funcional, arquitectura y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-04.md](fichas/tarea-04.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
+  - [x] Commit en la rama
 - [ ] 5. Las escenas, `App` y `main.py` con el `Translator`: `LANGUAGE = "es-ES"`, la escena de error recibida y `texts.py` solo con `GAME_NAME` (cubre R1.2 a R1.4) · ficha: `fichas/tarea-05.md` · panel: funcional y arquitectura
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)

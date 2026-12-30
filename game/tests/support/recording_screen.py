@@ -12,9 +12,10 @@ class RecordingScreen:
     order of the signature.
     """
 
-    def __init__(self) -> None:
-        """Start with no recorded calls."""
+    def __init__(self, char_width: int = 5) -> None:
+        """Start with no recorded calls, with a font of ``char_width`` pixels per character."""
         self.calls: list[tuple[Any, ...]] = []
+        self.char_width = char_width
 
     def clear(self, color: int) -> None:
         """Record a ``clear`` call."""
@@ -23,6 +24,10 @@ class RecordingScreen:
     def text(self, x: int, y: int, text: str, color: int) -> None:
         """Record a ``text`` call."""
         self.calls.append(("text", x, y, text, color))
+
+    def text_width(self, text: str) -> int:
+        """Width of ``text`` with the fake font. It draws nothing, so it is not recorded."""
+        return len(text) * self.char_width
 
     def rect(self, x: int, y: int, width: int, height: int, color: int) -> None:
         """Record a ``rect`` call."""

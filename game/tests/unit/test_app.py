@@ -17,7 +17,7 @@ from yunque.presentation.scenes.loading_scene import LoadingScene
 from yunque.presentation.shared.input import InputState
 from yunque.presentation.shared.scene import Scene
 from yunque.presentation.shared.screen import Screen
-from yunque.presentation.shared.text_layout import CHAR_WIDTH, centered_x
+from yunque.presentation.shared.text_layout import centered_x
 from yunque_core.creature import Creature
 from yunque_core.pixel_sprite import PixelSprite
 
@@ -75,7 +75,7 @@ class BrokenScreen(RecordingScreen):
 
 def error_screen() -> list[Call]:
     message = texts.UNEXPECTED_ERROR
-    x = centered_x(message, layout.SCREEN_WIDTH)
+    x = centered_x(RecordingScreen().text_width(message), layout.SCREEN_WIDTH)
     return [
         ("clear", layout.BACKGROUND_COLOR),
         ("text", x, layout.CENTER_Y, message, layout.TEXT_COLOR),
@@ -336,10 +336,11 @@ def test_an_error_scene_given_as_first_scene_is_shown_and_logs_nothing(
 @pytest.mark.parametrize("message", [texts.COMING_SOON, texts.UNEXPECTED_ERROR])
 def test_the_messages_of_the_new_scenes_fit_in_the_window(message: str) -> None:
     """pantalla-de-carga R7.2: the whole message is visible, with plain characters."""
-    x = centered_x(message, layout.SCREEN_WIDTH)
+    width = len(message) * pyxel.FONT_WIDTH
+    x = centered_x(width, layout.SCREEN_WIDTH)
 
     assert x >= 0
-    assert x + len(message) * CHAR_WIDTH <= layout.SCREEN_WIDTH
+    assert x + width <= layout.SCREEN_WIDTH
     assert message.isascii()
 
 

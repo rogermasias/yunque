@@ -2,6 +2,8 @@
 
 import logging
 import sys
+from importlib import resources
+from pathlib import Path
 from typing import Final
 
 import pyxel
@@ -22,6 +24,11 @@ from yunque.presentation.shared.screen import PyxelScreen
 
 _logger: Final = logging.getLogger(__name__)
 
+# Fixed path inside the package: it never depends on data from the player.
+FONT_PATH: Final[Path] = Path(
+    str(resources.files("yunque") / "assets" / "fonts" / "PixelMplus10-Regular.ttf")
+)
+
 
 def main() -> None:
     """Open the window, wire the adapters and run the game."""
@@ -33,7 +40,7 @@ def main() -> None:
         fps=layout.FPS,
         quit_key=pyxel.KEY_ESCAPE,
     )
-    App(_first_scene(), PyxelScreen(), read_input).run()
+    App(_first_scene(), PyxelScreen(FONT_PATH), read_input).run()
 
 
 def _first_scene() -> Scene:

@@ -22,7 +22,7 @@ def drawn(scene: Scene) -> list[Call]:
 
 
 def centered_screen(message: str) -> list[Call]:
-    x = centered_x(message, layout.SCREEN_WIDTH)
+    x = centered_x(RecordingScreen().text_width(message), layout.SCREEN_WIDTH)
     return [
         ("clear", layout.BACKGROUND_COLOR),
         ("text", x, layout.CENTER_Y, message, layout.TEXT_COLOR),
