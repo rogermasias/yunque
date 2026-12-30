@@ -11,7 +11,7 @@
 
 La pantalla de carga es lo primero que ve el jugador al abrir Realmsmith. Mientras el juego carga, muestra el nombre del juego, una criatura en pixel art que camina de lado a lado y una barra con el progreso. Cuando termina, el jugador pulsa una tecla para continuar.
 
-Es la primera parte del esqueleto andante de la tarea 10 ([decisión 0033](../../docs/decisiones/0033-esqueleto-andante-pantalla-de-carga.md)): una funcionalidad pequeña que atraviesa todas las capas y todas las herramientas de calidad, y que se queda en el juego. La segunda parte, mover la criatura por una cuadrícula, será la spec `003-movimiento-en-cuadricula`.
+Es la primera parte del esqueleto andante de la tarea 10 ([decisión 0033](../../docs/decisiones/0033-esqueleto-andante-pantalla-de-carga.md)): una funcionalidad pequeña que atraviesa todas las capas y todas las herramientas de calidad, y que se queda en el juego. La segunda parte, mover la criatura por una cuadrícula, será la spec `004-movimiento-en-cuadricula`.
 
 La criatura es solo una imagen con un nombre. No tiene estadísticas ni comportamiento de juego, porque el diseño del juego tiene su propia fase ([decisión 0008](../../docs/decisiones/0008-diseno-del-juego-aplazado.md)). Hoy el catálogo tiene una sola criatura; cuando existan los monstruos del mundo, la pantalla podrá elegir uno al azar entre ellos sin cambiar el código.
 
@@ -29,7 +29,7 @@ Añade criaturas, hoy definiéndolas en el código, con su dibujo píxel a píxe
 
 - **Pantalla_De_Carga**: la escena que se muestra al arrancar, mientras dura la Carga y hasta que el Jugador continúa.
 - **Carga**: la ejecución, en orden, de los Pasos_De_Carga.
-- **Paso_De_Carga**: una unidad de trabajo de la Carga, con un nombre que ve el Jugador (por ejemplo, "Cargando criaturas"). En esta spec solo hay uno: cargar el Catálogo_De_Criaturas y elegir la Criatura_Elegida. La spec 003 añadirá el suyo.
+- **Paso_De_Carga**: una unidad de trabajo de la Carga, con un nombre que ve el Jugador (por ejemplo, "Cargando criaturas"). En esta spec solo hay uno: cargar el Catálogo_De_Criaturas y elegir la Criatura_Elegida. La spec 004 añadirá el suyo.
 - **Progreso**: el porcentaje de la Carga que muestra la Barra_De_Progreso, de 0 a 100.
 - **Duración_Mínima**: el tiempo mínimo que se muestra la Pantalla_De_Carga, aunque la Carga termine antes, para que se pueda ver: 2 segundos.
 - **Barra_De_Progreso**: el componente que dibuja el Progreso.
@@ -42,18 +42,18 @@ Añade criaturas, hoy definiéndolas en el código, con su dibujo píxel a píxe
 - **Semilla**: el valor inicial de la aleatoriedad. Con la misma Semilla y el mismo catálogo, la elección es la misma.
 - **Fotograma_De_Animación**: cada una de las imágenes de una Criatura que se alternan al caminar. Una Criatura tiene uno o dos.
 - **Zona_De_Paseo**: la franja horizontal de la pantalla por la que camina la Criatura_Elegida.
-- **Escena_Siguiente**: la escena a la que se pasa al continuar. En esta spec es una escena provisional, que avisa de que viene más y se cierra con Esc. La spec 003 la sustituye por la cuadrícula.
+- **Escena_Siguiente**: la escena a la que se pasa al continuar. En esta spec es una escena provisional, que avisa de que viene más y se cierra con Esc. La spec 004 la sustituye por la cuadrícula.
 
 ## Puntos de duda o ambigüedades
 
 ### 1. Qué hay después de la Pantalla_De_Carga en esta spec
 
-**Descripción:** la cuadrícula llega con la spec 003. Hasta entonces no hay Escena_Siguiente.
+**Descripción:** la cuadrícula llega con la spec 004. Hasta entonces no hay Escena_Siguiente.
 
 **Impacto:** el requisito 4 y la prueba manual del final.
 
 **Opciones a considerar:**
-- (propuesta) Una Escena_Siguiente provisional, con el texto "Próximamente" y Esc para salir. La spec 003 la sustituye por la cuadrícula.
+- (propuesta) Una Escena_Siguiente provisional, con el texto "Próximamente" y Esc para salir. La spec 004 la sustituye por la cuadrícula.
 - Cerrar el juego al continuar.
 
 ### 2. Teclas para continuar
@@ -258,14 +258,14 @@ En memoria, con las criaturas definidas en el código. Más adelante, SQLite, si
 ## Decisiones
 
 Tomadas por `rogermasias` el 2026-12-28 ([decisión 0033](../../docs/decisiones/0033-esqueleto-andante-pantalla-de-carga.md)):
-- El esqueleto andante de la tarea 10 se divide en dos specs: esta, `pantalla-de-carga`, y después `003-movimiento-en-cuadricula`, cuando esta esté integrada.
+- El esqueleto andante de la tarea 10 se divide en dos specs: esta, `pantalla-de-carga`, y después `004-movimiento-en-cuadricula`, cuando esta esté integrada.
 - La pantalla muestra la criatura caminando y una barra de progreso; al terminar, el Jugador continúa con una tecla.
 - La criatura es solo una imagen con un nombre (decisión 0008).
 - La elección al azar entra ya, con un catálogo de una sola criatura.
 - La Criatura_Por_Defecto la dibuja Claude: es provisional, en pixel art y con la paleta de Pyxel, y el autor la puede sustituir sin tocar el código.
 
 Puntos de duda, resueltos por `rogermasias` el 2026-12-28, que aceptó todas las propuestas:
-1. Después de la Pantalla_De_Carga, una Escena_Siguiente provisional, que avisa de que viene más y se cierra con Esc. La spec 003 la sustituye por la cuadrícula.
+1. Después de la Pantalla_De_Carga, una Escena_Siguiente provisional, que avisa de que viene más y se cierra con Esc. La spec 004 la sustituye por la cuadrícula.
 2. Se continúa con Intro o Espacio. El mando, más adelante.
 3. Duración_Mínima de 2 segundos.
 4. Textos en español, todos juntos en un solo módulo de `presentation/`.

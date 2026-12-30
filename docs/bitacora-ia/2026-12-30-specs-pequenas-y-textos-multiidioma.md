@@ -1,6 +1,6 @@
 # Sesión 2026-12-30 — Integración de la spec 001 y textos multiidioma
 
-**Fase:** Fase 0 – Cimientos · **Tareas / specs:** tarea 10 (spec `001-pantalla-de-carga`) y spec `002-textos-multiidioma` · **Usuarios:** `rogermasias`
+**Fase:** Fase 0 – Cimientos · **Tareas / specs:** tarea 10 (spec `001-pantalla-de-carga`) y specs `002-textos-multiidioma` y `003-inicio-de-sesion` · **Usuarios:** `rogermasias`
 
 ## Objetivo de la sesión
 
@@ -53,10 +53,20 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 - La IA lo abrió en los dos idiomas (en inglés, cambiando `LANGUAGE` y restaurándolo al cerrar), sin errores en el log. Al decir el autor "integra", hizo el merge (`073c0f8`, `--no-ff`) en local; en `main`, 695 tests y cobertura del 100 %.
 - Después, el autor hizo el commit de los registros y pidió subir `main`, que pasó la suite completa del pre-push, y borrar la rama en local y en GitHub.
 
+### Bloque 6: la spec 003, inicio de sesión
+
+- Pedido por `rogermasias`: una pantalla para entrar con correo y contraseña, comprobados en local y en memoria, con el modelo de usuario y la contraseña "fuertemente encriptada".
+- La IA explicó que una contraseña no se cifra, sino que se guarda su hash, y preguntó tres cosas. El autor eligió una cuenta de desarrollo desde variables de entorno, Argon2id y que entrar sea obligatorio.
+- Comprobó con Pyxel 3.0.8, sin ventana, que se puede leer el texto del teclado. Falta probar a mano `@` con AltGr y la `ñ`.
+- Escribió el `requirements.md`, con 5 puntos de duda. El autor aceptó las cinco propuestas y lo aprobó.
+- Contrastó con OWASP los parámetros de Argon2id, simuló la instalación de `argon2-cffi` sin instalar nada (arrastra tres paquetes más) y escribió el `design.md`, que el autor aprobó.
+- Escribió el `tasks.md`, con 8 tareas de código. El autor lo aprobó, y la spec quedó `Aprobada`.
+
 ## Decisiones tomadas
 
 - [0036 — Specs pequeñas: una sola capacidad por spec](../decisiones/0036-specs-pequenas.md). Aceptada.
 - [0037 — Fuente PixelMplus10 y recursos dentro del paquete](../decisiones/0037-fuente-y-recursos-en-el-paquete.md). Aceptada.
+- [0038 — Inicio de sesión local, con Argon2id y una cuenta de desarrollo](../decisiones/0038-inicio-de-sesion-local.md). Aceptada.
 
 ## Correcciones del autor
 
@@ -76,4 +86,4 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 
 ## Siguiente paso
 
-- Spec `003-movimiento-en-cuadricula`, con `/spec`.
+- El autor sube la spec 003 a `main` y empieza `/implementar 003`.

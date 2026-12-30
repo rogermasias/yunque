@@ -16,6 +16,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 10 | Esqueleto andante con Pyxel: pantalla de carga y movimiento por la cuadrícula | En curso | `rogermasias` |
 | Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | Hecho (2026-12-30) | `rogermasias` |
 | Spec 002 | [`textos-multiidioma`](../../specs/002-textos-multiidioma/requirements.md) | Hecho (2026-12-30) | `rogermasias` |
+| Spec 003 | [`inicio-de-sesion`](../../specs/003-inicio-de-sesion/requirements.md) | En curso (spec aprobada) | `rogermasias` |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
 ## Detalle
@@ -87,6 +88,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 - [x] Decisión 0034 (riesgos aceptados de la pantalla de carga: ficheros del juego modificables y recursos junto al código), aceptada el 2026-12-29 al aprobar el `design.md` de la spec 001.
 - [x] Decisión 0035 (dibujos de las criaturas como datos, en memoria y después en SQLite), aceptada por `rogermasias` el 2026-12-29.
 - [x] Decisión 0036 (specs pequeñas, y la cuadrícula pasa a ser la spec 003), aceptada por `rogermasias` el 2026-12-30.
+- [x] Decisión 0038 (inicio de sesión local con Argon2id y cuenta de desarrollo; la cuadrícula pasa a ser la spec 004), aceptada por `rogermasias` el 2026-12-30.
 - [x] `CONTINUIDAD.md`: punto de continuidad entre sesiones (decisión 0014).
 - [x] Revisar con el autor las decisiones en estado `Propuesta`: 0005, 0009 y 0011, aceptadas el 2026-12-17; 0016, aceptada el 2026-12-21.
 - [ ] `docs/arquitectura/README.md` con el diagrama de capas.
@@ -145,7 +147,7 @@ Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustitu
   - [x] Las criaturas provisionales, dibujadas por Claude como datos (decisión 0035).
   - [x] Implementarla en la rama `spec/001-pantalla-de-carga` (2026-12-29).
   - [x] Integrada en `main` (`98503e3`, 2026-12-30), después de que el autor la probara y dijera "integra". Después de las tareas 4 y 5, con el panel de evaluación (decisiones 0030 y 0031). Ha sido la primera prueba real del bucle.
-- [ ] Spec `specs/003-movimiento-en-cuadricula/`, después de la 002 (decisión 0036): después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/003-movimiento-en-cuadricula`.
+- [ ] Spec `specs/004-movimiento-en-cuadricula/`, después de la 003 (decisiones 0036 y 0038): después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/004-movimiento-en-cuadricula`.
 - [ ] En las dos, lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`. La lógica se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
 
 ### Spec 002 `textos-multiidioma` — Hecho (2026-12-30)
@@ -154,6 +156,13 @@ Pedida por `rogermasias` el 2026-12-30, con la decisión 0036. El juego muestra 
 - [x] El autor sube la spec a `main` (`c0a07cf`).
 - [x] Implementada en la rama `spec/002-textos-multiidioma` (2026-12-30): 5 tareas de código, trazabilidad de los 22 criterios y panel final sin hallazgos.
 - [x] Probada a mano por `rogermasias`, en español e inglés, e integrada en `main` (`073c0f8`, 2026-12-30).
+
+### Spec 003 `inicio-de-sesion` — En curso
+Pedida por `rogermasias` el 2026-12-30, con la decisión [0038](../../docs/decisiones/0038-inicio-de-sesion-local.md). El jugador entra en el juego con su correo y su contraseña, comprobados en local.
+- [x] `requirements.md`, `design.md` y `tasks.md` (8 tareas de código), aprobados por `rogermasias` el 2026-12-30.
+- [ ] El autor sube la spec a `main`.
+- [ ] Implementarla en la rama `spec/003-inicio-de-sesion`; `argon2-cffi` se instala con la confirmación del autor.
+- [ ] Prueba a mano del autor e integrarla cuando diga "integra".
 
 ### 11. Cierre de la Fase 0 — Pendiente
 - [ ] Cumplir todos los criterios de salida del [README](README.md#criterios-de-salida).

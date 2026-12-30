@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Aceptada |
+| **Estado** | Sustituida en parte por [0038](0038-inicio-de-sesion-local.md) |
 | **Fecha** | 2026-12-30 |
 | **Tipo** | Proceso |
 | **Fase** | Fase 0 – Cimientos |

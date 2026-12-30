@@ -65,7 +65,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `CONTINUIDAD.md` | **Estado y punto de continuidad entre sesiones** (lo carga el hook; se actualiza por bloques y con `/cierre`) | Existe |
 | `DECISIONES.md` | **Resumen de todas las decisiones** (qué y por qué) | Existe |
 | `plan/` | Qué y cuándo: fases y tareas | Existe |
-| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, integrada en `main` (decisión 0033); la 002, `textos-multiidioma`, en borrador |
+| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, integrada en `main` (decisión 0033); la 002, `textos-multiidioma`, también integrada; la 003, `inicio-de-sesion`, aprobada |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
 | `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv (`sin-uv.md`, decisión 0027), y el repositorio de GitHub, la identidad de los commits y las ramas de las specs (`git-y-github.md`, decisiones 0029 y 0030) | Existe |
@@ -80,7 +80,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 
 ## Stack
 
-Python 3.12 · Pyxel · uv (workspace, con plan de salida a `venv` + `pip`: decisión 0027) · pytest + pytest-cov · ruff · mypy strict · import-linter · bandit · pip-audit · pre-commit + detect-secrets · GitHub Actions.
+Python 3.12 · Pyxel · uv (workspace, con plan de salida a `venv` + `pip`: decisión 0027) · pytest + pytest-cov · ruff · mypy strict · import-linter · bandit · pip-audit · pre-commit + detect-secrets · GitHub Actions. Con la spec 003 se añade `argon2-cffi`, para proteger las contraseñas (decisión 0038).
 
 Más adelante:
 - FastAPI, con una API REST pública y versionada (decisión 0019) y su contrato OpenAPI, generado desde el código (decisión 0022). Seguridad con **OWASP API Security Top 10 2023**;
@@ -234,6 +234,7 @@ Reglas de codificación segura:
   - solo HTTPS y modo debug apagado;
   - `pip-audit` en verde antes de desplegar;
   - límite de gasto y alertas en el proveedor.
+- Contraseñas (decisión 0038): solo se guarda su hash, con Argon2id, una sal por cuenta y, como mínimo, los parámetros de OWASP. Ni la contraseña, ni el hash, ni el correo van a logs, errores o `repr`. El mismo mensaje y el mismo trabajo si falla el correo o la contraseña, y una espera después de varios fallos. Las de desarrollo, en `.env`, nunca en el código. Referencia: A04 y A07 de OWASP Top 10 2025.
 - La clave de IA del jugador (BYOK) solo se guarda en el almacén de credenciales del sistema operativo. Nunca va a ficheros, logs, prompts ni a nuestro servidor. Todo lo que genera la IA se valida contra el esquema y las reglas del dominio. Los tests y el CI no llaman a ninguna IA real (decisión 0016).
 - Referencias: OWASP Top 10 2025; con el backend, OWASP API Security Top 10 2023; con la generación con IA, **OWASP GenAI LLM Top 10 2026** (numeración del máster). Ver `/revision-seguridad`.
 

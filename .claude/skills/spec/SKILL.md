@@ -62,7 +62,7 @@ Cuando el autor apruebe un fichero, cambia su estado a `Aprobado` y rellena **Ap
   - si interviene el backend o la API, OWASP API Security Top 10 2023;
   - si interviene la generación con IA, OWASP GenAI LLM Top 10 2026, con la numeración del máster.
 
-  Antes de proponer controles, revisa las decisiones de seguridad que ya existen en `DECISIONES.md`, por ejemplo 0016 (BYOK), 0017 (bases de datos), 0019 (API REST, con su tabla de controles para API1 a API10) y 0022 (contrato OpenAPI).
+  Antes de proponer controles, revisa las decisiones de seguridad que ya existen en `DECISIONES.md`, por ejemplo 0016 (BYOK), 0017 (bases de datos), 0019 (API REST, con su tabla de controles para API1 a API10), 0022 (contrato OpenAPI) y 0038 (contraseñas e inicio de sesión local).
 - **Contrato de la API (decisión 0022)**: si la funcionalidad toca la API del servidor, rellena la sección "Contrato de la API (OpenAPI)" de la plantilla con el borrador: endpoints, esquemas, errores, ámbitos y límites. Antes de pedir la aprobación, revísalo en busca de riesgos de API1, API3, API4 y API5. Cuando exista el código, la fuente de verdad pasa a ser `server/openapi.json`.
 - Plan de tests (decisión 0020): a cada criterio `R<n>.<m>` le corresponde al menos un test, con su tipo según la pirámide: unitario (`domain`/`application`, con *fakes* de los puertos), integración (`infrastructure`), E2E (solo para flujos críticos) o seguridad (tests negativos).
 
