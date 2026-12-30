@@ -20,7 +20,7 @@
 - **Autoría (decisión 0021):** todos los registros llevan el usuario de Git (`rogermasias`), que el hook muestra al empezar. Solo el nombre, nunca el email.
 - **Hecho:**
   - `plan/` (índice y Fase 0);
-  - `specs/` en la raíz, con su índice `specs/README.md` (decisión 0025). La primera spec, `specs/001-pantalla-de-carga/`, está **aprobada** (2026-12-29): `requirements.md` (el autor aceptó las ocho propuestas de los puntos de duda), `design.md` y `tasks.md`, subidas a `main`. El 2026-12-29 cambió con la decisión 0035 (los dibujos de las criaturas son datos y el catálogo vive en memoria), y el autor aprobó los tres ficheros ese mismo día. **Implementada** ese día e **integrada en `main`** el 2026-12-30 (`98503e3`). La segunda, `specs/002-textos-multiidioma/`, tiene el `requirements.md` **en borrador**, pendiente de que el autor lo apruebe;
+  - `specs/` en la raíz, con su índice `specs/README.md` (decisión 0025). La primera spec, `specs/001-pantalla-de-carga/`, está **aprobada** (2026-12-29): `requirements.md` (el autor aceptó las ocho propuestas de los puntos de duda), `design.md` y `tasks.md`, subidas a `main`. El 2026-12-29 cambió con la decisión 0035 (los dibujos de las criaturas son datos y el catálogo vive en memoria), y el autor aprobó los tres ficheros ese mismo día. **Implementada** ese día e **integrada en `main`** el 2026-12-30 (`98503e3`), con su rama ya borrada en local y en GitHub. La segunda, `specs/002-textos-multiidioma/`, tiene el `requirements.md` **en borrador**, pendiente de que el autor lo apruebe;
   - `CLAUDE.md`, con "Reglas estables", "Automatismos" y "Matriz de propagación" (decisión 0018);
   - 10 skills en `.claude/skills/`: `estado`, `fase`, `spec`, `implementar`, `revision-arquitectura`, `revision-seguridad`, `decision`, `bitacora`, `coherencia`, `cierre`;
   - 7 agentes en `.claude/agents/` para el bucle de `/implementar` (decisiones 0024, 0030 y 0031): `tester` y `generador` (Sonnet); el panel de evaluación, con `evaluador` (funcional, Opus), `evaluador-arquitectura` (Sonnet), `evaluador-seguridad` (Opus) y `verificador` (Opus); y `unificador` (Sonnet). Claude Code ya reconocía los tres primeros; los cuatro nuevos se comprueban con `/agents`. El bucle se probó con la spec 001 (2026-12-29);
@@ -55,7 +55,6 @@ Propón estas opciones al autor, en este orden, y deja que elija:
 - Excluir `.venv` y las cachés de la sincronización de Synology Drive: acción manual del autor, cuando exista el entorno.
 - Comprobar en TMview (https://www.tmdn.org/tmview/) que **Realmsmith** no es una marca registrada, sobre todo en las clases 9 (software y videojuegos) y 41 (entretenimiento). Lo hace el autor; si lo fuera, se cambia el nombre comercial sin tocar el código (decisión 0028).
 - **Spec 002 `textos-multiidioma`**: aprobar o corregir el `requirements.md` y sus tres puntos de duda. En espera hasta que él avise (2026-12-30).
-- **Spec 001, ya integrada**: decidir si se borra la rama `spec/001-pantalla-de-carga`.
 - **Diseño del juego (RPG por turnos): aplazado** (decisión 0008). No propongas nada de diseño hasta que el autor abra su fase. La 0033 solo cambia el esqueleto andante de la Fase 0: la criatura de la pantalla de carga es solo imagen y nombre.
 
 ## Ideas ya decididas para fases futuras

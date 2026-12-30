@@ -21,7 +21,7 @@ Integrar la pantalla de carga en `main` y empezar la siguiente spec, más peque�
 
 ### Bloque 1: integración de la spec 001
 
-- Comprobó antes que la unión no tenía conflictos y que `main` estaba al día con GitHub. Hizo el merge (`98503e3`, `--no-ff`) en local. Después, el autor pidió el push de `main`, que pasó la suite completa del pre-push.
+- Comprobó antes que la unión no tenía conflictos y que `main` estaba al día con GitHub. Hizo el merge (`98503e3`, `--no-ff`) en local. Después, el autor pidió el push de `main`, que pasó la suite completa del pre-push, y el borrado de la rama `spec/001-pantalla-de-carga` en local y en GitHub.
 - En `main`: 516 tests, cobertura del 100 %, y ruff, mypy e import-linter en verde.
 
 ## Decisiones tomadas
