@@ -49,4 +49,4 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Commit en la rama
 - [x] 6. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R6.2) aparece en el docstring de al menos un test
 - [x] 7. Panel final sobre la spec entera (decisión 0031) y documentación al día: esta spec, `specs/README.md`, la nota de la fuente en el `design.md` de la 001, la cita de la fuente en el `README.md`, el plan, la bitácora y `CONTINUIDAD.md`
-- [ ] 8. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (con `es-ES` y, cambiando `LANGUAGE`, con `en-US`). El merge, cuando el autor diga "integra" (decisión 0030)
+- [x] 8. Unificador: lista de integración en verde e informe al autor, que prueba el juego a mano (con `es-ES` y, cambiando `LANGUAGE`, con `en-US`). El merge, cuando el autor diga "integra" (decisión 0030)

@@ -47,6 +47,11 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 - Trazabilidad: los 22 criterios, citados en algún test.
 - Panel final (funcional, arquitectura y seguridad): ningún hallazgo, así que no hizo falta el verificador. Quality gate: 695 tests y cobertura del 100 %.
 
+### Bloque 5: integración de la spec 002
+
+- Pedido por `rogermasias`: probar el juego en español e inglés e integrar.
+- La IA lo abrió en los dos idiomas (en inglés, cambiando `LANGUAGE` y restaurándolo al cerrar), sin errores en el log. Al decir el autor "integra", hizo el merge (`073c0f8`, `--no-ff`) en local; en `main`, 695 tests y cobertura del 100 %.
+
 ## Decisiones tomadas
 
 - [0036 — Specs pequeñas: una sola capacidad por spec](../decisiones/0036-specs-pequenas.md). Aceptada.
@@ -67,4 +72,4 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 
 ## Siguiente paso
 
-- El autor prueba el juego a mano y decide si integra la spec 002.
+- Spec `003-movimiento-en-cuadricula`, con `/spec`.
