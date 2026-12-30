@@ -150,7 +150,7 @@ Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustitu
 
 ### Spec 002 `textos-multiidioma` — En curso
 Pedida por `rogermasias` el 2026-12-30, con la decisión 0036. El juego muestra sus textos en el idioma configurado.
-- [ ] `requirements.md` (en borrador, pendiente de aprobar), `design.md` y `tasks.md`.
+- [x] `requirements.md`, `design.md` y `tasks.md`, aprobados el 2026-12-30, y decisión [0037](../../docs/decisiones/0037-fuente-y-recursos-en-el-paquete.md).
 - [ ] El autor sube la spec a `main`.
 - [ ] Implementarla en la rama `spec/002-textos-multiidioma` e integrarla cuando el autor diga "integra".
 

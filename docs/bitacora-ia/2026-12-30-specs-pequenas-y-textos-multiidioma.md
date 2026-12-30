@@ -24,9 +24,17 @@ Integrar la pantalla de carga en `main` y empezar la siguiente spec, más peque�
 - Comprobó antes que la unión no tenía conflictos y que `main` estaba al día con GitHub. Hizo el merge (`98503e3`, `--no-ff`) en local. Después, el autor pidió el push de `main`, que pasó la suite completa del pre-push, y el borrado de la rama `spec/001-pantalla-de-carga` en local y en GitHub.
 - En `main`: 516 tests, cobertura del 100 %, y ruff, mypy e import-linter en verde.
 
+### Bloque 3: la spec 002, aprobada
+
+- Pedido por `rogermasias`: seguir con la spec, con dos añadidos suyos: los idiomas, gestionados por una clase ligada a las traducciones, y códigos de idioma ISO.
+- La IA preguntó la forma del código y hasta dónde comprobarlo: idioma y país (`es-ES`, `en-US`), comprobando solo la forma. Sobre las tildes, el autor eligió añadir la fuente en esta spec.
+- La IA probó las fuentes que trae Pyxel, comprobó la licencia de PixelMplus y escribió `requirements.md`, `design.md` y `tasks.md` (5 tareas de código), aprobados uno a uno.
+- En el diseño, sustituyó su primera idea (cambiar el ancho fijo de letra) por que la pantalla mida cada texto, para que el centrado valga con la fuente de reserva.
+
 ## Decisiones tomadas
 
 - [0036 — Specs pequeñas: una sola capacidad por spec](../decisiones/0036-specs-pequenas.md). Aceptada.
+- [0037 — Fuente PixelMplus10 y recursos dentro del paquete](../decisiones/0037-fuente-y-recursos-en-el-paquete.md). Aceptada.
 
 ## Correcciones del autor
 
@@ -43,4 +51,4 @@ Integrar la pantalla de carga en `main` y empezar la siguiente spec, más peque�
 
 ## Siguiente paso
 
-- La spec 002 queda en espera: el autor avisará. Entonces aprueba o corrige el `requirements.md` y, después, `design.md` y `tasks.md`.
+- El autor sube la spec 002 a `main`, y se implementa con `/implementar 002`.

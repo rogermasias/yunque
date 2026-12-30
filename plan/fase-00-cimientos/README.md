@@ -45,6 +45,7 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Riesgos aceptados | **De la spec 001**: eran que el jugador modificara los ficheros de su copia y que `assets/` se buscara junto al código (0034). Sin ficheros de criaturas, dejan de aplicarse (0035) |
 | Specs | **Carpeta `specs/` en la raíz**, con una carpeta numerada por spec (y sus fichas) y un índice con el estado de cada una: hechas, en curso, aplazadas o descartadas (0025) |
 | Tamaño de las specs | **Una sola capacidad por spec**, que se cuenta en una frase, se prueba a mano y se integra por sí sola (0036) |
+| Fuente y recursos | **PixelMplus10**, con tildes, y los recursos dentro del paquete, en `game/src/yunque/assets/` (0037) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
 | Control de versiones | **Git local**, rama `main`, con el primer commit hecho por el autor (2026-12-23). Remoto: el repositorio **privado `yunque`** de la cuenta `rogermasias`, creado vacío y con SHA-1. Los commits siguen con el correo de esa cuenta (tareas 3 y 6; 0029) |
@@ -158,7 +159,7 @@ Subagentes del bucle de `/implementar` (decisiones 0024, 0030 y 0031). Empiezan 
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0036 se tomaron en esta fase. Seis están sustituidas en parte:
+Las decisiones 0001 a 0037 se tomaron en esta fase. Seis están sustituidas en parte:
 - la 0033 y la 0034, por la 0035, que guarda los dibujos como datos y deja el catálogo en memoria. La 0033, también por la 0036, que cambia el número y el orden de la spec de la cuadrícula;
 - la 0004, por la 0026, que lleva el dominio a `core/`;
 - la 0008, por la 0033, que convierte el esqueleto andante en la pantalla de carga y el movimiento por la cuadrícula;
