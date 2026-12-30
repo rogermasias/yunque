@@ -19,13 +19,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 2. `TextId`, `Translation` y `Translator`, en `application/translator.py`: idioma activo, alternativas, aviso único en el log y traducciones de un idioma ajeno (cubre R1.1, R3.1 a R3.4 y R4.6) · ficha: `fichas/tarea-02.md` · panel: funcional y arquitectura
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 2. `TextId`, `Translation` y `Translator`, en `application/translator.py`: idioma activo, alternativas, aviso único en el log y traducciones de un idioma ajeno (cubre R1.1, R3.1 a R3.4 y R4.6) · ficha: `fichas/tarea-02.md` · panel: funcional y arquitectura
+  - [x] Ficha (especificador), con los especialistas que actúan: [tarea-02.md](fichas/tarea-02.md)
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 3. Los idiomas y las traducciones del juego, en `infrastructure/builtin_translations.py` (cubre R2.1 y R4.1) · ficha: `fichas/tarea-03.md` · panel: funcional
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
