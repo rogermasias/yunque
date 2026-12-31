@@ -20,6 +20,13 @@ Seguir `/implementar 003` en su rama.
 - **H1, confirmado:** detect-secrets tomaba el nombre de una variable por un secreto en un test y habría bloqueado el commit. Lo corrigió el `tester` en una vuelta, sin excepciones en el control.
 - Menores, sin corregir: la contraseña del `.env` necesita comillas simples (se dirá en la tarea 8), y una contraseña con caracteres no imprimibles crea la cuenta, pero no se puede teclear.
 
+### Bloque 2: la tarea 6 (pedido por `rogermasias`)
+
+- El juego lee texto del teclado y tiene un campo reutilizable, `TextField`.
+- Antes de la ficha, la IA comprobó en Pyxel cómo se entrega el texto y cómo se repiten las teclas.
+- En rojo, 77 tests. Al cerrar, 1032 tests y cobertura del 100 %, sin hallazgos y sin vueltas de corrección.
+- El autor aprobó actualizar los tests de teclado de la spec 001, que comparaban la lectura entera. El diseño no lo había previsto.
+
 ## Decisiones tomadas
 
 Ninguna nueva.
@@ -34,4 +41,4 @@ Ninguna.
 
 ## Siguiente paso
 
-- Tarea 6 de la spec 003: el teclado y el campo de texto.
+- Tarea 7 de la spec 003: la pantalla de inicio de sesión.
