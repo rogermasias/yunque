@@ -44,13 +44,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
   - [x] Commit en la rama
-- [ ] 5. `InMemoryCredentialStore`, la cuenta de desarrollo y `.env.example` (cubre R3.5, R4.1, R4.2, R4.4 y R5.3) · ficha: `fichas/tarea-05.md` · panel: funcional, arquitectura y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 5. `InMemoryCredentialStore`, la cuenta de desarrollo y `.env.example` (cubre R3.5, R4.1, R4.2, R4.4 y R5.3) · ficha: `fichas/tarea-05.md` · panel: funcional, arquitectura y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
+  - [x] Commit en la rama
 - [ ] 6. El teclado y el campo de texto: `InputState` con texto, borrar, cambiar de campo y enviar, y `TextField` (cubre R2.2, R2.4, R2.6, R2.7 y R2.8) · ficha: `fichas/tarea-06.md` · panel: funcional y arquitectura
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
