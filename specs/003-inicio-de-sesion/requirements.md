@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Fase** | Fase 0 – Cimientos |
-| **Estado** | Aprobado |
+| **Estado** | Implementado |
 | **Fecha** | 2026-12-30 |
 | **Aprobado por** | `rogermasias` (2026-12-30; R5.6 y R5.7, el 2027-01-01) |
 

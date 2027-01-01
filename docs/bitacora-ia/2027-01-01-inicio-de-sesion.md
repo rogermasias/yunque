@@ -32,6 +32,11 @@ Seguir `/implementar 003` en su rama.
 - El autor propuso prohibir esos caracteres. La IA comprobó que no servía, porque Pyxel actúa antes de que el juego vea el carácter, y propuso proteger solo esa pantalla.
 - Tarea 12: 14 tests en rojo y, al cerrar, 1161 en verde. Un test del propio rojo estaba mal medido y lo corrigió el `tester` sin cambiar lo esperado.
 
+### Bloque 4: cierre de la spec (pedido por `rogermasias`)
+
+- Trazabilidad: los 37 criterios están citados en algún test.
+- Documentación al día: la spec queda `Implementada`, con la nota sobre la Escena_Siguiente en la spec 001.
+
 ## Decisiones tomadas
 
 - [0039](../decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md): las pantallas con datos sensibles se declaran privadas y en ellas se anulan las capturas de Pyxel.
@@ -46,4 +51,4 @@ Seguir `/implementar 003` en su rama.
 
 ## Siguiente paso
 
-- Trazabilidad, panel final y unificador de la spec 003.
+- Unificador, prueba a mano del autor y su «integra».

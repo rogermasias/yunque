@@ -39,4 +39,4 @@ Pyxel trae atajos propios: Alt+1 guarda una captura de la pantalla en el escrito
 
 ## Relacionado
 
-[0003](0003-pyxel.md) · [0013](0013-ssdlc.md) · [0038](0038-inicio-de-sesion-local.md) · [specs/003-inicio-de-sesion](../../specs/003-inicio-de-sesion/requirements.md)
+[0003](0003-pyxel-motor-de-juego.md) · [0013](0013-ssdlc.md) · [0038](0038-inicio-de-sesion-local.md) · [specs/003-inicio-de-sesion](../../specs/003-inicio-de-sesion/requirements.md)

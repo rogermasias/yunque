@@ -79,8 +79,8 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 9. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R6.6) aparece en el docstring de al menos un test
-- [ ] 10. Panel final sobre la spec entera (decisión 0031) y documentación al día: esta spec, `specs/README.md`, la nota sobre la Escena_Siguiente en la 001, el plan, la bitácora y `CONTINUIDAD.md`
+- [x] 9. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R6.6) aparece en el docstring de al menos un test
+- [x] 10. Panel final sobre la spec entera (decisión 0031) y documentación al día: esta spec, `specs/README.md`, la nota sobre la Escena_Siguiente en la 001, el plan, la bitácora y `CONTINUIDAD.md`
 - [ ] 11. Unificador: lista de integración en verde e informe al autor. El merge, cuando el autor diga "integra" (decisión 0030). Antes, el autor prueba a mano:
   - entrar con la cuenta de desarrollo, escribiendo `@` con AltGr;
   - escribir tildes y `ñ`;

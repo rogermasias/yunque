@@ -16,7 +16,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 10 | Esqueleto andante con Pyxel: pantalla de carga y movimiento por la cuadrícula | En curso | `rogermasias` |
 | Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | Hecho (2026-12-30) | `rogermasias` |
 | Spec 002 | [`textos-multiidioma`](../../specs/002-textos-multiidioma/requirements.md) | Hecho (2026-12-30) | `rogermasias` |
-| Spec 003 | [`inicio-de-sesion`](../../specs/003-inicio-de-sesion/requirements.md) | En curso (spec aprobada) | `rogermasias` |
+| Spec 003 | [`inicio-de-sesion`](../../specs/003-inicio-de-sesion/requirements.md) | Implementada en su rama, pendiente de integrar | `rogermasias` |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
 ## Detalle

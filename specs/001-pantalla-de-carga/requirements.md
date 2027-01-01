@@ -42,7 +42,7 @@ Añade criaturas, hoy definiéndolas en el código, con su dibujo píxel a píxe
 - **Semilla**: el valor inicial de la aleatoriedad. Con la misma Semilla y el mismo catálogo, la elección es la misma.
 - **Fotograma_De_Animación**: cada una de las imágenes de una Criatura que se alternan al caminar. Una Criatura tiene uno o dos.
 - **Zona_De_Paseo**: la franja horizontal de la pantalla por la que camina la Criatura_Elegida.
-- **Escena_Siguiente**: la escena a la que se pasa al continuar. En esta spec es una escena provisional, que avisa de que viene más y se cierra con Esc. La spec 004 la sustituye por la cuadrícula.
+- **Escena_Siguiente**: la escena a la que se pasa al continuar. En esta spec es una escena provisional, que avisa de que viene más y se cierra con Esc. La spec 004 la sustituye por la cuadrícula. Desde la spec 003, la Escena_Siguiente es la pantalla de inicio de sesión, y la escena provisional viene después de entrar ([spec 003](../003-inicio-de-sesion/requirements.md), R1.1 y R1.2).
 
 ## Puntos de duda o ambigüedades
 

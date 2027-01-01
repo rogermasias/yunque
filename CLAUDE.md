@@ -65,7 +65,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `CONTINUIDAD.md` | **Estado y punto de continuidad entre sesiones** (lo carga el hook; se actualiza por bloques y con `/cierre`) | Existe |
 | `DECISIONES.md` | **Resumen de todas las decisiones** (qué y por qué) | Existe |
 | `plan/` | Qué y cuándo: fases y tareas | Existe |
-| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, integrada en `main` (decisión 0033); la 002, `textos-multiidioma`, también integrada; la 003, `inicio-de-sesion`, en curso en su rama |
+| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, integrada en `main` (decisión 0033); la 002, `textos-multiidioma`, también integrada; la 003, `inicio-de-sesion`, implementada en su rama y pendiente de integrar |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
 | `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv (`sin-uv.md`, decisión 0027), y el repositorio de GitHub, la identidad de los commits y las ramas de las specs (`git-y-github.md`, decisiones 0029 y 0030) | Existe |
@@ -74,8 +74,8 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `.claude/agents/` | Subagentes del bucle de implementación: `tester`, `generador`, el panel de evaluación (`evaluador`, `evaluador-arquitectura`, `evaluador-seguridad` y `verificador`) y el `unificador` (decisiones 0024, 0030 y 0031) | Existe |
 | `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Permisos de Git del bucle (decisión 0030): el push de las ramas `spec/*` no pregunta; el merge, el push a `main`, el borrado de ramas y `git reset --hard` preguntan siempre; el push forzado y `--no-verify`, prohibidos. Detalle y pruebas, en `docs/entorno/git-y-github.md`. Los permisos de calidad llegan con la tarea 5 | Existe |
 | `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits. Remoto `origin`: el repositorio privado `yunque` de la cuenta `rogermasias` en GitHub, por SSH (decisión 0029; tarea 6). Cada spec se implementa en su rama, `spec/NNN-<funcionalidad>`, y solo hay una abierta a la vez (decisión 0030) | Existe |
-| `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026). Lo común a varios módulos, en `shared/` (decisión 0032) | Paquete `yunque_core`, con `Creature`, `PixelSprite` y `shared/` (spec 001) |
-| `game/` | Cliente Pyxel: `src/yunque/`, los recursos, dentro del paquete, en `src/yunque/assets/` (decisión 0037), y `tests/`. Depende de `core/`. Cada capa tiene su `shared/` para lo reutilizable, como los componentes de UI en `presentation/shared/` (decisión 0032) | Paquete `yunque`, con la pantalla de carga (spec 001) |
+| `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026). Lo común a varios módulos, en `shared/` (decisión 0032) | Paquete `yunque_core`, con `Creature`, `PixelSprite` y `shared/` (spec 001), y `EmailAddress` y `User` (spec 003) |
+| `game/` | Cliente Pyxel: `src/yunque/`, los recursos, dentro del paquete, en `src/yunque/assets/` (decisión 0037), y `tests/`. Depende de `core/`. Cada capa tiene su `shared/` para lo reutilizable, como los componentes de UI en `presentation/shared/` (decisión 0032) | Paquete `yunque`, con la pantalla de carga (spec 001), los textos en dos idiomas (spec 002) y el inicio de sesión (spec 003) |
 | `server/` | Backend FastAPI: API REST pública (decisión 0019), con su contrato `openapi.json` versionado (decisión 0022), y repositorio de mundos (PostgreSQL). Depende de `core/` | Solo el README; fase futura |
 
 ## Stack
@@ -241,11 +241,11 @@ Reglas de codificación segura:
 
 ## Comandos
 
-> Con uv en el `PATH` (tareas 4 y 5 de la Fase 0, hechas). `python -m yunque` abre la pantalla de carga (spec 001).
+> Con uv en el `PATH` (tareas 4 y 5 de la Fase 0, hechas). `python -m yunque` abre la pantalla de carga (spec 001) y el inicio de sesión (spec 003), cuya cuenta sale del `.env` (ver `README.md`).
 
 ```bash
 uv sync                                    # instalar dependencias
-uv run --package yunque python -m yunque     # ejecutar el juego
+uv run --env-file .env --package yunque python -m yunque   # ejecutar el juego
 uv run pytest --cov                        # tests y cobertura (≥ 80 % de líneas y ramas; 100 % en el dominio, core/)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy

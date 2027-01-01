@@ -36,7 +36,7 @@
   - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya está en GitHub, con el primer push, `LICENSE` y el README de la raíz; falta el CI;
   - en curso también: 10 (esqueleto andante), con la spec 001 integrada; falta la 004, el movimiento por la cuadrícula;
   - hecha: la spec 002, `textos-multiidioma` (decisión 0036), integrada en `main` el 2026-12-30. Su rama está borrada en local y en GitHub;
-  - en curso también: la spec 003, `inicio-de-sesion` (decisión 0038), aprobada el 2026-12-30 y en implementación en la rama `spec/003-inicio-de-sesion`, sin integrar. Hechas las 9 tareas de código (correo y usuario; espera tras fallos; caso de uso `LogIn`; `Argon2PasswordHasher`, con `argon2-cffi` ya instalado; cuentas en memoria, cuenta de desarrollo y `.env.example`; lectura del teclado y campo de texto; pantalla de inicio de sesión, conectada al juego, y cómo arrancar; y, tras el panel final, las capturas de Pyxel anuladas en el inicio de sesión, decisión 0039). **Quedan la trazabilidad, el panel final y el unificador (tareas 9 a 11)**;
+  - en curso también: la spec 003, `inicio-de-sesion` (decisión 0038), aprobada el 2026-12-30 e **implementada el 2027-01-01** en la rama `spec/003-inicio-de-sesion`, sin integrar. Hechas las 9 tareas de código (correo y usuario; espera tras fallos; caso de uso `LogIn`; `Argon2PasswordHasher`, con `argon2-cffi` ya instalado; cuentas en memoria, cuenta de desarrollo y `.env.example`; lectura del teclado y campo de texto; pantalla de inicio de sesión, conectada al juego, y cómo arrancar; y, tras el panel final, las capturas de Pyxel anuladas en el inicio de sesión, decisión 0039). Trazabilidad y panel final, hechos. **Quedan el unificador, la prueba a mano del autor y su «integra» (tarea 11)**;
   - pendiente: 11 (cierre de fase).
 - **Entorno:** el juego se abre con `uv run --package yunque python -m yunque`; en la rama de la spec 003, con `uv run --env-file .env --package yunque python -m yunque` (cómo crear el `.env`, en `README.md`). Al cerrar la sesión 7, `main` tenía 695 tests, y la rama `spec/003-inicio-de-sesion` tiene ahora 1161, con cobertura del 99,91 % (100 % en `core/`) y el quality gate en verde. La rama trae una dependencia nueva: después de cambiarse a ella, `uv sync`. El commit de la spec en `main` (`238166f`) ya está en `origin/main`.
 
@@ -44,7 +44,7 @@
 
 Propón estas opciones al autor, en este orden, y deja que elija:
 
-1. **Spec 003 `inicio-de-sesion`**: seguir `/implementar 003` en su rama, `spec/003-inicio-de-sesion`, desde la tarea 9 (trazabilidad), hasta el informe del unificador; después, la prueba a mano del autor y su «integra». Después, la `004-movimiento-en-cuadricula` (tarea 10), la segunda parte del esqueleto andante, y una spec para crear cuentas.
+1. **Spec 003 `inicio-de-sesion`**: implementada en su rama. Falta que el autor la pruebe a mano (tarea 11 de su `tasks.md`) y diga «integra». Menores que puede decidir: el primer fotograma del inicio de sesión sin anular las capturas (ficha 12), `PasswordHasher.hash` sin documentar su excepción, y una letra que, si llega a la vez que Tab, va al campo siguiente. Después, la `004-movimiento-en-cuadricula` (tarea 10), la segunda parte del esqueleto andante, y una spec para crear cuentas.
 2. **Tarea 2**, completar `plan/00-global/`:
    - `vision.md`: objetivo, alcance y lo que queda fuera;
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).
