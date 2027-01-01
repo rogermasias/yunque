@@ -104,4 +104,4 @@ Control de A04 (Argon2id por encima del mínimo, sal por cuenta), A09 (errores s
 
 **Para la tarea 5:** `Argon2PasswordHasher.hash` lanza `ValueError` si la contraseña no se puede codificar en UTF-8, y el puerto `PasswordHasher` todavía no lo dice. La cuenta de desarrollo tiene que tratarlo como una variable no válida (R4.2).
 
-**Commit de la tarea:**
+**Commit de la tarea:** `feat: contraseñas protegidas con Argon2id`

@@ -87,4 +87,4 @@ Control de A07 de `design.md`: espera creciente con el reloj monótono, de modo 
 
 **Para la tarea 3** (notas de los evaluadores): `LogIn` tiene que consultar `remaining_seconds` antes de comprobar o de registrar un fallo, con un test de que durante la Espera ni la contraseña correcta entra. **Para la tarea 8:** una sola instancia del limitador en cada ejecución.
 
-**Commit de la tarea:**
+**Commit de la tarea:** `feat: espera tras varios intentos fallidos seguidos`

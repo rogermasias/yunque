@@ -114,4 +114,4 @@ Entra la configuración del entorno, con un correo y una contraseña. Controles 
 
 **Nota para las siguientes tareas:** `pre-commit run --all-files` no analiza los ficheros sin añadir a Git.
 
-**Commit de la tarea:**
+**Commit de la tarea:** `feat: cuentas en memoria y cuenta de desarrollo`

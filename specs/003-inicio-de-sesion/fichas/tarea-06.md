@@ -120,4 +120,4 @@ Entra texto del teclado, que puede ser la contraseña. Controles de `design.md`:
 
 **Para la tarea 7:** la contraseña, en un campo `masked` con máximo `MAX_PASSWORD_LENGTH`, y el correo, con 254. Se envía con `submit`, nunca con `confirm`, porque Espacio confirma y además escribe.
 
-**Commit de la tarea:**
+**Commit de la tarea:** `feat: lectura del teclado y campo de texto`

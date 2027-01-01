@@ -104,4 +104,4 @@ El correo es una entrada externa y un dato personal. Controles de `design.md`: l
 - **Correos con letras no ASCII:** no se normalizan en Unicode. Dos formas de escribir `josé@…` dan correos distintos, y lo mismo pasa con la sigma final griega. El efecto es denegar la entrada, no concederla. Conviene decidirlo en la spec de crear cuentas.
 - `EmailAddress.parse` con algo que no sea `str` lanza `AttributeError`, no `InvalidEmailError`. mypy lo impide; la tarea 5 debe tratar la variable ausente antes de llamarlo.
 
-**Commit de la tarea:**
+**Commit de la tarea:** `feat: correo y usuario en el dominio`

@@ -24,18 +24,19 @@ Seguir `/implementar 003` en su rama.
 
 - El juego pasa por el inicio de sesión: carga, login y pantalla provisional. Instrucciones de arranque en el README, `.env.example` y `sin-uv.md`.
 - En rojo, 24 tests. Al cerrar, 1143 tests y quality gate en verde.
-- **Dos fallos en las instrucciones que había escrito la IA, confirmados:** sin `.env`, la orden de arranque falla en vez de abrir el juego, y una contraseña con apóstrofo acaba impresa en la terminal. Corregidos los textos; el código no cambió.
+- **Dos fallos en las instrucciones que había escrito la IA, confirmados:** sin `.env`, la orden de arranque falla en vez de abrir el juego, y una contraseña con apóstrofo acaba impresa en la terminal. Corregidos los textos; el código no cambió. Una vuelta de corrección.
 
 ### Bloque 3: panel final y tarea 12 (pedido por `rogermasias`)
 
 - El panel final sobre toda la rama encontró que Pyxel toma AltGr por Alt: al escribir `#` o `|`, guardaba en el escritorio una imagen del inicio de sesión. Se reprodujo con la escritura interceptada.
 - El autor propuso prohibir esos caracteres. La IA comprobó que no servía, porque Pyxel actúa antes de que el juego vea el carácter, y propuso proteger solo esa pantalla.
-- Tarea 12: 14 tests en rojo y, al cerrar, 1161 en verde. Un test del propio rojo estaba mal medido y lo corrigió el `tester` sin cambiar lo esperado.
+- Tarea 12: 14 tests en rojo y, al cerrar, 1161 en verde. Un test del propio rojo estaba mal medido y lo corrigió el `tester` sin cambiar lo esperado. Sin vueltas de corrección.
 
 ### Bloque 4: cierre de la spec (pedido por `rogermasias`)
 
 - Trazabilidad: los 37 criterios están citados en algún test.
 - Documentación al día: la spec queda `Implementada`, con la nota sobre la Escena_Siguiente en la spec 001.
+- El `unificador` encontró que el detalle del plan y esta entrada se habían quedado atrás. Se corrigieron.
 
 ## Decisiones tomadas
 

@@ -143,4 +143,4 @@ Es el control de A07 (mismo resultado y mismo trabajo, espera), A09 (log y `repr
 
 **Para la tarea 4** (notas del tester y de los evaluadores): `LogIn` solo captura `UnreadableHashError`. El adaptador tiene que convertir en él, o en `False`, cualquier otro error al comprobar, incluida una contraseña que no se puede codificar en UTF-8, con su test. Y `hash` tiene que usar los mismos parámetros para el hash de relleno que para las cuentas.
 
-**Commit de la tarea:**
+**Commit de la tarea:** `feat: caso de uso de inicio de sesión`
