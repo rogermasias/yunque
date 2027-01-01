@@ -1,6 +1,6 @@
 # Diseño — Inicio de sesión
 
-Requisitos: [requirements.md](requirements.md) · **Estado:** Aprobado · **Aprobado por:** `rogermasias` (2026-12-30)
+Requisitos: [requirements.md](requirements.md) · **Estado:** Aprobado · **Aprobado por:** `rogermasias` (2026-12-30; capturas de Pyxel, el 2027-01-01)
 
 ## Resumen técnico
 
@@ -29,6 +29,7 @@ Rutas relativas a `core/src/yunque_core/` y a `game/src/yunque/`.
 | presentation | `shared/text_field.py` (nuevo) | `TextField` y `draw_text_field` |
 | presentation | `scenes/log_in_scene.py` (nuevo) | `LogInScene` |
 | presentation | `layout.py` | Posiciones y colores del formulario |
+| presentation | `shared/capture.py` (nuevo), `shared/scene.py` y `app.py` | Las escenas privadas y la anulación de las capturas |
 | — | `main.py` | Las conexiones |
 | raíz | `.env.example` (nuevo), `pyproject.toml` | Las variables, sin valores, y un contrato nuevo de import-linter |
 
@@ -148,6 +149,13 @@ class TextField:
 
 El resultado `LoggedIn` lleva el `User`. Todavía ninguna pantalla lo necesita, así que no se pasa a la siguiente.
 
+### Capturas de Pyxel (`presentation/`)
+
+- Una escena puede declararse privada (`PrivateScene`, en `shared/scene.py`). `LogInScene` lo es.
+- `block_capture()`, en `shared/capture.py`, suelta la tecla Alt (`pyxel.set_btn`) y descarta la grabación (`pyxel.reset_screencast`).
+- `App` la llama antes de actualizar una escena privada, también en el fotograma en que se sale de ella. Las demás escenas conservan las capturas.
+- Pyxel mira sus atajos antes que nuestro código: si la tecla Alt y el número llegan en el mismo fotograma, no se puede evitar (riesgo aceptado).
+
 ## Flujo
 
 ```mermaid
@@ -184,11 +192,14 @@ sequenceDiagram
 | La entrada | A10: un fallo deja entrar | Todo lo que no sea una coincidencia deniega la entrada | R1.5, R5.5 |
 | El juego | A10: textos enormes o caracteres raros | Longitud máxima y solo caracteres imprimibles | R2.7 |
 | El repositorio | A02: una contraseña en el código | Variables de entorno, `.env` ignorado, `.env.example` sin valores y detect-secrets | R4.4 |
+| El correo en pantalla | A02: un atajo de Pyxel guarda una imagen del inicio de sesión sin que nadie la pida | Escena privada: se suelta Alt y se descarta la grabación en cada fotograma | R5.6, R5.7 |
 | La cadena de suministro | A03: una dependencia alterada o vulnerable | Versiones y hashes en los dos locks, `pip-audit`, y `argon2` permitido solo en `infrastructure/` | — |
 
 **Dependencias nuevas:** `argon2-cffi` 25.1.0 y las tres que arrastra (`argon2-cffi-bindings`, `cffi` y `pycparser`). `argon2-cffi` y `argon2-cffi-bindings` son MIT; las licencias de las otras dos se comprueban antes de instalarlas. Coste: 0 €.
 
 **Riesgos aceptados** (decisión [0038](../../docs/decisiones/0038-inicio-de-sesion-local.md)): no protege frente a quien controla el equipo, la espera se reinicia al cerrar y la contraseña puede quedar un tiempo en la memoria del proceso. También puede verla en las variables de entorno quien ya tenga acceso a la sesión del equipo: es una cuenta solo de desarrollo.
+
+Además (decisión [0039](../../docs/decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md)): con Alt y el número en el mismo fotograma, Pyxel guarda la captura, y las del sistema operativo quedan fuera del control del juego.
 
 ## Plan de tests (TDD, decisión 0020)
 
@@ -210,6 +221,7 @@ sequenceDiagram
 | R5.3 | Ni correo, ni contraseña, ni hash en logs, errores o `repr`, también cuando algo falla | seguridad |
 | R5.4 | La contraseña se vacía al acertar y al fallar; el correo se queda | unitario |
 | R5.5 | Un hash dañado no deja entrar y queda registrado | seguridad |
+| R5.6, R5.7 | `App` anula las capturas antes de actualizar una escena privada, también al salir y si falla; nunca en las demás. En Pyxel sin ventana, Alt queda suelta. Los atajos reales, a mano | unitario e integración |
 | R6.1, R6.2 | Correo desconocido, no válido y contraseña incorrecta: el mismo resultado y una llamada a `verify`; el hash de relleno no deja entrar | seguridad |
 | R6.3 a R6.6 | 4 y 5 fallos, cada espera, un instante antes y después de acabar, el máximo y la vuelta a cero | unitario, con reloj falso |
 
@@ -217,7 +229,9 @@ Los tests de `LogIn` usan un hash falso y rápido. Argon2id real, solo en los de
 
 Cambian los tests de las specs 001 y 002 que esperan "Próximamente" justo después de la carga, porque ahora está el inicio de sesión en medio. No se les quita ninguna comprobación. En la 001 se anota que la Escena_Siguiente es ahora la de inicio de sesión.
 
-**A mano, porque sin ventana no se puede comprobar:** `@` con AltGr, las tildes y la `ñ`.
+Antes, en la tarea 6, cambian los de `test_read_input.py` (001), que comparan el `InputState` entero: a lo esperado se suman los campos nuevos (aprobado por `rogermasias` el 2026-12-31). Lo mismo, en la tarea 7, con los de la 002 que fijan la lista de textos, y en lo que queda de la spec con cualquier otra lista que este diseño amplíe.
+
+**A mano, porque sin ventana no se puede comprobar:** `@`, `#` y `|` con AltGr, las tildes y la `ñ`; que `#` y `|` no dejan ficheros en el escritorio, y que un Alt+3 después de entrar no enseña el inicio de sesión.
 
 ## Decisiones de diseño
 

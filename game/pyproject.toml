@@ -5,6 +5,7 @@ description = "El cliente del juego, hecho con Pyxel."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "argon2-cffi>=25.1.0",
     "pyxel>=3.0.8",
     "yunque-core",
 ]

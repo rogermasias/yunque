@@ -47,6 +47,7 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Tamaño de las specs | **Una sola capacidad por spec**, que se cuenta en una frase, se prueba a mano y se integra por sí sola (0036) |
 | Fuente y recursos | **PixelMplus10**, con tildes, y los recursos dentro del paquete, en `game/src/yunque/assets/` (0037) |
 | Inicio de sesión | **Local, con correo y contraseña**: solo se guarda el hash, con Argon2id. Cuentas en memoria y una de desarrollo desde variables de entorno (0038) |
+| Capturas de Pyxel | **Anuladas en las pantallas con datos sensibles**, que se declaran privadas; en el resto del juego se conservan (0039) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
 | Control de versiones | **Git local**, rama `main`, con el primer commit hecho por el autor (2026-12-23). Remoto: el repositorio **privado `yunque`** de la cuenta `rogermasias`, creado vacío y con SHA-1. Los commits siguen con el correo de esa cuenta (tareas 3 y 6; 0029) |
@@ -160,7 +161,7 @@ Subagentes del bucle de `/implementar` (decisiones 0024, 0030 y 0031). Empiezan 
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0038 se tomaron en esta fase. Siete están sustituidas en parte:
+Las decisiones 0001 a 0039 se tomaron en esta fase. Siete están sustituidas en parte:
 - la 0033 y la 0034, por la 0035, que guarda los dibujos como datos y deja el catálogo en memoria. La 0033, también por la 0036, que cambia el número y el orden de la spec de la cuadrícula;
 - la 0036, por la 0038, que vuelve a cambiar ese número: ahora es la 004;
 - la 0004, por la 0026, que lleva el dominio a `core/`;

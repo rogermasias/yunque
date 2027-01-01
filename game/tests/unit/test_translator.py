@@ -38,12 +38,23 @@ def _warnings(caplog: pytest.LogCaptureFixture) -> list[str]:
 
 
 def test_the_text_identifiers_are_the_ones_of_the_interface() -> None:
-    """textos-multiidioma R1.1: every text of the game has its identifier."""
+    """textos-multiidioma R1.1: every text of the game has its identifier.
+
+    inicio-de-sesion R1.7: the texts of the log in screen have theirs too.
+    """
     assert [text_id.value for text_id in TextId] == [
         "loading_creatures",
         "press_to_continue",
         "coming_soon",
         "unexpected_error",
+        "log_in_title",
+        "email_label",
+        "password_label",
+        "log_in_help",
+        "credentials_required",
+        "wrong_credentials",
+        "too_many_attempts",
+        "no_account",
     ]
 
 

@@ -65,7 +65,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `CONTINUIDAD.md` | **Estado y punto de continuidad entre sesiones** (lo carga el hook; se actualiza por bloques y con `/cierre`) | Existe |
 | `DECISIONES.md` | **Resumen de todas las decisiones** (qué y por qué) | Existe |
 | `plan/` | Qué y cuándo: fases y tareas | Existe |
-| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, integrada en `main` (decisión 0033); la 002, `textos-multiidioma`, también integrada; la 003, `inicio-de-sesion`, aprobada |
+| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, integrada en `main` (decisión 0033); la 002, `textos-multiidioma`, también integrada; la 003, `inicio-de-sesion`, implementada en su rama y pendiente de integrar |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
 | `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv (`sin-uv.md`, decisión 0027), y el repositorio de GitHub, la identidad de los commits y las ramas de las specs (`git-y-github.md`, decisiones 0029 y 0030) | Existe |
@@ -74,8 +74,8 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `.claude/agents/` | Subagentes del bucle de implementación: `tester`, `generador`, el panel de evaluación (`evaluador`, `evaluador-arquitectura`, `evaluador-seguridad` y `verificador`) y el `unificador` (decisiones 0024, 0030 y 0031) | Existe |
 | `.claude/settings.json` | Hook `SessionStart` que muestra el usuario de Git y carga `CONTINUIDAD.md` (decisiones 0018 y 0021). Permisos de Git del bucle (decisión 0030): el push de las ramas `spec/*` no pregunta; el merge, el push a `main`, el borrado de ramas y `git reset --hard` preguntan siempre; el push forzado y `--no-verify`, prohibidos. Detalle y pruebas, en `docs/entorno/git-y-github.md`. Los permisos de calidad llegan con la tarea 5 | Existe |
 | `.git/`, `.gitignore` y `.gitattributes` | Repositorio Git local, rama `main`, con commits. Remoto `origin`: el repositorio privado `yunque` de la cuenta `rogermasias` en GitHub, por SSH (decisión 0029; tarea 6). Cada spec se implementa en su rama, `spec/NNN-<funcionalidad>`, y solo hay una abierta a la vez (decisión 0030) | Existe |
-| `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026). Lo común a varios módulos, en `shared/` (decisión 0032) | Paquete `yunque_core`, con `Creature`, `PixelSprite` y `shared/` (spec 001) |
-| `game/` | Cliente Pyxel: `src/yunque/`, los recursos, dentro del paquete, en `src/yunque/assets/` (decisión 0037), y `tests/`. Depende de `core/`. Cada capa tiene su `shared/` para lo reutilizable, como los componentes de UI en `presentation/shared/` (decisión 0032) | Paquete `yunque`, con la pantalla de carga (spec 001) |
+| `core/` | Reglas del juego (la capa `domain`), compartidas por `game/` y `server/`: Python puro, sin dependencias (decisión 0026). Lo común a varios módulos, en `shared/` (decisión 0032) | Paquete `yunque_core`, con `Creature`, `PixelSprite` y `shared/` (spec 001), y `EmailAddress` y `User` (spec 003) |
+| `game/` | Cliente Pyxel: `src/yunque/`, los recursos, dentro del paquete, en `src/yunque/assets/` (decisión 0037), y `tests/`. Depende de `core/`. Cada capa tiene su `shared/` para lo reutilizable, como los componentes de UI en `presentation/shared/` (decisión 0032) | Paquete `yunque`, con la pantalla de carga (spec 001), los textos en dos idiomas (spec 002) y el inicio de sesión (spec 003) |
 | `server/` | Backend FastAPI: API REST pública (decisión 0019), con su contrato `openapi.json` versionado (decisión 0022), y repositorio de mundos (PostgreSQL). Depende de `core/` | Solo el README; fase futura |
 
 ## Stack
@@ -234,17 +234,18 @@ Reglas de codificación segura:
   - solo HTTPS y modo debug apagado;
   - `pip-audit` en verde antes de desplegar;
   - límite de gasto y alertas en el proveedor.
+- Capturas de Pyxel (decisión 0039): una escena que muestre datos sensibles se declara privada, para que sus atajos no guarden imágenes en el escritorio.
 - Contraseñas (decisión 0038): solo se guarda su hash, con Argon2id, una sal por cuenta y, como mínimo, los parámetros de OWASP. Ni la contraseña, ni el hash, ni el correo van a logs, errores o `repr`. El mismo mensaje y el mismo trabajo si falla el correo o la contraseña, y una espera después de varios fallos. Las de desarrollo, en `.env`, nunca en el código. Referencia: A04 y A07 de OWASP Top 10 2025.
 - La clave de IA del jugador (BYOK) solo se guarda en el almacén de credenciales del sistema operativo. Nunca va a ficheros, logs, prompts ni a nuestro servidor. Todo lo que genera la IA se valida contra el esquema y las reglas del dominio. Los tests y el CI no llaman a ninguna IA real (decisión 0016).
 - Referencias: OWASP Top 10 2025; con el backend, OWASP API Security Top 10 2023; con la generación con IA, **OWASP GenAI LLM Top 10 2026** (numeración del máster). Ver `/revision-seguridad`.
 
 ## Comandos
 
-> Con uv en el `PATH` (tareas 4 y 5 de la Fase 0, hechas). `python -m yunque` abre la pantalla de carga (spec 001).
+> Con uv en el `PATH` (tareas 4 y 5 de la Fase 0, hechas). `python -m yunque` abre la pantalla de carga (spec 001) y el inicio de sesión (spec 003), cuya cuenta sale del `.env` (ver `README.md`).
 
 ```bash
 uv sync                                    # instalar dependencias
-uv run --package yunque python -m yunque     # ejecutar el juego
+uv run --env-file .env --package yunque python -m yunque   # ejecutar el juego
 uv run pytest --cov                        # tests y cobertura (≥ 80 % de líneas y ramas; 100 % en el dominio, core/)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy

@@ -25,8 +25,21 @@ BAR_HEIGHT: Final = 10
 
 MESSAGE_Y: Final = 160
 
+# Log in form.
+FORM_X: Final = 32
+FORM_WIDTH: Final = 192
+FIELD_HEIGHT: Final = 14
+EMAIL_LABEL_Y: Final = 48
+EMAIL_FIELD_Y: Final = 60
+PASSWORD_LABEL_Y: Final = 82
+PASSWORD_FIELD_Y: Final = 94
+FORM_MESSAGE_Y: Final = 124
+HELP_Y: Final = 160
+
 # Colors are indexes of the Pyxel palette.
 BACKGROUND_COLOR: Final = 1
 TEXT_COLOR: Final = 7
 BAR_FILL_COLOR: Final = 11
 BAR_BORDER_COLOR: Final = 7
+FIELD_BORDER_COLOR: Final = 5
+ACTIVE_FIELD_BORDER_COLOR: Final = 10

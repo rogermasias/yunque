@@ -62,6 +62,22 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 - Contrastó con OWASP los parámetros de Argon2id, simuló la instalación de `argon2-cffi` sin instalar nada (arrastra tres paquetes más) y escribió el `design.md`, que el autor aprobó.
 - Escribió el `tasks.md`, con 8 tareas de código. El autor lo aprobó, y la spec quedó `Aprobada`.
 
+### Bloque 7: la spec 003, tareas 1 a 4 (pedido por `rogermasias`)
+
+- El autor subió la spec a `main` y pidió `/implementar 003`. Se creó la rama `spec/003-inicio-de-sesion`, con un commit por tarea, subido a GitHub.
+
+| Tarea | Rojo | Hallazgos | Vueltas | Tests al cerrar |
+|---|---|---|---|---|
+| 1. Correo y usuario en el dominio | 56 tests | Ninguno | 0 | 760 |
+| 2. Espera tras fallos seguidos | 28 tests | Ninguno | 0 | 791 |
+| 3. Caso de uso de inicio de sesión | 44 tests | Ninguno | 0 | 848 |
+| 4. Contraseñas con Argon2id | 33 tests | F1 confirmado; F2 y A1, menores; F3, fuera de spec | 1 | 895 |
+
+- Actuaron `generador`, `tester`, `evaluador` y los especialistas que marcaba cada ficha; el `verificador`, solo en la tarea 4.
+- **F1:** con la contraseña correcta, un hash guardado con un carácter nulo y basura detrás dejaba entrar. Lo avisó el generador, lo recogió el tester y el verificador lo reprodujo de extremo a extremo. Se corrigió con un test de regresión en rojo.
+- El autor confirmó la instalación de `argon2-cffi` después de ver las licencias; `pip-audit`, sin vulnerabilidades.
+- Cobertura del 100 % y quality gate en verde en las cuatro tareas. El autor pidió parar después de la 4.
+
 ## Decisiones tomadas
 
 - [0036 — Specs pequeñas: una sola capacidad por spec](../decisiones/0036-specs-pequenas.md). Aceptada.
@@ -73,6 +89,7 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 - **La spec 001 era demasiado grande.** La IA había propuesto dividir el esqueleto andante en dos specs, y aun así la primera juntaba varias capacidades.
 - **El código de idioma tenía que ser el de la ISO.** La primera versión del requisito admitía `en` a secas.
 - **Una orden colgada.** La IA dejó un `cat` esperando la entrada estándar; el autor preguntó por qué tardaba tanto, y la IA paró la orden y la repitió.
+- **Un commit que no se hizo** (lo detectó la IA). El primer commit de la tarea 1 se abortó por un mensaje vacío, al redirigir la entrada estándar; se repitió con el mensaje en un fichero.
 
 ## Ficheros creados o modificados
 
@@ -86,4 +103,4 @@ Pedido por `rogermasias` con `/implementar 002`. Un commit por tarea en `spec/00
 
 ## Siguiente paso
 
-- El autor sube la spec 003 a `main` y empieza `/implementar 003`.
+- Seguir `/implementar 003` en su rama desde la tarea 5.

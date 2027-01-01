@@ -17,7 +17,7 @@ from yunque.presentation.scenes.coming_soon_scene import ComingSoonScene
 from yunque.presentation.scenes.error_scene import ErrorScene
 from yunque.presentation.scenes.loading_scene import LoadingScene
 from yunque.presentation.shared.input import InputState
-from yunque.presentation.shared.scene import Scene
+from yunque.presentation.shared.scene import PrivateScene, Scene
 from yunque.presentation.shared.screen import Screen
 from yunque.presentation.shared.text_layout import centered_x
 from yunque_core.creature import Creature
@@ -488,3 +488,172 @@ def test_an_error_shows_the_message_in_the_active_language(
     run_step(app, place)
 
     assert shown(app, screen) == error_screen(message)
+
+
+class PrivateFakeScene(FakeScene):
+    """Fake scene that declares whether it shows private data, and logs its updates."""
+
+    def __init__(self, events: list[str], name: str = "private", private: bool = True) -> None:
+        super().__init__(name)
+        self.events = events
+        self.private = private
+
+    def update(self, input_state: InputState) -> Scene | None:
+        self.events.append(f"update {self.name}")
+        return super().update(input_state)
+
+
+def capture_app(
+    first: Scene, events: list[str], source: FakeInput | None = None
+) -> tuple[App, RecordingScreen]:
+    screen = RecordingScreen()
+    app = App(
+        first,
+        screen,
+        source or FakeInput(),
+        error_scene(),
+        block_capture=lambda: events.append("block"),
+    )
+    return app, screen
+
+
+def test_the_captures_are_blocked_once_per_frame_before_a_private_scene_updates() -> None:
+    """inicio-de-sesion R5.6: on every frame, before the scene processes the input."""
+    events: list[str] = []
+    app, screen = capture_app(PrivateFakeScene(events), events)
+    assert events == []
+
+    for _ in range(3):
+        app.update()
+        shown(app, screen)
+
+    assert events == ["block", "update private"] * 3
+
+
+def test_the_captures_are_not_blocked_on_a_scene_that_is_not_private() -> None:
+    """inicio-de-sesion R5.6: the rest of the game keeps the capture shortcuts."""
+    events: list[str] = []
+    for scene in (FakeScene(), PrivateFakeScene(events, "public", private=False)):
+        app, screen = capture_app(scene, events)
+        for _ in range(3):
+            app.update()
+            shown(app, screen)
+
+    assert "block" not in events
+
+
+def test_privacy_is_checked_on_every_frame() -> None:
+    """inicio-de-sesion R5.6: what counts is whether the scene is private on that frame."""
+    events: list[str] = []
+    scene = PrivateFakeScene(events, private=False)
+    app, _ = capture_app(scene, events)
+    app.update()
+    scene.private = True
+    app.update()
+    scene.private = False
+    app.update()
+
+    assert events == ["update private", "block", "update private", "update private"]
+
+
+def test_the_captures_are_blocked_also_on_the_frame_that_leaves_the_private_scene() -> None:
+    """inicio-de-sesion R5.7: the recording is discarded on leaving, and no longer after.
+
+    Also inicio-de-sesion R5.6: not before reaching the private scene.
+    """
+    events: list[str] = []
+    public, last = FakeScene("public"), FakeScene("last")
+    private = PrivateFakeScene(events)
+    public.following = private
+    app, _ = capture_app(public, events)
+    app.update()
+    assert events == []
+
+    app.update()
+    private.following = last
+    app.update()
+
+    assert events == ["block", "update private"] * 2
+    app.update()
+    app.update()
+    assert events == ["block", "update private"] * 2
+
+
+def test_leaving_the_private_scene_by_a_failed_input_also_blocks_the_captures() -> None:
+    """inicio-de-sesion R5.7: the error screen is also a way out of the private scene."""
+    events: list[str] = []
+    source = FakeInput()
+    app, screen = capture_app(PrivateFakeScene(events), events, source)
+    app.update()
+    events.clear()
+    source.error = RuntimeError(MARKER)
+
+    app.update()
+
+    assert events == ["block"]
+    assert shown(app, screen) == error_screen()
+
+
+def test_leaving_the_private_scene_by_a_failed_update_has_blocked_the_captures() -> None:
+    """inicio-de-sesion R5.7: blocked on that frame, and not on the error screen."""
+    events: list[str] = []
+    scene = PrivateFakeScene(events)
+    scene.update_error = RuntimeError(MARKER)
+    app, screen = capture_app(scene, events)
+
+    app.update()
+    app.update()
+
+    assert events == ["block", "update private"]
+    assert shown(app, screen) == error_screen()
+
+
+def test_a_failure_blocking_the_captures_shows_the_generic_error(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """inicio-de-sesion R5.6: a screen that cannot be protected is not left on show."""
+
+    def broken_block() -> None:
+        raise RuntimeError(MARKER)
+
+    scene, screen = PrivateFakeScene([]), RecordingScreen()
+    app = App(scene, screen, FakeInput(), error_scene(), block_capture=broken_block)
+
+    app.update()
+
+    assert shown(app, screen) == error_screen()
+    assert len(caplog.records) == 1
+    app.update()
+    assert shown(app, screen) == error_screen()
+
+
+def test_only_the_log_in_scene_of_the_game_is_private() -> None:
+    """inicio-de-sesion R5.6: the shortcuts are blocked on the log in screen and nowhere else."""
+    clock = FrozenClock()
+    fallback = OneCreatureSource().load()[0]
+    loading = LoadingScene(
+        ChooseLoadingCreature(OneCreatureSource(), FirstIndex(), fallback),
+        clock,
+        FakeScene,
+        game_translator(),
+    )
+    others: list[Scene] = [loading, ComingSoonScene(game_translator()), error_scene()]
+
+    for scene in others:
+        assert not (isinstance(scene, PrivateScene) and scene.private), type(scene).__name__
+
+
+def test_a_failed_draw_of_a_private_scene_ends_the_blocking_on_the_error_screen() -> None:
+    """inicio-de-sesion R5.7: the error screen covers the half drawn private frame."""
+    events: list[str] = []
+    scene = PrivateFakeScene(events)
+    scene.draw_error = RuntimeError(MARKER)
+    app, screen = capture_app(scene, events)
+    app.update()
+
+    app.draw()
+    app.update()
+
+    assert events == ["block", "update private"]
+    assert screen.calls == [name_call("private"), *error_screen()]
+    assert shown(app, screen) == error_screen()

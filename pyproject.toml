@@ -92,3 +92,11 @@ name = "pyxel solo en presentation y main (CLAUDE.md)"
 type = "forbidden"
 source_modules = ["yunque.application", "yunque.infrastructure"]
 forbidden_modules = ["pyxel"]
+
+[[tool.importlinter.contracts]]
+# main.py imports the adapters, so only direct imports are forbidden.
+name = "argon2 solo en infrastructure (decision 0038)"
+type = "forbidden"
+source_modules = ["yunque_core", "yunque.application", "yunque.presentation", "yunque.main"]
+forbidden_modules = ["argon2"]
+allow_indirect_imports = true
