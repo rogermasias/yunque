@@ -65,13 +65,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
   - [x] Commit en la rama
-- [ ] 8. `main.py`: la escena entre la carga y la provisional, y las variables de entorno. Cómo arrancar, en el `README.md` y en `docs/entorno/sin-uv.md` (cubre R1.1, R1.2, R1.6 y R4.1) · ficha: `fichas/tarea-08.md` · panel: funcional, arquitectura y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 8. `main.py`: la escena entre la carga y la provisional, y las variables de entorno. Cómo arrancar, en el `README.md` y en `docs/entorno/sin-uv.md` (cubre R1.1, R1.2, R1.6 y R4.1) · ficha: `fichas/tarea-08.md` · panel: funcional, arquitectura y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
+  - [x] Commit en la rama
 - [ ] 9. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R6.6) aparece en el docstring de al menos un test
 - [ ] 10. Panel final sobre la spec entera (decisión 0031) y documentación al día: esta spec, `specs/README.md`, la nota sobre la Escena_Siguiente en la 001, el plan, la bitácora y `CONTINUIDAD.md`
 - [ ] 11. Unificador: lista de integración en verde e informe al autor. El merge, cuando el autor diga "integra" (decisión 0030). Antes, el autor prueba a mano:

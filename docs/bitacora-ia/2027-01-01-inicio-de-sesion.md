@@ -1,4 +1,4 @@
-# 2027-01-01 — Inicio de sesión, tarea 7
+# 2027-01-01 — Inicio de sesión, tareas 7 y 8
 
 **Fase:** Fase 0 – Cimientos · **Tareas / specs:** spec `003-inicio-de-sesion` · **Usuarios:** `rogermasias`
 
@@ -20,6 +20,12 @@ Seguir `/implementar 003` en su rama.
 - **F1, confirmado:** detect-secrets tomaba las etiquetas «Contraseña» y «Password» de dos tests por secretos. Se corrigió en una vuelta, sin excepciones en los controles.
 - El autor aprobó actualizar los tests de la spec 002 que fijaban la lista de textos, solo añadiendo, y lo mismo con cualquier otro caso así en lo que queda de la spec.
 
+### Bloque 2: la tarea 8 (pedido por `rogermasias`)
+
+- El juego pasa por el inicio de sesión: carga, login y pantalla provisional. Instrucciones de arranque en el README, `.env.example` y `sin-uv.md`.
+- En rojo, 24 tests. Al cerrar, 1143 tests y quality gate en verde.
+- **Dos fallos en las instrucciones que había escrito la IA, confirmados:** sin `.env`, la orden de arranque falla en vez de abrir el juego, y una contraseña con apóstrofo acaba impresa en la terminal. Corregidos los textos; el código no cambió.
+
 ## Decisiones tomadas
 
 Ninguna nueva.
@@ -34,4 +40,4 @@ Ninguna.
 
 ## Siguiente paso
 
-- Tarea 8 de la spec 003: conectar la pantalla en `main.py` y explicar cómo arrancar.
+- Trazabilidad, panel final y unificador de la spec 003.

@@ -42,6 +42,28 @@ Por qué son dos instalaciones:
 
 Como con uv, la carpeta `.venv` no se sincroniza con Synology Drive ni se versiona.
 
+### La cuenta de desarrollo
+
+Sin uv no se lee el fichero `.env`: las dos variables se definen en la terminal antes de arrancar el juego, y solo duran mientras esa terminal siga abierta. La contraseña va entre comillas simples y no puede llevar apóstrofos (`'`).
+
+En PowerShell:
+
+```powershell
+$env:YUNQUE_DEV_EMAIL = 'tu-correo@example.com'
+$env:YUNQUE_DEV_PASSWORD = '<tu-contraseña>'
+python -m yunque
+```
+
+En Linux o macOS:
+
+```bash
+export YUNQUE_DEV_EMAIL='tu-correo@example.com'
+export YUNQUE_DEV_PASSWORD='<tu-contraseña>'
+python -m yunque
+```
+
+La terminal puede guardar estos comandos en su historial: usa una contraseña inventada solo para desarrollo.
+
 ## 2. Comandos del día a día
 
 Con el entorno activado:
@@ -49,7 +71,7 @@ Con el entorno activado:
 | Con uv | Sin uv |
 |---|---|
 | `uv sync` | Las dos instalaciones del apartado 1 |
-| `uv run --package yunque python -m yunque` | `python -m yunque` |
+| `uv run --env-file .env --package yunque python -m yunque` | `python -m yunque`, con las variables definidas en la terminal |
 | `uv run pytest --cov` | `python -m pytest --cov` |
 | `uv run ruff check .` y `uv run ruff format --check .` | `ruff check .` y `ruff format --check .` |
 | `uv run mypy` | `mypy` |

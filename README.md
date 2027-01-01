@@ -62,14 +62,25 @@ El código vive en [core/](core/README.md) (las reglas del juego), [game/](game/
 
 ### Instalar y ejecutar
 
-> De momento solo se ve la pantalla de carga: todavía no hay juego.
+> De momento se ven la pantalla de carga y el inicio de sesión: todavía no hay juego.
 
 Se instala y se ejecuta así, con Python 3.12 y [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync
-uv run --package yunque python -m yunque
+uv run --env-file .env --package yunque python -m yunque
 ```
+
+Antes de ejecutarlo, copia `.env.example` a `.env` y rellena el correo y la contraseña de la cuenta de desarrollo, con la contraseña entre comillas simples:
+
+```bash
+YUNQUE_DEV_EMAIL=tu-correo@example.com
+YUNQUE_DEV_PASSWORD='<tu-contraseña>'
+```
+
+Esa cuenta solo existe en tu equipo: no la uses con una contraseña que tengas en otro sitio, y no subas el `.env` a Git. La contraseña no puede llevar apóstrofos (`'`): uv podría leerla mal o mostrarla en la terminal.
+
+El fichero `.env` tiene que existir: sin él, uv no arranca el juego. Si las dos variables están vacías, o si ejecutas el juego sin `--env-file .env`, se abre, pero avisa de que no hay ninguna cuenta y no deja pasar del inicio de sesión.
 
 También se podrá instalar sin uv, solo con `venv` y `pip`: ver [docs/entorno/sin-uv.md](docs/entorno/sin-uv.md).
 
