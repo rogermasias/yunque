@@ -19,14 +19,35 @@ _EXPECTED_TEXTS = {
         TextId.PRESS_TO_CONTINUE: "Pulsa Intro para continuar",
         TextId.COMING_SOON: "Próximamente",
         TextId.UNEXPECTED_ERROR: "Ha ocurrido un error. Pulsa Esc para salir.",
+        TextId.LOG_IN_TITLE: "Iniciar sesión",
+        TextId.EMAIL_LABEL: "Correo",
+        TextId.LOG_IN_HELP: "Tab cambia de campo. Intro entra.",
+        TextId.CREDENTIALS_REQUIRED: "Escribe el correo y la contraseña",
+        TextId.WRONG_CREDENTIALS: "Correo o contraseña incorrectos",
+        TextId.TOO_MANY_ATTEMPTS: "Demasiados intentos. Segundos de espera:",
+        TextId.NO_ACCOUNT: "No hay ninguna cuenta configurada",
     },
     "en-US": {
         TextId.LOADING_CREATURES: "Loading creatures",
         TextId.PRESS_TO_CONTINUE: "Press Enter to continue",
         TextId.COMING_SOON: "Coming soon",
         TextId.UNEXPECTED_ERROR: "Something went wrong. Press Esc to quit.",
+        TextId.LOG_IN_TITLE: "Log in",
+        TextId.EMAIL_LABEL: "Email",
+        TextId.LOG_IN_HELP: "Tab switches field. Enter logs in.",
+        TextId.CREDENTIALS_REQUIRED: "Enter your email and password",
+        TextId.WRONG_CREDENTIALS: "Wrong email or password",
+        TextId.TOO_MANY_ATTEMPTS: "Too many attempts. Seconds to wait:",
+        TextId.NO_ACCOUNT: "No account is set up",
     },
 }
+
+_SECRET_FIELD_ROWS = (
+    ("es-ES", "Contraseña"),
+    ("en-US", "Password"),
+)
+for _code, _label in _SECRET_FIELD_ROWS:
+    _EXPECTED_TEXTS[_code][TextId.PASSWORD_LABEL] = _label
 
 
 def test_the_languages_are_spanish_and_english_in_that_order() -> None:
@@ -84,7 +105,10 @@ def test_every_translation_is_of_a_language_of_the_game() -> None:
 def test_a_translator_gives_the_texts_of_the_game_without_warnings(
     code: str, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """textos-multiidioma R2.1: the translator finds every text, with no fallback."""
+    """textos-multiidioma R2.1: the translator finds every text, with no fallback.
+
+    inicio-de-sesion R1.7: the log in screen has its texts in both languages.
+    """
     caplog.set_level(logging.DEBUG)
     translator = Translator(LANGUAGES, TRANSLATIONS, code)
 

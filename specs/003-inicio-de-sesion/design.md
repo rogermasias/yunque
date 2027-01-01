@@ -217,7 +217,7 @@ Los tests de `LogIn` usan un hash falso y rápido. Argon2id real, solo en los de
 
 Cambian los tests de las specs 001 y 002 que esperan "Próximamente" justo después de la carga, porque ahora está el inicio de sesión en medio. No se les quita ninguna comprobación. En la 001 se anota que la Escena_Siguiente es ahora la de inicio de sesión.
 
-Antes, en la tarea 6, cambian los de `test_read_input.py` (001), que comparan el `InputState` entero: a lo esperado se suman los campos nuevos (aprobado por `rogermasias` el 2026-12-31).
+Antes, en la tarea 6, cambian los de `test_read_input.py` (001), que comparan el `InputState` entero: a lo esperado se suman los campos nuevos (aprobado por `rogermasias` el 2026-12-31). Lo mismo, en la tarea 7, con los de la 002 que fijan la lista de textos, y en lo que queda de la spec con cualquier otra lista que este diseño amplíe.
 
 **A mano, porque sin ventana no se puede comprobar:** `@` con AltGr, las tildes y la `ñ`.
 

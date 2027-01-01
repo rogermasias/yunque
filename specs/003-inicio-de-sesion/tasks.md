@@ -10,7 +10,7 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
 
 **Instalación:** la tarea 4 se detiene para que el autor confirme `argon2-cffi` 25.1.0 y sus tres dependencias, con sus licencias comprobadas.
 
-**Tests de las specs 001 y 002:** en la tarea 8 cambian los que esperan la pantalla provisional justo después de la carga. No se les quita ninguna comprobación. En la tarea 6 cambian también los de `test_read_input.py` (001), que comparan la lectura entera del teclado: a lo esperado se suman los campos nuevos (aprobado por `rogermasias` el 2026-12-31).
+**Tests de las specs 001 y 002:** en la tarea 8 cambian los que esperan la pantalla provisional justo después de la carga. No se les quita ninguna comprobación. En la tarea 6 cambian también los de `test_read_input.py` (001), que comparan la lectura entera del teclado: a lo esperado se suman los campos nuevos (aprobado por `rogermasias` el 2026-12-31). En la tarea 7, los de la 002 que fijan la lista de textos (`test_translator.py` y `test_builtin_translations.py`), y en lo que queda de la spec, cualquier otro que fije una lista que el diseño amplía: solo se añade a lo esperado (aprobado por `rogermasias` el 2026-12-31).
 
 **Datos de los tests:** correos con el dominio reservado `example.com` y contraseñas inventadas, nunca las de una cuenta real.
 
@@ -58,13 +58,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 7. `LogInScene`, sus ocho textos en los dos idiomas y las posiciones en `layout.py` (cubre R1.3, R1.4, R1.5, R1.7, R2.1, R2.3, R2.5, R4.3, R5.4, R6.1 y R6.5) · ficha: `fichas/tarea-07.md` · panel: funcional, arquitectura y seguridad
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 7. `LogInScene`, sus ocho textos en los dos idiomas y las posiciones en `layout.py` (cubre R1.3, R1.4, R1.5, R1.7, R2.1, R2.3, R2.5, R4.3, R5.4, R6.1 y R6.5) · ficha: `fichas/tarea-07.md` · panel: funcional, arquitectura y seguridad
+  - [x] Ficha (especificador), con los especialistas que actúan
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
+  - [x] Commit en la rama
 - [ ] 8. `main.py`: la escena entre la carga y la provisional, y las variables de entorno. Cómo arrancar, en el `README.md` y en `docs/entorno/sin-uv.md` (cubre R1.1, R1.2, R1.6 y R4.1) · ficha: `fichas/tarea-08.md` · panel: funcional, arquitectura y seguridad
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)

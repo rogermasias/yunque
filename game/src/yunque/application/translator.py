@@ -3,7 +3,7 @@
 import logging
 from collections.abc import Iterable
 from dataclasses import dataclass
-from enum import StrEnum
+from enum import StrEnum, auto
 
 from yunque.application.languages import Language, Languages
 
@@ -13,10 +13,18 @@ _logger = logging.getLogger(__name__)
 class TextId(StrEnum):
     """Identifier of a text shown to the player."""
 
-    LOADING_CREATURES = "loading_creatures"
-    PRESS_TO_CONTINUE = "press_to_continue"
-    COMING_SOON = "coming_soon"
-    UNEXPECTED_ERROR = "unexpected_error"
+    LOADING_CREATURES = auto()
+    PRESS_TO_CONTINUE = auto()
+    COMING_SOON = auto()
+    UNEXPECTED_ERROR = auto()
+    LOG_IN_TITLE = auto()
+    EMAIL_LABEL = auto()
+    PASSWORD_LABEL = auto()
+    LOG_IN_HELP = auto()
+    CREDENTIALS_REQUIRED = auto()
+    WRONG_CREDENTIALS = auto()
+    TOO_MANY_ATTEMPTS = auto()
+    NO_ACCOUNT = auto()
 
 
 @dataclass(frozen=True)

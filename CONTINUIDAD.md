@@ -3,7 +3,7 @@
 > **Punto de entrada para retomar el trabajo en una sesión nueva.**
 > El hook `SessionStart` (`.claude/settings.json`) lo carga solo al empezar, al retomar y después de cada resumen automático.
 > Se actualiza al cerrar cada bloque de trabajo y, al final de la sesión, con `/cierre` (decisión 0018).
-> **Última actualización:** 2026-12-31 (sesión 8).
+> **Última actualización:** 2027-01-01 (sesión 8).
 
 ## Cómo retomar (instrucciones para Claude)
 
@@ -20,7 +20,7 @@
 - **Autoría (decisión 0021):** todos los registros llevan el usuario de Git (`rogermasias`), que el hook muestra al empezar. Solo el nombre, nunca el email.
 - **Hecho:**
   - `plan/` (índice y Fase 0);
-  - `specs/` en la raíz, con su índice `specs/README.md` (decisión 0025). La primera spec, `specs/001-pantalla-de-carga/`, está **aprobada** (2026-12-29): `requirements.md` (el autor aceptó las ocho propuestas de los puntos de duda), `design.md` y `tasks.md`, subidas a `main`. El 2026-12-29 cambió con la decisión 0035 (los dibujos de las criaturas son datos y el catálogo vive en memoria), y el autor aprobó los tres ficheros ese mismo día. **Implementada** ese día e **integrada en `main`** el 2026-12-30 (`98503e3`), con su rama ya borrada en local y en GitHub. La segunda, `specs/002-textos-multiidioma/`, está **implementada e integrada en `main`** (2026-12-30, `073c0f8`). La tercera, `specs/003-inicio-de-sesion/`, está **en implementación** en su rama (tareas 1 a 6 de 8);
+  - `specs/` en la raíz, con su índice `specs/README.md` (decisión 0025). La primera spec, `specs/001-pantalla-de-carga/`, está **aprobada** (2026-12-29): `requirements.md` (el autor aceptó las ocho propuestas de los puntos de duda), `design.md` y `tasks.md`, subidas a `main`. El 2026-12-29 cambió con la decisión 0035 (los dibujos de las criaturas son datos y el catálogo vive en memoria), y el autor aprobó los tres ficheros ese mismo día. **Implementada** ese día e **integrada en `main`** el 2026-12-30 (`98503e3`), con su rama ya borrada en local y en GitHub. La segunda, `specs/002-textos-multiidioma/`, está **implementada e integrada en `main`** (2026-12-30, `073c0f8`). La tercera, `specs/003-inicio-de-sesion/`, está **en implementación** en su rama (tareas 1 a 7 de 8);
   - `CLAUDE.md`, con "Reglas estables", "Automatismos" y "Matriz de propagación" (decisión 0018);
   - 10 skills en `.claude/skills/`: `estado`, `fase`, `spec`, `implementar`, `revision-arquitectura`, `revision-seguridad`, `decision`, `bitacora`, `coherencia`, `cierre`;
   - 7 agentes en `.claude/agents/` para el bucle de `/implementar` (decisiones 0024, 0030 y 0031): `tester` y `generador` (Sonnet); el panel de evaluación, con `evaluador` (funcional, Opus), `evaluador-arquitectura` (Sonnet), `evaluador-seguridad` (Opus) y `verificador` (Opus); y `unificador` (Sonnet). Claude Code ya reconocía los tres primeros; los cuatro nuevos se comprueban con `/agents`. El bucle se probó con la spec 001 (2026-12-29);
@@ -36,15 +36,15 @@
   - en curso también: 6 (repositorio en GitHub y CI). El repositorio ya está en GitHub, con el primer push, `LICENSE` y el README de la raíz; falta el CI;
   - en curso también: 10 (esqueleto andante), con la spec 001 integrada; falta la 004, el movimiento por la cuadrícula;
   - hecha: la spec 002, `textos-multiidioma` (decisión 0036), integrada en `main` el 2026-12-30. Su rama está borrada en local y en GitHub;
-  - en curso también: la spec 003, `inicio-de-sesion` (decisión 0038), aprobada el 2026-12-30 y en implementación en la rama `spec/003-inicio-de-sesion`, sin integrar. Hechas las tareas 1 a 6 de 8 (correo y usuario; espera tras fallos; caso de uso `LogIn`; `Argon2PasswordHasher`, con `argon2-cffi` ya instalado; cuentas en memoria, cuenta de desarrollo y `.env.example`; lectura del teclado y campo de texto). **La siguiente es la tarea 7**;
+  - en curso también: la spec 003, `inicio-de-sesion` (decisión 0038), aprobada el 2026-12-30 y en implementación en la rama `spec/003-inicio-de-sesion`, sin integrar. Hechas las tareas 1 a 7 de 8 (correo y usuario; espera tras fallos; caso de uso `LogIn`; `Argon2PasswordHasher`, con `argon2-cffi` ya instalado; cuentas en memoria, cuenta de desarrollo y `.env.example`; lectura del teclado y campo de texto; pantalla de inicio de sesión, aún sin conectar al juego). **La siguiente es la tarea 8**;
   - pendiente: 11 (cierre de fase).
-- **Entorno:** el juego se abre con `uv run --package yunque python -m yunque`. Al cerrar la sesión 7, `main` tenía 695 tests, y la rama `spec/003-inicio-de-sesion` tiene ahora 1032, con cobertura del 100 % y el quality gate en verde. La rama trae una dependencia nueva: después de cambiarse a ella, `uv sync`. El commit de la spec en `main` (`238166f`) ya está en `origin/main`.
+- **Entorno:** el juego se abre con `uv run --package yunque python -m yunque`. Al cerrar la sesión 7, `main` tenía 695 tests, y la rama `spec/003-inicio-de-sesion` tiene ahora 1119, con cobertura del 99,91 % (100 % en `core/`) y el quality gate en verde. La rama trae una dependencia nueva: después de cambiarse a ella, `uv sync`. El commit de la spec en `main` (`238166f`) ya está en `origin/main`.
 
 ## Siguiente paso recomendado
 
 Propón estas opciones al autor, en este orden, y deja que elija:
 
-1. **Spec 003 `inicio-de-sesion`**: seguir `/implementar 003` en su rama, `spec/003-inicio-de-sesion`, desde la tarea 7 (la pantalla de inicio de sesión). Para la tarea 8, según las fichas de `specs/003-inicio-de-sesion/fichas/`: debe haber un solo `AttemptLimiter` por ejecución, y las instrucciones de arranque tienen que decir que la contraseña del `.env` va entre comillas simples. Después, la `004-movimiento-en-cuadricula` (tarea 10), la segunda parte del esqueleto andante, y una spec para crear cuentas.
+1. **Spec 003 `inicio-de-sesion`**: seguir `/implementar 003` en su rama, `spec/003-inicio-de-sesion`, desde la tarea 8 (conectar la pantalla en `main.py` y explicar cómo arrancar). Para la tarea 8, según las fichas de `specs/003-inicio-de-sesion/fichas/`: debe haber un solo `AttemptLimiter` por ejecución, y las instrucciones de arranque tienen que decir que la contraseña del `.env` va entre comillas simples. Después, la `004-movimiento-en-cuadricula` (tarea 10), la segunda parte del esqueleto andante, y una spec para crear cuentas.
 2. **Tarea 2**, completar `plan/00-global/`:
    - `vision.md`: objetivo, alcance y lo que queda fuera;
    - `requirements.md`: requisitos transversales de arquitectura, calidad y seguridad, en formato EARS (`global R<n>.<m>`).

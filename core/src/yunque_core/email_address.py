@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from typing import Final
 
-_MAX_LENGTH: Final = 254
+MAX_EMAIL_LENGTH: Final = 254
 _SEPARATOR: Final = "@"
 _SPACE: Final = " "
 
@@ -68,8 +68,8 @@ def _check_is_normalised(value: str) -> None:
 
 
 def _check_length(value: str) -> None:
-    if len(value) > _MAX_LENGTH:
-        raise InvalidEmailError(f"email must have at most {_MAX_LENGTH} characters")
+    if len(value) > MAX_EMAIL_LENGTH:
+        raise InvalidEmailError(f"email must have at most {MAX_EMAIL_LENGTH} characters")
 
 
 def _check_characters(value: str) -> None:
