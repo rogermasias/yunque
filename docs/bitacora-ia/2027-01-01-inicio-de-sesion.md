@@ -36,7 +36,7 @@ Seguir `/implementar 003` en su rama.
 
 - Trazabilidad: los 37 criterios están citados en algún test.
 - Documentación al día: la spec queda `Implementada`, con la nota sobre la Escena_Siguiente en la spec 001.
-- El `unificador` encontró que el detalle del plan y esta entrada se habían quedado atrás. Se corrigieron.
+- El `unificador` encontró que el detalle del plan y esta entrada se habían quedado atrás. Se corrigieron y dio la rama por lista para integrar.
 
 ## Decisiones tomadas
 
@@ -52,4 +52,4 @@ Seguir `/implementar 003` en su rama.
 
 ## Siguiente paso
 
-- Unificador, prueba a mano del autor y su «integra».
+- Prueba a mano del autor y su «integra».

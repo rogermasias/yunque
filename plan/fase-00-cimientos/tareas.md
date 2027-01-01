@@ -162,7 +162,7 @@ Pedida por `rogermasias` el 2026-12-30, con la decisión [0038](../../docs/decis
 - [x] `requirements.md`, `design.md` y `tasks.md` (8 tareas de código), aprobados por `rogermasias` el 2026-12-30.
 - [x] El autor sube la spec a `main` (`238166f`).
 - [x] Implementarla en la rama `spec/003-inicio-de-sesion`; `argon2-cffi` se instala con la confirmación del autor. Hechas las 9 tareas de código (del 2026-12-30 al 2027-01-01), con `argon2-cffi` instalado tras la confirmación de `rogermasias`; la trazabilidad y el panel final, también hechos, con la tarea 12 (sin capturas de Pyxel en el inicio de sesión, decisión [0039](../../docs/decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md)).
-- [ ] Unificador.
+- [x] Unificador: lista para integrar (2027-01-01).
 - [ ] Prueba a mano del autor e integrarla cuando diga "integra".
 
 ### 11. Cierre de la Fase 0 — Pendiente
