@@ -161,7 +161,7 @@ Pedida por `rogermasias` el 2026-12-30, con la decisión 0036. El juego muestra 
 Pedida por `rogermasias` el 2026-12-30, con la decisión [0038](../../docs/decisiones/0038-inicio-de-sesion-local.md). El jugador entra en el juego con su correo y su contraseña, comprobados en local.
 - [x] `requirements.md`, `design.md` y `tasks.md` (8 tareas de código), aprobados por `rogermasias` el 2026-12-30.
 - [ ] El autor sube la spec a `main`.
-- [ ] Implementarla en la rama `spec/003-inicio-de-sesion`; `argon2-cffi` se instala con la confirmación del autor. Hechas las 8 tareas de código (del 2026-12-30 al 2027-01-01), con `argon2-cffi` instalado tras la confirmación de `rogermasias`; quedan la trazabilidad, el panel final y el unificador.
+- [ ] Implementarla en la rama `spec/003-inicio-de-sesion`; `argon2-cffi` se instala con la confirmación del autor. Hechas las 9 tareas de código (del 2026-12-30 al 2027-01-01), con `argon2-cffi` instalado tras la confirmación de `rogermasias`; quedan la trazabilidad, el panel final y el unificador.
 - [ ] Prueba a mano del autor e integrarla cuando diga "integra".
 
 ### 11. Cierre de la Fase 0 — Pendiente

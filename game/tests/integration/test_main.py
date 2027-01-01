@@ -916,3 +916,54 @@ def test_the_password_of_the_variables_is_taken_exactly_as_written(
     another = loading.update(InputState(confirm=True))
     assert another is not None
     assert isinstance(send(another, EMAIL, phrase), ComingSoonScene)
+
+
+@pytest.mark.usefixtures("development_account")
+def test_the_real_game_blocks_the_captures_only_on_the_log_in() -> None:
+    """inicio-de-sesion R5.6 and R5.7: from the first update of the log in to the one leaving it.
+
+    Alt is held on the ticks without Enter and never with a number, so Pyxel writes nothing.
+    """
+    result = run_scripted_game(
+        """
+import sys
+
+discards, released = [], []
+real_reset = pyxel.reset_screencast
+recorded_play = pyxel.run
+
+
+def reset():
+    discards.append(tick)
+    real_reset()
+
+
+def play_with_alt(update, draw):
+    def held_update():
+        held = tick not in PRESSED
+        pyxel.set_btn(pyxel.KEY_ALT, held)
+        update()
+        # ``btn`` stays true until the flip for a key pressed and released on this frame.
+        if held and pyxel.btnr(pyxel.KEY_ALT):
+            released.append(tick)
+
+    recorded_play(held_update, draw)
+
+
+def report(frames):
+    print("CAPTURE", json.dumps([discards, released]), file=sys.stderr)
+    print(json.dumps(frames), flush=True)
+
+
+pyxel.reset_screencast = reset
+pyxel.run = play_with_alt
+"""
+    )
+
+    [line] = [line for line in result.stderr.splitlines() if line.startswith("CAPTURE ")]
+    discards, released = json.loads(line.removeprefix("CAPTURE "))
+    frames = json.loads(result.stdout.strip().splitlines()[-1])
+    assert frames[-1]["texts"] == ["Próximamente"], "the game did not go past the log in"
+    # The log in is returned on tick 75 and left on tick 80, on which Alt is not held.
+    assert discards == [76, 77, 78, 79, 80]
+    assert released == [76, 77, 78, 79]

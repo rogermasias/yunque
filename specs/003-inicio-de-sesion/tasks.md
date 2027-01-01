@@ -72,10 +72,18 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
   - [x] Commit en la rama
+- [x] 12. Escenas privadas: anular las capturas de Pyxel en el inicio de sesión (cubre R5.6 y R5.7) · ficha: `fichas/tarea-12.md` · panel: funcional, arquitectura y seguridad · añadida el 2027-01-01, tras el panel final ([decisión 0039](../../docs/decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md)), y aprobada por `rogermasias`
+  - [x] Ficha (especificador), con los especialistas que actúan
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 9. Trazabilidad: cada criterio de `requirements.md` (de R1.1 a R6.6) aparece en el docstring de al menos un test
 - [ ] 10. Panel final sobre la spec entera (decisión 0031) y documentación al día: esta spec, `specs/README.md`, la nota sobre la Escena_Siguiente en la 001, el plan, la bitácora y `CONTINUIDAD.md`
 - [ ] 11. Unificador: lista de integración en verde e informe al autor. El merge, cuando el autor diga "integra" (decisión 0030). Antes, el autor prueba a mano:
   - entrar con la cuenta de desarrollo, escribiendo `@` con AltGr;
   - escribir tildes y `ñ`;
+  - escribir `#` y `|` con AltGr y mirar que no aparecen ficheros en el escritorio; después de entrar, Alt+3, y que el GIF no enseña el inicio de sesión;
   - fallar 5 veces y ver la espera;
   - arrancar sin las variables y ver el aviso

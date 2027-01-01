@@ -1,4 +1,4 @@
-# 2027-01-01 — Inicio de sesión, tareas 7 y 8
+# 2027-01-01 — Inicio de sesión, tareas 7, 8 y 12
 
 **Fase:** Fase 0 – Cimientos · **Tareas / specs:** spec `003-inicio-de-sesion` · **Usuarios:** `rogermasias`
 
@@ -26,13 +26,19 @@ Seguir `/implementar 003` en su rama.
 - En rojo, 24 tests. Al cerrar, 1143 tests y quality gate en verde.
 - **Dos fallos en las instrucciones que había escrito la IA, confirmados:** sin `.env`, la orden de arranque falla en vez de abrir el juego, y una contraseña con apóstrofo acaba impresa en la terminal. Corregidos los textos; el código no cambió.
 
+### Bloque 3: panel final y tarea 12 (pedido por `rogermasias`)
+
+- El panel final sobre toda la rama encontró que Pyxel toma AltGr por Alt: al escribir `#` o `|`, guardaba en el escritorio una imagen del inicio de sesión. Se reprodujo con la escritura interceptada.
+- El autor propuso prohibir esos caracteres. La IA comprobó que no servía, porque Pyxel actúa antes de que el juego vea el carácter, y propuso proteger solo esa pantalla.
+- Tarea 12: 14 tests en rojo y, al cerrar, 1161 en verde. Un test del propio rojo estaba mal medido y lo corrigió el `tester` sin cambiar lo esperado.
+
 ## Decisiones tomadas
 
-Ninguna nueva.
+- [0039](../decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md): las pantallas con datos sensibles se declaran privadas y en ellas se anulan las capturas de Pyxel.
 
 ## Correcciones del autor
 
-Ninguna.
+- Pidió que el problema de las capturas se le explicara sin jerga: la primera explicación no se entendía.
 
 ## Aprendizajes y prompts útiles
 

@@ -234,6 +234,7 @@ Reglas de codificación segura:
   - solo HTTPS y modo debug apagado;
   - `pip-audit` en verde antes de desplegar;
   - límite de gasto y alertas en el proveedor.
+- Capturas de Pyxel (decisión 0039): una escena que muestre datos sensibles se declara privada, para que sus atajos no guarden imágenes en el escritorio.
 - Contraseñas (decisión 0038): solo se guarda su hash, con Argon2id, una sal por cuenta y, como mínimo, los parámetros de OWASP. Ni la contraseña, ni el hash, ni el correo van a logs, errores o `repr`. El mismo mensaje y el mismo trabajo si falla el correo o la contraseña, y una espera después de varios fallos. Las de desarrollo, en `.env`, nunca en el código. Referencia: A04 y A07 de OWASP Top 10 2025.
 - La clave de IA del jugador (BYOK) solo se guarda en el almacén de credenciales del sistema operativo. Nunca va a ficheros, logs, prompts ni a nuestro servidor. Todo lo que genera la IA se valida contra el esquema y las reglas del dominio. Los tests y el CI no llaman a ninguna IA real (decisión 0016).
 - Referencias: OWASP Top 10 2025; con el backend, OWASP API Security Top 10 2023; con la generación con IA, **OWASP GenAI LLM Top 10 2026** (numeración del máster). Ver `/revision-seguridad`.

@@ -1,6 +1,6 @@
 """Port of a scene: one screen of the game."""
 
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 from yunque.presentation.shared.input import InputState
 from yunque.presentation.shared.screen import Screen
@@ -16,3 +16,10 @@ class Scene(Protocol):
     def draw(self, screen: Screen) -> None:
         """Draw the current state on ``screen``."""
         ...
+
+
+@runtime_checkable
+class PrivateScene(Protocol):
+    """A scene that shows data that must not end up in a screen capture."""
+
+    private: bool

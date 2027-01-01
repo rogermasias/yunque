@@ -11,9 +11,10 @@ from yunque.application.attempt_limiter import AttemptLimiter
 from yunque.application.credential_store import Credential
 from yunque.application.log_in import LogIn
 from yunque.presentation import layout
+from yunque.presentation.app import App
 from yunque.presentation.scenes.log_in_scene import LogInScene
 from yunque.presentation.shared.input import InputState
-from yunque.presentation.shared.scene import Scene
+from yunque.presentation.shared.scene import PrivateScene, Scene
 from yunque.presentation.shared.screen import Screen
 from yunque_core.email_address import EmailAddress
 from yunque_core.user import User
@@ -117,6 +118,18 @@ class NextScene:
 
     def draw(self, screen: Screen) -> None:
         """Draw nothing."""
+
+
+class FakeKeyboard:
+    """Input of the ``App``, set by the test before each frame."""
+
+    def __init__(self) -> None:
+        """Start with no key pressed."""
+        self.state = InputState(confirm=False)
+
+    def __call__(self) -> InputState:
+        """Return the input of the current frame."""
+        return self.state
 
 
 class Form:
@@ -622,3 +635,67 @@ def test_no_message_is_left_after_a_wait_that_swallowed_the_last_submit() -> Non
     form.clock.advance(30)
 
     assert form.message() is None
+
+
+def _app_over(form: Form) -> tuple[App, list[str], FakeKeyboard]:
+    """The real ``App`` on the form, with the calls that block the captures recorded."""
+    blocked: list[str] = []
+    keyboard = FakeKeyboard()
+    app = App(
+        form.scene,
+        RecordingScreen(),
+        keyboard,
+        NextScene(),
+        block_capture=lambda: blocked.append("block"),
+    )
+    return app, blocked, keyboard
+
+
+def test_the_log_in_scene_is_private() -> None:
+    """inicio-de-sesion R5.6: it shows the email, so it must not be captured."""
+    scene = Form().scene
+
+    assert isinstance(scene, PrivateScene)
+    assert scene.private is True
+
+
+def test_the_captures_stay_blocked_after_space_and_after_failed_attempts() -> None:
+    """inicio-de-sesion R5.6 and R5.7: while the player does not leave, it stays protected."""
+    app, blocked, keyboard = _app_over(Form())
+    frames = [
+        InputState(confirm=False, text=EMAIL),
+        InputState(confirm=True, text=" "),
+        InputState(confirm=True, submit=True),
+        InputState(confirm=False, next_field=True),
+        InputState(confirm=False, text=BAD_PHRASE),
+        InputState(confirm=True, submit=True),
+        InputState(confirm=False),
+    ]
+
+    for count, state in enumerate(frames, start=1):
+        keyboard.state = state
+        app.update()
+        assert len(blocked) == count
+
+
+def test_the_captures_are_blocked_on_the_frame_of_the_log_in_and_not_after_it() -> None:
+    """inicio-de-sesion R5.7: the recording is discarded on the frame that leaves the form."""
+    form = Form()
+    app, blocked, keyboard = _app_over(form)
+    for state in (
+        InputState(confirm=False, text=EMAIL),
+        InputState(confirm=False, next_field=True),
+        InputState(confirm=False, text=GOOD_PHRASE),
+    ):
+        keyboard.state = state
+        app.update()
+
+    keyboard.state = InputState(confirm=True, submit=True)
+    app.update()
+
+    assert form.built == 1
+    assert len(blocked) == 4
+    keyboard.state = InputState(confirm=False)
+    app.update()
+    app.update()
+    assert len(blocked) == 4

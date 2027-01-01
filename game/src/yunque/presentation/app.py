@@ -6,8 +6,9 @@ from typing import Final
 
 import pyxel
 
+from yunque.presentation.shared.capture import block_capture
 from yunque.presentation.shared.input import InputState
-from yunque.presentation.shared.scene import Scene
+from yunque.presentation.shared.scene import PrivateScene, Scene
 from yunque.presentation.shared.screen import Screen
 
 _logger: Final = logging.getLogger(__name__)
@@ -22,6 +23,7 @@ class App:
         screen: Screen,
         read_input: Callable[[], InputState],
         error_scene: Scene,
+        block_capture: Callable[[], None] = block_capture,
     ) -> None:
         """Start on ``first_scene``.
 
@@ -31,19 +33,24 @@ class App:
             read_input: Source of the actions of the player on each frame.
             error_scene: Scene shown after an unexpected error. It may also be
                 ``first_scene``.
+            block_capture: Called before each update of a private scene.
         """
         self._scene = first_scene
         self._screen = screen
         self._read_input = read_input
         self._error_scene = error_scene
+        self._block_capture = block_capture
 
     def update(self) -> None:
         """Read the input, update the current scene and switch if it asks to.
 
+        On a private scene the captures are blocked before anything else.
         An ``Exception`` is logged and replaces the scene with the error scene. Once
         the error scene is shown, exceptions are not caught.
         """
         try:
+            # Before reading the input, so that a failure there leaves nothing recorded.
+            self._protect_scene()
             following = self._scene.update(self._read_input())
         except Exception:
             if self._showing_error():
@@ -71,6 +78,11 @@ class App:
     def run(self) -> None:
         """Hand ``update`` and ``draw`` over to the Pyxel loop."""
         pyxel.run(self.update, self.draw)
+
+    def _protect_scene(self) -> None:
+        """Block the screen captures if the current scene is private."""
+        if isinstance(self._scene, PrivateScene) and self._scene.private:
+            self._block_capture()
 
     def _showing_error(self) -> bool:
         return self._scene is self._error_scene

@@ -32,6 +32,8 @@ _FIELD_STYLE: Final = TextFieldStyle(
 class LogInScene:
     """``Scene`` with the email and password form that guards the next screen."""
 
+    private: bool = True
+
     def __init__(
         self,
         log_in: LogIn,

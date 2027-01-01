@@ -5,7 +5,7 @@
 | **Fase** | Fase 0 – Cimientos |
 | **Estado** | Aprobado |
 | **Fecha** | 2026-12-30 |
-| **Aprobado por** | `rogermasias` (2026-12-30) |
+| **Aprobado por** | `rogermasias` (2026-12-30; R5.6 y R5.7, el 2027-01-01) |
 
 ## Introducción
 
@@ -37,6 +37,7 @@ Define la Cuenta_De_Desarrollo en su equipo. Hoy es el autor del proyecto.
 - **Campo_Activo**: el campo en el que se escribe.
 - **Intento_Fallido**: un envío con los dos campos rellenos cuyos datos no corresponden a ninguna Cuenta.
 - **Espera**: el tiempo durante el que no se comprueban datos, después de varios Intentos_Fallidos.
+- **Atajos_De_Captura**: los atajos propios de Pyxel que guardan en el escritorio una imagen (Alt+1) o un vídeo de los últimos segundos (Alt+3). En un teclado español, AltGr cuenta como Alt.
 
 Textos nuevos (spec [002](../002-textos-multiidioma/requirements.md)):
 
@@ -182,6 +183,8 @@ Todos están resueltos en "Decisiones".
 3. EL Sistema DEBERÁ no escribir nunca la Contraseña, el Hash_De_Contraseña ni el Correo en el log ni en los mensajes de error.
 4. CUANDO se comprueben unos datos, EL Sistema DEBERÁ vaciar el campo de la Contraseña, sean correctos o no.
 5. SI un Hash_De_Contraseña está dañado o no se puede comprobar, EL Sistema DEBERÁ denegar la entrada y registrarlo en el log, sin su valor.
+6. MIENTRAS se muestre la Pantalla_De_Inicio_De_Sesión, EL Sistema DEBERÁ anular los Atajos_De_Captura, salvo si AltGr o Alt y el número llegan en el mismo fotograma ([decisión 0039](../../docs/decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md)).
+7. CUANDO el Jugador salga de la Pantalla_De_Inicio_De_Sesión, EL Sistema DEBERÁ no conservar imágenes de ella en la grabación de pantalla.
 
 ### Requisito 6: Dificultar que se adivine una Cuenta
 
@@ -212,3 +215,5 @@ Puntos de duda, con las cinco propuestas aceptadas por `rogermasias` el 2026-12-
 3. La Contraseña siempre está oculta.
 4. Sin longitud mínima aquí; irá en la spec de crear cuentas.
 5. El campo de texto se hace en esta spec.
+
+Añadido por `rogermasias` el 2027-01-01, tras el panel final ([decisión 0039](../../docs/decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md)): los Atajos_De_Captura se anulan solo en el inicio de sesión (R5.6 y R5.7), sin prohibir caracteres, y se acepta el caso del mismo fotograma.
