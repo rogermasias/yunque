@@ -38,6 +38,11 @@ Seguir `/implementar 003` en su rama.
 - Documentación al día: la spec queda `Implementada`, con la nota sobre la Escena_Siguiente en la spec 001.
 - El `unificador` encontró que el detalle del plan y esta entrada se habían quedado atrás. Se corrigieron y dio la rama por lista para integrar.
 
+### Bloque 5: integración y cierre (pedido por `rogermasias`)
+
+- `main` subida a GitHub (`d39ed33`) y la rama de la spec borrada en local y en GitHub.
+- Cierre de la sesión: continuidad, plan y coherencia al día.
+
 ## Decisiones tomadas
 
 - [0039](../decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md): las pantallas con datos sensibles se declaran privadas y en ellas se anulan las capturas de Pyxel.
@@ -53,3 +58,4 @@ Seguir `/implementar 003` en su rama.
 ## Siguiente paso
 
 - `rogermasias` la dio por buena y pidió integrarla: merge en `main` (`2011d01`), con 1161 tests en verde.
+- Elegir la siguiente spec: la `004-movimiento-en-cuadricula` o una para crear cuentas.
