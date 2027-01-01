@@ -52,4 +52,4 @@ Seguir `/implementar 003` en su rama.
 
 ## Siguiente paso
 
-- Prueba a mano del autor y su «integra».
+- `rogermasias` la dio por buena y pidió integrarla: merge en `main` (`2011d01`), con 1161 tests en verde.

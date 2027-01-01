@@ -16,7 +16,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | 10 | Esqueleto andante con Pyxel: pantalla de carga y movimiento por la cuadrícula | En curso | `rogermasias` |
 | Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | Hecho (2026-12-30) | `rogermasias` |
 | Spec 002 | [`textos-multiidioma`](../../specs/002-textos-multiidioma/requirements.md) | Hecho (2026-12-30) | `rogermasias` |
-| Spec 003 | [`inicio-de-sesion`](../../specs/003-inicio-de-sesion/requirements.md) | Implementada en su rama, pendiente de integrar | `rogermasias` |
+| Spec 003 | [`inicio-de-sesion`](../../specs/003-inicio-de-sesion/requirements.md) | Integrada en `main` | `rogermasias` |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
 ## Detalle
@@ -157,13 +157,13 @@ Pedida por `rogermasias` el 2026-12-30, con la decisión 0036. El juego muestra 
 - [x] Implementada en la rama `spec/002-textos-multiidioma` (2026-12-30): 5 tareas de código, trazabilidad de los 22 criterios y panel final sin hallazgos.
 - [x] Probada a mano por `rogermasias`, en español e inglés, e integrada en `main` (`073c0f8`, 2026-12-30).
 
-### Spec 003 `inicio-de-sesion` — Implementada en su rama, pendiente de integrar
+### Spec 003 `inicio-de-sesion` — Integrada en `main`
 Pedida por `rogermasias` el 2026-12-30, con la decisión [0038](../../docs/decisiones/0038-inicio-de-sesion-local.md). El jugador entra en el juego con su correo y su contraseña, comprobados en local.
 - [x] `requirements.md`, `design.md` y `tasks.md` (8 tareas de código), aprobados por `rogermasias` el 2026-12-30.
 - [x] El autor sube la spec a `main` (`238166f`).
 - [x] Implementarla en la rama `spec/003-inicio-de-sesion`; `argon2-cffi` se instala con la confirmación del autor. Hechas las 9 tareas de código (del 2026-12-30 al 2027-01-01), con `argon2-cffi` instalado tras la confirmación de `rogermasias`; la trazabilidad y el panel final, también hechos, con la tarea 12 (sin capturas de Pyxel en el inicio de sesión, decisión [0039](../../docs/decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md)).
 - [x] Unificador: lista para integrar (2027-01-01).
-- [ ] Prueba a mano del autor e integrarla cuando diga "integra".
+- [x] El autor la da por buena y pide integrarla (2027-01-01, `2011d01`).
 
 ### 11. Cierre de la Fase 0 — Pendiente
 - [ ] Cumplir todos los criterios de salida del [README](README.md#criterios-de-salida).
