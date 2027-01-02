@@ -87,6 +87,8 @@ class Toolbar:
         self._pointer: tuple[int, int] | None = None
         self._flash_id: str | None = None
         self._flash_left = 0
+        # Position of the marked button in ``_buttons``.
+        self._marked: int | None = None
 
     def show(
         self,
@@ -97,7 +99,7 @@ class Toolbar:
         """Choose the buttons to show, by ``item_id``, and what each one displays.
 
         The order of ``visible`` does not matter. ``show_text`` adds the labels and
-        ``show_shortcut`` the function keys. Any flash ends. Raises ``ValueError`` if an
+        ``show_shortcut`` the function keys. Any flash and mark end. Raises ``ValueError`` if an
         identifier is unknown, and then what was shown does not change.
         """
         unknown = set(visible) - {item.item_id for item in self._items}
@@ -116,6 +118,7 @@ class Toolbar:
             right = button.x - _BUTTON_GAP
         self._buttons = tuple(buttons)
         self._flash_left = 0
+        self._marked = None
 
     def update(self, input_state: InputState) -> None:
         """Advance one frame, reacting to the mouse and the function keys.
@@ -129,22 +132,51 @@ class Toolbar:
         if button is not None:
             self._activate(button)
 
+    @property
+    def has_marked(self) -> bool:
+        """Whether there is a marked button."""
+        return self._marked is not None
+
+    def mark_next(self) -> bool:
+        """Mark the next visible button, from right to left.
+
+        Without a mark, the rightmost one is marked. Returns ``False`` when there is no
+        button left to mark: after the leftmost one, which removes the mark, or when no
+        button is visible.
+        """
+        following = 0 if self._marked is None else self._marked + 1
+        self._marked = following if following < len(self._buttons) else None
+        return self.has_marked
+
+    def activate_marked(self) -> None:
+        """Activate the marked button, which stays marked. Without a mark, do nothing.
+
+        It starts the same flash as a click or a function key. Call it after ``update``
+        so that it wins over both in the same frame.
+        """
+        if self._marked is not None:
+            self._activate(self._buttons[self._marked])
+
     def draw(self, screen: Screen) -> None:
         """Draw the bar, its visible buttons and, on top of them, the pointer."""
         style = self._style
         screen.rect(0, 0, style.width, style.height, style.background_color)
         hovered = self._button_under_pointer()
-        for button in self._buttons:
-            self._draw_button(screen, button, button == hovered)
+        for index, button in enumerate(self._buttons):
+            self._draw_button(screen, button, button == hovered, index == self._marked)
         if self._pointer is not None:
             screen.sprite(*self._pointer, self._pointer_icon, 0, False)
 
-    def _draw_button(self, screen: Screen, button: _PlacedButton, hovered: bool) -> None:
-        """Draw the background of ``button``, if it has one, and then its content."""
+    def _draw_button(
+        self, screen: Screen, button: _PlacedButton, hovered: bool, marked: bool
+    ) -> None:
+        """Draw the background and the border of ``button``, if any, and then its content."""
         style = self._style
         color = self._background_of(button, hovered)
         if color is not None:
             screen.rect(button.x, 0, button.width, style.height, color)
+        if marked:
+            screen.rectb(button.x, 0, button.width, style.height, style.marked_color)
         icon = button.item.icon
         icon_y = (style.height - icon.height) // 2
         screen.sprite(button.x + _PADDING, icon_y, icon, button.item.frame, False)

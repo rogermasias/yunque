@@ -37,13 +37,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 4. `Toolbar`: el botón marcado, con `mark_next`, `activate_marked` y el borde. Quitar la marca en `show` (cubre R4.3, R4.5 y R4.6) · ficha: `fichas/tarea-04.md` · panel: funcional
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 4. `Toolbar`: el botón marcado, con `mark_next`, `activate_marked` y el borde. Quitar la marca en `show` (cubre R4.3, R4.5 y R4.6) · ficha: [fichas/tarea-04.md](fichas/tarea-04.md) · panel: funcional
+  - [x] Ficha (especificador), con los especialistas que actúan
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 5. Los botones del juego: `icons.py`, `game_toolbar.py`, los colores en `layout.py` y los tres textos en los dos idiomas. Cambian `test_translator.py` y `test_builtin_translations.py` (cubre R1.4, R2.4 y R2.5) · ficha: `fichas/tarea-05.md` · panel: funcional y arquitectura
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)

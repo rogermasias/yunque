@@ -741,3 +741,321 @@ def test_the_highlight_moves_with_the_pointer() -> None:
     toolbar.update(frame_input(pointer=HELP_POINT))
 
     assert highlights(toolbar) == [background("help", HOVER)]
+
+
+def border(x: int, width: int = 32) -> tuple[Any, ...]:
+    """Expected call that draws the border of the marked button that starts at ``x``."""
+    return ("rectb", x, 0, width, 21, MARKED)
+
+
+def borders(toolbar: Toolbar) -> list[tuple[Any, ...]]:
+    """Borders drawn by the toolbar."""
+    return [call for call in drawn(toolbar) if call[0] == "rectb"]
+
+
+def marked_toolbar(times: int, visible: list[str] | None = None) -> Toolbar:
+    """Build a shown toolbar and call ``mark_next`` ``times`` times."""
+    toolbar = shown_toolbar(visible)
+    for _ in range(times):
+        toolbar.mark_next()
+    return toolbar
+
+
+def test_mark_next_goes_from_right_to_left_and_starts_over_twice() -> None:
+    """toolbar R4.3: exit, help, online, then no mark, and the same again."""
+    toolbar = shown_toolbar()
+
+    for _ in range(2):
+        for button in ALL_BUTTONS:
+            assert toolbar.mark_next() is True
+            assert toolbar.has_marked is True
+            assert borders(toolbar) == [border(AREAS[button][0])]
+        assert toolbar.mark_next() is False
+        assert toolbar.has_marked is False
+        assert borders(toolbar) == []
+
+
+@pytest.mark.parametrize(
+    ("visible", "positions"),
+    [
+        (["help", "online"], [166, 132]),
+        (["exit", "online"], [166, 132]),
+        (["online"], [166]),
+    ],
+)
+def test_mark_next_skips_hidden_buttons(visible: list[str], positions: list[int]) -> None:
+    """toolbar R4.3: only visible buttons are marked, including a single one."""
+    toolbar = shown_toolbar(visible)
+
+    for x in positions:
+        assert toolbar.mark_next() is True
+        assert borders(toolbar) == [border(x)]
+    assert toolbar.mark_next() is False
+    assert borders(toolbar) == []
+    assert toolbar.mark_next() is True
+    assert borders(toolbar) == [border(positions[0])]
+
+
+@pytest.mark.parametrize("shown", [False, True], ids=["before_show", "all_hidden"])
+def test_mark_next_on_an_empty_bar_marks_nothing(shown: bool) -> None:
+    """toolbar R4.3: without visible buttons there is nothing to mark."""
+    toolbar = make_toolbar()
+    if shown:
+        toolbar.show([])
+
+    assert toolbar.has_marked is False
+    assert toolbar.mark_next() is False
+    assert toolbar.mark_next() is False
+    assert toolbar.has_marked is False
+    assert borders(toolbar) == []
+
+
+def test_there_is_no_mark_after_creating_or_showing_the_bar() -> None:
+    """toolbar R4.3: a new bar, shown or not, has no marked button and no border."""
+    assert make_toolbar().has_marked is False
+    toolbar = shown_toolbar()
+
+    assert toolbar.has_marked is False
+    assert borders(toolbar) == []
+
+
+def test_showing_again_removes_the_mark() -> None:
+    """toolbar R4.3: after a new ``show`` the walk starts at the rightmost button."""
+    toolbar = marked_toolbar(2)
+    toolbar.show(ALL_BUTTONS)
+
+    assert toolbar.has_marked is False
+    assert borders(toolbar) == []
+    assert toolbar.mark_next() is True
+    assert borders(toolbar) == [border(166)]
+
+
+def test_a_rejected_show_keeps_the_mark() -> None:
+    """toolbar R4.3: a ``show`` with an unknown identifier does not move the mark."""
+    toolbar = marked_toolbar(2)
+
+    with pytest.raises(ValueError):
+        toolbar.show(["exit", "unknown"])
+
+    assert toolbar.has_marked is True
+    assert borders(toolbar) == [border(132)]
+    assert toolbar.mark_next() is True
+    assert borders(toolbar) == [border(98)]
+
+
+@pytest.mark.parametrize(
+    ("show_text", "show_shortcut", "expected"),
+    [
+        (True, True, border(144, 54)),
+        (False, False, border(178, 20)),
+    ],
+    ids=["labelled", "icon_only"],
+)
+def test_the_border_covers_the_whole_rectangle_of_the_button(
+    show_text: bool, show_shortcut: bool, expected: tuple[Any, ...]
+) -> None:
+    """toolbar R4.5: the border has the rectangle that the mouse responds to."""
+    toolbar = make_toolbar()
+    toolbar.show(["exit"], show_text=show_text, show_shortcut=show_shortcut)
+    toolbar.mark_next()
+
+    assert borders(toolbar) == [expected]
+
+
+def test_the_border_goes_before_the_content_of_its_button() -> None:
+    """toolbar R4.5: only the marked button has a border, drawn under its icon."""
+    toolbar = marked_toolbar(2, ["exit", "help"])
+
+    assert drawn(toolbar) == [
+        STRIP,
+        icon_at(168, EXIT),
+        text_at(186, "F4"),
+        border(132),
+        icon_at(134, HELP),
+        text_at(152, "F3"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("activation", "color"),
+    [
+        (frame_input(pointer=EXIT_POINT), HOVER),
+        (frame_input(pointer=EXIT_POINT, click=True), FLASH),
+    ],
+    ids=["hover", "flash"],
+)
+def test_the_border_goes_between_the_background_and_the_icon(
+    activation: InputState, color: int
+) -> None:
+    """toolbar R4.5: the border is drawn over the hover or flash background."""
+    toolbar = marked_toolbar(1, ["exit"])
+    toolbar.update(activation)
+
+    assert drawn(toolbar) == [
+        STRIP,
+        background("exit", color),
+        border(166),
+        icon_at(168, EXIT),
+        text_at(186, "F4"),
+        pointer_at(*EXIT_POINT),
+    ]
+
+
+@pytest.mark.parametrize(
+    "activation",
+    [
+        frame_input(pointer=HELP_POINT),
+        frame_input(pointer=HELP_POINT, click=True),
+        frame_input(keys=(FunctionKey.F2,)),
+        frame_input(pointer=None),
+    ],
+    ids=["hover", "click", "key", "outside"],
+)
+def test_mouse_and_keys_do_not_move_the_mark(activation: InputState) -> None:
+    """toolbar R4.5: ``update`` leaves the border on the marked button."""
+    toolbar = marked_toolbar(1)
+    toolbar.update(activation)
+
+    assert toolbar.has_marked is True
+    assert borders(toolbar) == [border(166)]
+
+
+def test_mouse_and_keys_do_not_create_a_mark() -> None:
+    """toolbar R4.5: activating by click or key does not mark the button."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=EXIT_POINT, click=True))
+    toolbar.update(frame_input(keys=(FunctionKey.F3,)))
+
+    assert toolbar.has_marked is False
+    assert borders(toolbar) == []
+
+
+@pytest.mark.parametrize(("times", "button"), [(1, "exit"), (2, "help"), (3, "online")])
+def test_activate_marked_flashes_the_marked_button_and_keeps_it(times: int, button: str) -> None:
+    """toolbar R4.6: the marked button flashes and stays marked."""
+    toolbar = marked_toolbar(times)
+    toolbar.activate_marked()
+
+    assert highlights(toolbar) == [background(button, FLASH)]
+    assert toolbar.has_marked is True
+    assert borders(toolbar) == [border(AREAS[button][0])]
+
+
+def test_the_flash_of_the_marked_button_lasts_fifteen_frames() -> None:
+    """toolbar R4.6: it is the same flash as a click or a key, and the mark outlives it."""
+    toolbar = marked_toolbar(1)
+    toolbar.activate_marked()
+
+    wait(toolbar, 14)
+    assert highlights(toolbar) == [background("exit", FLASH)]
+    wait(toolbar, 1)
+
+    assert highlights(toolbar) == []
+    assert borders(toolbar) == [border(166)]
+
+
+@pytest.mark.parametrize(
+    "marks",
+    [0, 4],
+    ids=["never_marked", "past_the_last"],
+)
+def test_activate_marked_without_a_mark_does_nothing(marks: int) -> None:
+    """toolbar R4.6: with no marked button, nothing is activated."""
+    toolbar = marked_toolbar(marks)
+    toolbar.activate_marked()
+
+    assert highlights(toolbar) == []
+    assert toolbar.has_marked is False
+
+
+def test_activate_marked_on_a_bar_not_shown_does_nothing() -> None:
+    """toolbar R4.6: a new bar has nothing to activate."""
+    toolbar = make_toolbar()
+    toolbar.activate_marked()
+    toolbar.show(ALL_BUTTONS)
+
+    assert highlights(toolbar) == []
+    assert toolbar.has_marked is False
+
+
+def test_activating_the_marked_button_again_restarts_the_count() -> None:
+    """toolbar R4.6: a second activation counts half a second again."""
+    toolbar = marked_toolbar(1)
+    toolbar.activate_marked()
+    wait(toolbar, 14)
+    toolbar.activate_marked()
+
+    wait(toolbar, 14)
+    assert highlights(toolbar) == [background("exit", FLASH)]
+    wait(toolbar, 1)
+    assert highlights(toolbar) == []
+
+
+@pytest.mark.parametrize(
+    ("activation", "expected"),
+    [
+        (
+            frame_input(pointer=HELP_POINT, click=True),
+            [background("exit", FLASH), background("help", HOVER)],
+        ),
+        (frame_input(keys=(FunctionKey.F3,)), [background("exit", FLASH)]),
+    ],
+    ids=["click", "key"],
+)
+def test_activate_marked_wins_over_the_update_of_the_same_frame(
+    activation: InputState, expected: list[tuple[Any, ...]]
+) -> None:
+    """toolbar R4.6: called after ``update``, it wins over a click or a key."""
+    toolbar = marked_toolbar(1)
+    toolbar.update(activation)
+    toolbar.activate_marked()
+
+    assert Counter(highlights(toolbar)) == Counter(expected)
+
+
+def test_activate_marked_without_a_mark_leaves_the_running_flash_alone() -> None:
+    """toolbar R4.6: with no mark, the flash of another button is not restarted nor removed."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(keys=(FunctionKey.F3,)))
+    wait(toolbar, 14)
+    toolbar.activate_marked()
+    assert highlights(toolbar) == [background("help", FLASH)]
+
+    wait(toolbar, 1)
+
+    assert highlights(toolbar) == []
+
+
+def test_moving_the_mark_during_a_flash_does_not_move_the_flash() -> None:
+    """toolbar R4.6: the flash stays on the activated button while Tab marks the next one."""
+    toolbar = marked_toolbar(1)
+    toolbar.activate_marked()
+    toolbar.mark_next()
+
+    assert highlights(toolbar) == [background("exit", FLASH)]
+    assert borders(toolbar) == [border(132)]
+
+
+def test_activating_another_marked_button_leaves_only_its_flash() -> None:
+    """toolbar R5.4: by Intro too, only the last activated button flashes, for its own time."""
+    toolbar = marked_toolbar(1)
+    toolbar.activate_marked()
+    wait(toolbar, 14)
+    toolbar.mark_next()
+    toolbar.activate_marked()
+
+    wait(toolbar, 14)
+    assert highlights(toolbar) == [background("help", FLASH)]
+    wait(toolbar, 1)
+    assert highlights(toolbar) == []
+
+
+def test_clicking_the_marked_button_keeps_the_mark() -> None:
+    """toolbar R3.6: a click on the marked button itself does not move or remove the mark."""
+    toolbar = marked_toolbar(1)
+    toolbar.update(frame_input(pointer=EXIT_POINT, click=True))
+
+    assert toolbar.has_marked is True
+    assert borders(toolbar) == [border(166)]
+    assert toolbar.mark_next() is True
+    assert borders(toolbar) == [border(132)]
