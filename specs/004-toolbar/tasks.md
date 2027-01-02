@@ -16,13 +16,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
 
 **Panel de cada tarea** (decisión 0031): el `evaluador` funcional actúa siempre. Los especialistas que se indican son una propuesta; la ficha lo confirma.
 
-- [ ] 1. La entrada, en `shared/input.py`: `FunctionKey`, la posición del ratón, el clic y las teclas F2 a F4. Cambia `test_read_input.py` (cubre R3.2 y R5.5) · ficha: `fichas/tarea-01.md` · panel: funcional
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 1. La entrada, en `shared/input.py`: `FunctionKey`, la posición del ratón, el clic y las teclas F2 a F4. Cambia `test_read_input.py` (cubre R3.2 y R5.5) · ficha: [fichas/tarea-01.md](fichas/tarea-01.md) · panel: funcional
+  - [x] Ficha (especificador), con los especialistas que actúan
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 2. `Toolbar`, en `shared/toolbar.py`: `show`, las posiciones de los botones y el dibujo de la franja, los iconos, las etiquetas y las teclas. Un identificador que no existe da un error (cubre R1.3, R2.1, R2.2, R2.3 y R2.6) · ficha: `fichas/tarea-02.md` · panel: funcional y arquitectura
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
