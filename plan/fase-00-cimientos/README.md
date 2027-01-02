@@ -40,7 +40,7 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Ramas | **Una rama por spec**, `spec/NNN-<funcionalidad>`, y una sola abierta a la vez. Claude hace un commit por tarea en la rama, sin coautor, y la sube a GitHub. El unificador comprueba la lista de integración, y el merge a `main` solo se hace cuando el autor dice "integra" (0030) |
 | Paquetes | **Tres paquetes en el workspace**: `core/` (las reglas del juego, en Python puro y sin dependencias), `game/` (el cliente Pyxel) y `server/` (el backend). Los dos últimos dependen de `core/` y no se importan entre sí, así que el servidor valida con las mismas reglas sin instalar Pyxel (0026) |
 | Código reutilizable | **Una carpeta `shared/` por capa**: los componentes de UI con Pyxel en `presentation/shared/`, las utilidades de E/S en `infrastructure/shared/`, lo común de los casos de uso en `application/shared/` y lo común del dominio en `core/.../shared/`. Va allí lo genérico, que no importa nada del resto de su capa, y lo específico pasa allí con su segundo uso. Lo comprueba import-linter (0032) |
-| Esqueleto andante | **La pantalla de carga y, después, el movimiento por la cuadrícula**, en dos specs: `001-pantalla-de-carga` y `004-movimiento-en-cuadricula`. Una criatura en pixel art, solo imagen y nombre, elegida al azar de un catálogo validado; hoy, una provisional dibujada por Claude (0033) |
+| Esqueleto andante | **La pantalla de carga y, después, el movimiento por la cuadrícula**, en dos specs: `001-pantalla-de-carga` y `005-movimiento-en-cuadricula`. Una criatura en pixel art, solo imagen y nombre, elegida al azar de un catálogo validado; hoy, una provisional dibujada por Claude (0033) |
 | Dibujos de las criaturas | **Datos, no un recurso binario**: filas de texto, un carácter por píxel. El catálogo vive en memoria, definido en el código, y más adelante en SQLite (0035) |
 | Riesgos aceptados | **De la spec 001**: eran que el jugador modificara los ficheros de su copia y que `assets/` se buscara junto al código (0034). Sin ficheros de criaturas, dejan de aplicarse (0035) |
 | Specs | **Carpeta `specs/` en la raíz**, con una carpeta numerada por spec (y sus fichas) y un índice con el estado de cada una: hechas, en curso, aplazadas o descartadas (0025) |
@@ -48,6 +48,8 @@ La Fase 0 monta **los cimientos** del proyecto:
 | Fuente y recursos | **PixelMplus10**, con tildes, y los recursos dentro del paquete, en `game/src/yunque/assets/` (0037) |
 | Inicio de sesión | **Local, con correo y contraseña**: solo se guarda el hash, con Argon2id. Cuentas en memoria y una de desarrollo desde variables de entorno (0038) |
 | Capturas de Pyxel | **Anuladas en las pantallas con datos sensibles**, que se declaran privadas; en el resto del juego se conservan (0039) |
+| Toolbar | **Una barra común a las pantallas**, con los botones que elige cada una: ajustes, usuario y modo online. Con ratón y con teclado (0040) |
+| Modelo para las specs | **Opus en High**, fijado en la cabecera de `/spec` (0041) |
 | Método | **Automatismos de documentación**: reglas estables, automatismos y matriz de propagación en `CLAUDE.md`, hook `SessionStart`, bitácora por bloques y `/coherencia` (0018) |
 | Autoría | **Usuario de Git en todos los registros** (`git config user.name`, que muestra el hook): bitácora, decisiones, historial de sesiones, tareas y specs. Solo el nombre de usuario, nunca el email (0021) |
 | Control de versiones | **Git local**, rama `main`, con el primer commit hecho por el autor (2026-12-23). Remoto: el repositorio **privado `yunque`** de la cuenta `rogermasias`, creado vacío y con SHA-1. Los commits siguen con el correo de esa cuenta (tareas 3 y 6; 0029) |
@@ -161,9 +163,9 @@ Subagentes del bucle de `/implementar` (decisiones 0024, 0030 y 0031). Empiezan 
 
 ## Decisiones relacionadas
 
-Las decisiones 0001 a 0039 se tomaron en esta fase. Siete están sustituidas en parte:
+Las decisiones 0001 a 0041 se tomaron en esta fase. Ocho están sustituidas en parte:
 - la 0033 y la 0034, por la 0035, que guarda los dibujos como datos y deja el catálogo en memoria. La 0033, también por la 0036, que cambia el número y el orden de la spec de la cuadrícula;
-- la 0036, por la 0038, que vuelve a cambiar ese número: ahora es la 004;
+- la 0036, por la 0038, que vuelve a cambiar ese número. La 0038, por la 0040, que lo cambia otra vez: ahora es la 005;
 - la 0004, por la 0026, que lleva el dominio a `core/`;
 - la 0008, por la 0033, que convierte el esqueleto andante en la pantalla de carga y el movimiento por la cuadrícula;
 - la 0007, por la 0025, que cambia dónde viven las specs;
@@ -189,5 +191,5 @@ La carpeta `.git` también se sincroniza. Si dos equipos trabajan a la vez sobre
 - [ ] El proyecto se instala sin uv, con `venv` y `pip` desde `requirements-lock.txt`, y pasa los tests: lo comprueba un job del CI (decisión 0027).
 - [ ] El esqueleto andante abre la ventana de Pyxel, muestra la pantalla de carga con la criatura caminando y, después, el jugador mueve la criatura por la cuadrícula (decisión 0033).
 - [ ] La lógica del esqueleto andante se ha hecho con TDD (rojo → verde → refactor), en bucle (decisión 0024) y a partir de sus dos specs en `specs/`. Sus fichas y la bitácora lo recogen.
-- [ ] Cada spec del esqueleto andante se ha implementado en su rama (`spec/001-pantalla-de-carga` y `spec/004-movimiento-en-cuadricula`), con un commit por tarea, el panel de evaluación y el unificador, y se ha integrado en `main` cuando el autor dijo "integra" (decisiones 0030 y 0031).
+- [ ] Cada spec del esqueleto andante se ha implementado en su rama (`spec/001-pantalla-de-carga` y `spec/005-movimiento-en-cuadricula`), con un commit por tarea, el panel de evaluación y el unificador, y se ha integrado en `main` cuando el autor dijo "integra" (decisiones 0030 y 0031).
 - [ ] Las skills y los agentes aparecen en Claude Code (`/agents` muestra el `tester`, el `generador`, el `evaluador`, el `evaluador-arquitectura`, el `evaluador-seguridad`, el `verificador` y el `unificador`). `/estado` resume correctamente el plan.

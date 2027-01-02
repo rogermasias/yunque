@@ -65,7 +65,7 @@ Cuando cambia algo, se actualizan **todos** los ficheros de su fila. `/coherenci
 | `CONTINUIDAD.md` | **Estado y punto de continuidad entre sesiones** (lo carga el hook; se actualiza por bloques y con `/cierre`) | Existe |
 | `DECISIONES.md` | **Resumen de todas las decisiones** (qué y por qué) | Existe |
 | `plan/` | Qué y cuándo: fases y tareas | Existe |
-| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, integrada en `main` (decisión 0033); la 002, `textos-multiidioma`, también integrada; la 003, `inicio-de-sesion`, también integrada |
+| `specs/` | Specs SDD: una carpeta numerada por spec (`specs/NNN-<funcionalidad>/`), con las fichas de sus tareas, y el índice con el estado de cada una (`README.md`; decisión 0025) | Existe. La 001, `pantalla-de-carga`, integrada en `main` (decisión 0033); la 002, `textos-multiidioma`, también integrada; la 003, `inicio-de-sesion`, también integrada; la 004, `toolbar`, aprobada (decisión 0040) |
 | `docs/decisiones/` | Detalle de cada decisión (formato ADR) | Existe |
 | `docs/bitacora-ia/` | Bitácora de trabajo con IA, una entrada por día | Existe |
 | `docs/entorno/` | Cómo instalar y ejecutar el proyecto también sin uv (`sin-uv.md`, decisión 0027), y el repositorio de GitHub, la identidad de los commits y las ramas de las specs (`git-y-github.md`, decisiones 0029 y 0030) | Existe |
@@ -125,7 +125,7 @@ Principios: SOLID, DRY, KISS, YAGNI. Composición antes que herencia. Sin single
 1. **Arranque**: ver "Al empezar cada sesión".
 2. **Todo sale del plan**: cada trabajo corresponde a una tarea de la fase actual. Si aparece algo nuevo, primero se añade a `tareas.md` (o se crea su spec) y después se hace.
 3. **SDD spec-anchored, en el formato del máster (estilo Kiro): sin spec no hay código de producto.**
-   - `/spec`, en modo plan, crea `specs/NNN-<funcionalidad>/` (decisión 0025) con tres ficheros, en este orden y con la aprobación del autor en cada paso:
+   - `/spec`, en modo plan y con Opus en High (decisión 0041), crea `specs/NNN-<funcionalidad>/` (decisión 0025) con tres ficheros, en este orden y con la aprobación del autor en cada paso:
      - `requirements.md`: actores, glosario, puntos de duda y criterios **EARS** ("CUANDO…, EL Sistema DEBERÁ…");
      - `design.md`;
      - `tasks.md`.
@@ -263,7 +263,7 @@ Sin uv, con `venv` y `pip`: ver [docs/entorno/sin-uv.md](docs/entorno/sin-uv.md)
 |---|---|
 | `/estado` | Resumen del plan: qué está hecho, qué está en curso, qué sigue y qué bloquea |
 | `/fase` | Abrir, actualizar o cerrar una fase (solo a petición del autor) |
-| `/spec` | Crear o actualizar la spec SDD de una funcionalidad en `specs/NNN-<funcionalidad>/`: `requirements.md` (EARS), `design.md` y `tasks.md`, y su fila en `specs/README.md` |
+| `/spec` | Crear o actualizar la spec SDD de una funcionalidad en `specs/NNN-<funcionalidad>/`: `requirements.md` (EARS), `design.md` y `tasks.md`, y su fila en `specs/README.md`. Con Opus en High (decisión 0041) |
 | `/implementar` | Implementar una spec en bucle y en su rama (decisiones 0024, 0030 y 0031): ficha de cada tarea → tester, generador y panel de evaluación → commit en la rama → panel final y unificador → merge a `main` cuando el autor dice "integra" |
 | `/revision-arquitectura` | Revisión de Clean Architecture y SOLID |
 | `/revision-seguridad` | Revisión OWASP (Top 10 2025, API 2023 y GenAI LLM 2026) con bandit, pip-audit y detect-secrets |

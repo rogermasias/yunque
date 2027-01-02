@@ -8,7 +8,7 @@
 |---|---|
 | [`/estado`](estado/SKILL.md) | Resume el plan: qué está hecho, qué está en curso, qué sigue y qué bloquea. |
 | [`/fase`](fase/SKILL.md) | Abre, actualiza o cierra una fase del plan, solo cuando lo pide el autor. |
-| [`/spec`](spec/SKILL.md) | Crea o actualiza la spec SDD de una funcionalidad en `specs/NNN-<funcionalidad>/`: `requirements.md` (EARS), `design.md` y `tasks.md`. Mantiene el índice `specs/README.md`. |
+| [`/spec`](spec/SKILL.md) | Crea o actualiza la spec SDD de una funcionalidad en `specs/NNN-<funcionalidad>/`: `requirements.md` (EARS), `design.md` y `tasks.md`. Mantiene el índice `specs/README.md`. Con Opus en High (decisión 0041). |
 | [`/implementar`](implementar/SKILL.md) | Implementa una spec en bucle, en su rama `spec/NNN-<funcionalidad>`: el agente principal hace de especificador, escribe la ficha de cada tarea y dirige al tester, al generador y al panel de evaluación. Un commit por tarea; al final, el panel completo y el unificador, y el merge a `main` cuando el autor dice "integra". |
 | [`/revision-arquitectura`](revision-arquitectura/SKILL.md) | Revisa que el código cumple Clean Architecture y SOLID (regla de dependencias, dominio puro, puertos y adaptadores). |
 | [`/revision-seguridad`](revision-seguridad/SKILL.md) | Revisa la seguridad con OWASP Top 10 2025, OWASP API Security Top 10 2023 y OWASP GenAI LLM Top 10 2026, apoyada en bandit, pip-audit y detect-secrets. |

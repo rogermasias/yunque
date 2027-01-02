@@ -17,6 +17,7 @@ Estados: `Pendiente` · `En curso` · `Hecho` · `Descartado` · **Usuario:** us
 | Spec 001 | [`pantalla-de-carga`](../../specs/001-pantalla-de-carga/requirements.md) (tarea 10) | Hecho (2026-12-30) | `rogermasias` |
 | Spec 002 | [`textos-multiidioma`](../../specs/002-textos-multiidioma/requirements.md) | Hecho (2026-12-30) | `rogermasias` |
 | Spec 003 | [`inicio-de-sesion`](../../specs/003-inicio-de-sesion/requirements.md) | Integrada en `main` | `rogermasias` |
+| Spec 004 | [`toolbar`](../../specs/004-toolbar/requirements.md) | Aprobada | `rogermasias` |
 | 11 | Cierre de la Fase 0 | Pendiente | — |
 
 ## Detalle
@@ -147,7 +148,7 @@ Dos specs, en orden y con una sola abierta a la vez (decisión 0033, que sustitu
   - [x] Las criaturas provisionales, dibujadas por Claude como datos (decisión 0035).
   - [x] Implementarla en la rama `spec/001-pantalla-de-carga` (2026-12-29).
   - [x] Integrada en `main` (`98503e3`, 2026-12-30), después de que el autor la probara y dijera "integra". Después de las tareas 4 y 5, con el panel de evaluación (decisiones 0030 y 0031). Ha sido la primera prueba real del bucle.
-- [ ] Spec `specs/004-movimiento-en-cuadricula/`, después de la 003 (decisiones 0036 y 0038): después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/004-movimiento-en-cuadricula`.
+- [ ] Spec `specs/005-movimiento-en-cuadricula/`, después de la 004 (decisiones 0036, 0038 y 0040): después de la carga, el jugador mueve la criatura por una cuadrícula. Se implementa igual, en la rama `spec/005-movimiento-en-cuadricula`.
 - [ ] En las dos, lógica en el dominio (`core/`) y en `application` (`game/`); render e input en `presentation`; unión en `main.py`. La lógica se hace con TDD (rojo → verde → refactor), con *fakes* de los puertos y el 100 % de cobertura en `core/` (decisiones 0020 y 0026). Es el primer ejemplo demostrable del ciclo, y se anota en la bitácora.
 
 ### Spec 002 `textos-multiidioma` — Hecho (2026-12-30)
@@ -164,6 +165,13 @@ Pedida por `rogermasias` el 2026-12-30, con la decisión [0038](../../docs/decis
 - [x] Implementarla en la rama `spec/003-inicio-de-sesion`; `argon2-cffi` se instala con la confirmación del autor. Hechas las 9 tareas de código (del 2026-12-30 al 2027-01-01), con `argon2-cffi` instalado tras la confirmación de `rogermasias`; la trazabilidad y el panel final, también hechos, con la tarea 12 (sin capturas de Pyxel en el inicio de sesión, decisión [0039](../../docs/decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md)).
 - [x] Unificador: lista para integrar (2027-01-01).
 - [x] El autor la da por buena y pide integrarla (2027-01-01, `2011d01`).
+
+### Spec 004 `toolbar` — Aprobada
+Pedida por `rogermasias` el 2027-01-02, con la decisión [0040](../../docs/decisiones/0040-toolbar-como-spec-004.md). El inicio de sesión y «Próximamente» muestran arriba una barra con sus botones, a los que se llega con el ratón o con el teclado.
+- [x] `requirements.md`, `design.md` y `tasks.md` (8 tareas de código), aprobados por `rogermasias` el 2027-01-02.
+- [ ] El autor sube la spec a `main`.
+- [ ] Implementarla en la rama `spec/004-toolbar`.
+- [ ] Unificador, prueba a mano del autor e integrarla cuando diga "integra".
 
 ### 11. Cierre de la Fase 0 — Pendiente
 - [ ] Cumplir todos los criterios de salida del [README](README.md#criterios-de-salida).

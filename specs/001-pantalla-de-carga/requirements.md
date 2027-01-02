@@ -11,7 +11,7 @@
 
 La pantalla de carga es lo primero que ve el jugador al abrir Realmsmith. Mientras el juego carga, muestra el nombre del juego, una criatura en pixel art que camina de lado a lado y una barra con el progreso. Cuando termina, el jugador pulsa una tecla para continuar.
 
-Es la primera parte del esqueleto andante de la tarea 10 ([decisión 0033](../../docs/decisiones/0033-esqueleto-andante-pantalla-de-carga.md)): una funcionalidad pequeña que atraviesa todas las capas y todas las herramientas de calidad, y que se queda en el juego. La segunda parte, mover la criatura por una cuadrícula, será la spec `004-movimiento-en-cuadricula`.
+Es la primera parte del esqueleto andante de la tarea 10 ([decisión 0033](../../docs/decisiones/0033-esqueleto-andante-pantalla-de-carga.md)): una funcionalidad pequeña que atraviesa todas las capas y todas las herramientas de calidad, y que se queda en el juego. La segunda parte, mover la criatura por una cuadrícula, será la spec `005-movimiento-en-cuadricula`.
 
 La criatura es solo una imagen con un nombre. No tiene estadísticas ni comportamiento de juego, porque el diseño del juego tiene su propia fase ([decisión 0008](../../docs/decisiones/0008-diseno-del-juego-aplazado.md)). Hoy el catálogo tiene una sola criatura; cuando existan los monstruos del mundo, la pantalla podrá elegir uno al azar entre ellos sin cambiar el código.
 
@@ -42,7 +42,7 @@ Añade criaturas, hoy definiéndolas en el código, con su dibujo píxel a píxe
 - **Semilla**: el valor inicial de la aleatoriedad. Con la misma Semilla y el mismo catálogo, la elección es la misma.
 - **Fotograma_De_Animación**: cada una de las imágenes de una Criatura que se alternan al caminar. Una Criatura tiene uno o dos.
 - **Zona_De_Paseo**: la franja horizontal de la pantalla por la que camina la Criatura_Elegida.
-- **Escena_Siguiente**: la escena a la que se pasa al continuar. En esta spec es una escena provisional, que avisa de que viene más y se cierra con Esc. La spec 004 la sustituye por la cuadrícula. Desde la spec 003, la Escena_Siguiente es la pantalla de inicio de sesión, y la escena provisional viene después de entrar ([spec 003](../003-inicio-de-sesion/requirements.md), R1.1 y R1.2).
+- **Escena_Siguiente**: la escena a la que se pasa al continuar. En esta spec es una escena provisional, que avisa de que viene más y se cierra con Esc. La spec 005 la sustituye por la cuadrícula. Desde la spec 003, la Escena_Siguiente es la pantalla de inicio de sesión, y la escena provisional viene después de entrar ([spec 003](../003-inicio-de-sesion/requirements.md), R1.1 y R1.2).
 
 ## Puntos de duda o ambigüedades
 
@@ -53,7 +53,7 @@ Añade criaturas, hoy definiéndolas en el código, con su dibujo píxel a píxe
 **Impacto:** el requisito 4 y la prueba manual del final.
 
 **Opciones a considerar:**
-- (propuesta) Una Escena_Siguiente provisional, con el texto "Próximamente" y Esc para salir. La spec 004 la sustituye por la cuadrícula.
+- (propuesta) Una Escena_Siguiente provisional, con el texto "Próximamente" y Esc para salir. La spec 005 la sustituye por la cuadrícula.
 - Cerrar el juego al continuar.
 
 ### 2. Teclas para continuar
@@ -258,14 +258,14 @@ En memoria, con las criaturas definidas en el código. Más adelante, SQLite, si
 ## Decisiones
 
 Tomadas por `rogermasias` el 2026-12-28 ([decisión 0033](../../docs/decisiones/0033-esqueleto-andante-pantalla-de-carga.md)):
-- El esqueleto andante de la tarea 10 se divide en dos specs: esta, `pantalla-de-carga`, y después `004-movimiento-en-cuadricula`, cuando esta esté integrada.
+- El esqueleto andante de la tarea 10 se divide en dos specs: esta, `pantalla-de-carga`, y después `005-movimiento-en-cuadricula`, cuando esta esté integrada.
 - La pantalla muestra la criatura caminando y una barra de progreso; al terminar, el Jugador continúa con una tecla.
 - La criatura es solo una imagen con un nombre (decisión 0008).
 - La elección al azar entra ya, con un catálogo de una sola criatura.
 - La Criatura_Por_Defecto la dibuja Claude: es provisional, en pixel art y con la paleta de Pyxel, y el autor la puede sustituir sin tocar el código.
 
 Puntos de duda, resueltos por `rogermasias` el 2026-12-28, que aceptó todas las propuestas:
-1. Después de la Pantalla_De_Carga, una Escena_Siguiente provisional, que avisa de que viene más y se cierra con Esc. La spec 004 la sustituye por la cuadrícula.
+1. Después de la Pantalla_De_Carga, una Escena_Siguiente provisional, que avisa de que viene más y se cierra con Esc. La spec 005 la sustituye por la cuadrícula.
 2. Se continúa con Intro o Espacio. El mando, más adelante.
 3. Duración_Mínima de 2 segundos.
 4. Textos en español, todos juntos en un solo módulo de `presentation/`.

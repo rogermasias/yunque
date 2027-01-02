@@ -2,6 +2,8 @@
 name: spec
 description: Crea o actualiza la spec SDD de una funcionalidad del TFM: Spec-Driven Development con enfoque spec-anchored y formato Kiro, como en el máster. Genera requirements.md con criterios EARS, design.md con su sección de seguridad (SSDLC) y tasks.md. Úsala antes de implementar cualquier funcionalidad nueva, cuando el autor describa algo que el juego o el sistema debe hacer, cuando cambie el comportamiento de algo ya especificado, o cuando /implementar no encuentre la spec.
 argument-hint: <funcionalidad> [requirements | design | tasks]
+model: opus
+effort: high
 ---
 
 # Spec de una funcionalidad (SDD)

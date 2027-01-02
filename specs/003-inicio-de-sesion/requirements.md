@@ -5,7 +5,7 @@
 | **Fase** | Fase 0 – Cimientos |
 | **Estado** | Implementado |
 | **Fecha** | 2026-12-30 |
-| **Aprobado por** | `rogermasias` (2026-12-30; R5.6 y R5.7, el 2027-01-01) |
+| **Aprobado por** | `rogermasias` (2026-12-30; R5.6 y R5.7, el 2027-01-01; cambio de R2.3, el 2027-01-02) |
 
 ## Introducción
 
@@ -136,7 +136,7 @@ Todos están resueltos en "Decisiones".
 
 1. CUANDO se abra la Pantalla_De_Inicio_De_Sesión, EL Sistema DEBERÁ poner el campo del Correo como Campo_Activo.
 2. CUANDO el Jugador escriba, EL Sistema DEBERÁ añadir los caracteres al final del Campo_Activo, incluidos el espacio, `@`, las tildes y la `ñ`.
-3. CUANDO el Jugador pulse Tab, EL Sistema DEBERÁ cambiar de Campo_Activo y señalar cuál es.
+3. CUANDO el Jugador pulse Tab, EL Sistema DEBERÁ pasar al siguiente elemento y señalar cuál es: del Correo a la Contraseña y, de ella, a los Botones visibles de la Toolbar (spec [004](../004-toolbar/requirements.md)), si los hay, antes de volver al Correo.
 4. CUANDO el Jugador pulse Retroceso, EL Sistema DEBERÁ borrar el último carácter del Campo_Activo, y seguir borrando mientras la tecla siga pulsada.
 5. CUANDO el Jugador pulse Intro, EL Sistema DEBERÁ enviar los datos desde cualquiera de los dos campos.
 6. EL Sistema DEBERÁ mostrar la Contraseña como un asterisco por carácter.
@@ -217,3 +217,5 @@ Puntos de duda, con las cinco propuestas aceptadas por `rogermasias` el 2026-12-
 5. El campo de texto se hace en esta spec.
 
 Añadido por `rogermasias` el 2027-01-01, tras el panel final ([decisión 0039](../../docs/decisiones/0039-capturas-de-pyxel-en-el-inicio-de-sesion.md)): los Atajos_De_Captura se anulan solo en el inicio de sesión (R5.6 y R5.7), sin prohibir caracteres, y se acepta el caso del mismo fotograma.
+
+Cambiado por `rogermasias` el 2027-01-02, con la spec [004](../004-toolbar/requirements.md): Tab pasa también por los Botones de la Toolbar (R2.3). Se implementa en esa spec.

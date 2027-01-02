@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Aceptada |
+| **Estado** | Sustituida en parte por [0040](0040-toolbar-como-spec-004.md) |
 | **Fecha** | 2026-12-30 |
 | **Tipo** | Seguridad |
 | **Fase** | Fase 0 – Cimientos |
