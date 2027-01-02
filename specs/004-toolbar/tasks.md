@@ -23,13 +23,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
   - [x] Commit en la rama
-- [ ] 2. `Toolbar`, en `shared/toolbar.py`: `show`, las posiciones de los botones y el dibujo de la franja, los iconos, las etiquetas y las teclas. Un identificador que no existe da un error (cubre R1.3, R2.1, R2.2, R2.3 y R2.6) · ficha: `fichas/tarea-02.md` · panel: funcional y arquitectura
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 2. `Toolbar`, en `shared/toolbar.py`: `show`, las posiciones de los botones y el dibujo de la franja, los iconos, las etiquetas y las teclas. Un identificador que no existe da un error (cubre R1.3, R2.1, R2.2, R2.3 y R2.6) · ficha: [fichas/tarea-02.md](fichas/tarea-02.md) · panel: funcional y arquitectura
+  - [x] Ficha (especificador), con los especialistas que actúan
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
+  - [x] Commit en la rama
 - [ ] 3. `Toolbar`: el puntero, el botón señalado, el clic, las teclas y el destello. Quitar el destello en `show` (cubre R2.3, R3.1 a R3.5, R4.1, R4.2, R5.1, R5.3 y R5.4) · ficha: `fichas/tarea-03.md` · panel: funcional
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
