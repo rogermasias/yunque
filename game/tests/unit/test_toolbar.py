@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 from recording_screen import RecordingScreen
 
-from yunque.presentation.shared.input import FunctionKey
+from yunque.presentation.shared.input import FunctionKey, InputState
 from yunque.presentation.shared.toolbar import Toolbar, ToolbarItem, ToolbarStyle
 from yunque_core.pixel_sprite import PixelSprite
 
@@ -307,3 +307,437 @@ def test_the_icon_is_centred_with_its_own_height() -> None:
 
     # (29 - 24) // 2 = 2
     assert ("sprite", 168, 2, tall, 0, False) in drawn(toolbar)
+
+
+# With the three buttons and their keys, the buttons cover these columns: exit 166..197,
+# help 132..163 and online 98..129. Rows 0..20 belong to the bar.
+EXIT_AREA = (166, 32)
+HELP_AREA = (132, 32)
+ONLINE_AREA = (98, 32)
+AREAS = {"exit": EXIT_AREA, "help": HELP_AREA, "online": ONLINE_AREA}
+ALL_BUTTONS = ["exit", "help", "online"]
+KEYS = [("exit", FunctionKey.F4), ("help", FunctionKey.F3), ("online", FunctionKey.F2)]
+EXIT_POINT = (180, 10)
+HELP_POINT = (145, 10)
+
+
+def shown_toolbar(visible: list[str] | None = None) -> Toolbar:
+    """Build a toolbar that shows ``visible`` (every button by default) with its keys."""
+    toolbar = make_toolbar()
+    toolbar.show(ALL_BUTTONS if visible is None else visible)
+    return toolbar
+
+
+def frame_input(
+    pointer: tuple[int, int] | None = None,
+    click: bool = False,
+    keys: tuple[FunctionKey, ...] = (),
+    text: str = "",
+) -> InputState:
+    """Input of one frame with the given mouse and function keys."""
+    return InputState(
+        confirm=False, text=text, pointer=pointer, click=click, function_keys=frozenset(keys)
+    )
+
+
+def wait(toolbar: Toolbar, frames: int) -> None:
+    """Advance ``frames`` frames with no input."""
+    for _ in range(frames):
+        toolbar.update(frame_input())
+
+
+def background(button: str, color: int) -> tuple[Any, ...]:
+    """Expected call that fills the whole rectangle of ``button`` with all buttons shown."""
+    x, width = AREAS[button]
+    return ("rect", x, 0, width, 21, color)
+
+
+def highlights(toolbar: Toolbar) -> list[tuple[Any, ...]]:
+    """Rectangles drawn over the strip: the backgrounds of hovered or flashing buttons."""
+    calls = drawn(toolbar)
+    assert calls[0] == STRIP
+    return [call for call in calls[1:] if call[0] == "rect"]
+
+
+def pointer_calls(toolbar: Toolbar) -> list[tuple[Any, ...]]:
+    """Calls that draw the pointer."""
+    return [call for call in drawn(toolbar) if call[0] == "sprite" and call[3] == POINTER_ICON]
+
+
+def pointer_at(x: int, y: int) -> tuple[Any, ...]:
+    """Expected call that draws the pointer at ``(x, y)``."""
+    return ("sprite", x, y, POINTER_ICON, 0, False)
+
+
+@pytest.mark.parametrize("point", [(0, 0), (10, 100), (180, 10), (164, 10), (199, 199)])
+def test_draws_the_pointer_last_and_at_its_position(point: tuple[int, int]) -> None:
+    """toolbar R3.1: the pointer is drawn at the mouse position, on top of everything."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=point))
+
+    assert drawn(toolbar)[-1] == pointer_at(*point)
+    assert pointer_calls(toolbar) == [pointer_at(*point)]
+
+
+def test_draws_the_pointer_on_an_empty_bar() -> None:
+    """toolbar R3.1: a bar with no visible button still shows the pointer."""
+    toolbar = shown_toolbar([])
+    toolbar.update(frame_input(pointer=(180, 10)))
+
+    assert drawn(toolbar) == [STRIP, pointer_at(180, 10)]
+
+
+def test_the_pointer_follows_the_last_update() -> None:
+    """toolbar R3.1: the pointer is where the mouse was in the last frame."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=(10, 50)))
+    toolbar.update(frame_input(pointer=(20, 60)))
+
+    assert pointer_calls(toolbar) == [pointer_at(20, 60)]
+
+
+def test_showing_again_keeps_the_pointer() -> None:
+    """toolbar R3.1: a new ``show`` does not remove the pointer."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=(20, 60)))
+    toolbar.show(["exit"])
+
+    assert drawn(toolbar)[-1] == pointer_at(20, 60)
+
+
+def test_before_the_first_update_there_is_no_pointer() -> None:
+    """toolbar R3.2: with no mouse position read yet, no pointer or highlight is drawn."""
+    toolbar = shown_toolbar()
+
+    assert pointer_calls(toolbar) == []
+    assert highlights(toolbar) == []
+
+
+def test_outside_the_window_there_is_no_pointer_and_no_highlight() -> None:
+    """toolbar R3.2: when the mouse leaves the window, pointer and highlight disappear."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=EXIT_POINT))
+    toolbar.update(frame_input(pointer=None))
+
+    assert pointer_calls(toolbar) == []
+    assert highlights(toolbar) == []
+
+
+@pytest.mark.parametrize(
+    ("point", "button"),
+    [
+        ((166, 0), "exit"),
+        ((197, 0), "exit"),
+        ((166, 20), "exit"),
+        ((197, 20), "exit"),
+        ((132, 0), "help"),
+        ((163, 20), "help"),
+        ((98, 0), "online"),
+        ((129, 20), "online"),
+    ],
+)
+def test_highlights_only_the_button_under_the_pointer(point: tuple[int, int], button: str) -> None:
+    """toolbar R3.3: up to its corners, only the button under the pointer is highlighted."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=point))
+
+    assert highlights(toolbar) == [background(button, HOVER)]
+
+
+@pytest.mark.parametrize(
+    "point",
+    [
+        (198, 10),
+        (199, 0),
+        (197, 21),
+        (166, 21),
+        (165, 10),
+        (164, 10),
+        (131, 10),
+        (130, 10),
+        (97, 10),
+        (10, 100),
+    ],
+)
+def test_no_highlight_or_activation_outside_the_buttons(point: tuple[int, int]) -> None:
+    """toolbar R3.5: a click on a gap, on the margin or off the bar activates nothing."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=point, click=True))
+
+    assert highlights(toolbar) == []
+
+
+def test_highlight_is_drawn_before_the_content_of_its_button() -> None:
+    """toolbar R3.3: the background goes under the icon and the key of the button."""
+    toolbar = shown_toolbar(["exit"])
+    toolbar.update(frame_input(pointer=EXIT_POINT))
+
+    assert drawn(toolbar) == [
+        STRIP,
+        background("exit", HOVER),
+        icon_at(168, EXIT),
+        text_at(186, "F4"),
+        pointer_at(*EXIT_POINT),
+    ]
+
+
+def test_a_hidden_button_is_not_highlighted_nor_clicked() -> None:
+    """toolbar R3.4: only visible buttons respond; the place of a hidden one is empty."""
+    toolbar = shown_toolbar(["help"])
+    # help has moved to the place of exit, and nothing is left where it was.
+    toolbar.update(frame_input(pointer=HELP_POINT, click=True))
+
+    assert highlights(toolbar) == []
+
+
+@pytest.mark.parametrize(
+    ("point", "button"),
+    [
+        ((166, 0), "exit"),
+        ((197, 20), "exit"),
+        (HELP_POINT, "help"),
+        ((98, 20), "online"),
+        ((129, 0), "online"),
+    ],
+)
+def test_click_on_a_button_activates_it(point: tuple[int, int], button: str) -> None:
+    """toolbar R3.4: a left click on a visible button activates it, and only it."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=point, click=True))
+
+    assert highlights(toolbar) == [background(button, FLASH)]
+
+
+def test_the_whole_width_of_a_labelled_button_can_be_clicked() -> None:
+    """toolbar R3.4: the clickable rectangle includes the label and the margins."""
+    toolbar = make_toolbar()
+    toolbar.show(["exit"], show_text=True)
+    toolbar.update(frame_input(pointer=(144, 0), click=True))
+
+    # 2 + 16 + (2 + 20) + (2 + 10) + 2 = 54 pixels wide, ending at 198.
+    assert highlights(toolbar) == [("rect", 144, 0, 54, 21, FLASH)]
+
+
+def test_click_without_a_pointer_activates_nothing() -> None:
+    """toolbar R3.5: with the mouse outside the window, a click activates nothing."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=EXIT_POINT))
+    toolbar.update(frame_input(pointer=None, click=True))
+
+    assert highlights(toolbar) == []
+
+
+def test_pointing_without_clicking_activates_nothing() -> None:
+    """toolbar R3.4: without a click, the button is highlighted but not activated."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=EXIT_POINT))
+
+    assert highlights(toolbar) == [background("exit", HOVER)]
+
+
+@pytest.mark.parametrize(("button", "key"), KEYS)
+def test_function_key_activates_only_its_button(button: str, key: FunctionKey) -> None:
+    """toolbar R4.1: the key of a visible button activates it."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(keys=(key,)))
+
+    assert highlights(toolbar) == [background(button, FLASH)]
+
+
+@pytest.mark.parametrize(("button", "key"), KEYS)
+def test_function_key_works_while_the_player_types(button: str, key: FunctionKey) -> None:
+    """toolbar R4.1: the key also activates on a frame with typed text."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(keys=(key,), text="abc"))
+
+    assert highlights(toolbar) == [background(button, FLASH)]
+
+
+def test_typed_text_does_not_activate_any_button() -> None:
+    """toolbar R4.1: writing the name of a key in a field is not pressing it."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(text="F4"))
+
+    assert highlights(toolbar) == []
+
+
+def test_function_key_works_when_the_keys_are_not_shown() -> None:
+    """toolbar R2.3: with shortcuts off, the keys still activate their buttons."""
+    toolbar = make_toolbar()
+    toolbar.show(["exit"], show_shortcut=False)
+    toolbar.update(frame_input(keys=(FunctionKey.F4,)))
+
+    # 2 + 16 + 2 = 20 pixels wide, ending at 198.
+    assert highlights(toolbar) == [("rect", 178, 0, 20, 21, FLASH)]
+
+
+@pytest.mark.parametrize(("button", "key"), KEYS)
+def test_function_key_of_a_hidden_button_does_nothing(button: str, key: FunctionKey) -> None:
+    """toolbar R4.2: the key of a hidden button activates nothing."""
+    toolbar = shown_toolbar([other for other in ALL_BUTTONS if other != button])
+    toolbar.update(frame_input(keys=(key,)))
+
+    assert highlights(toolbar) == []
+
+
+def test_function_keys_do_nothing_before_the_first_show() -> None:
+    """toolbar R4.2: a new bar has no visible button for any key."""
+    toolbar = make_toolbar()
+    toolbar.update(frame_input(keys=tuple(FunctionKey)))
+    toolbar.show(ALL_BUTTONS)
+
+    assert highlights(toolbar) == []
+
+
+def test_two_keys_at_once_leave_a_single_flash() -> None:
+    """toolbar R5.4: with two keys in the same frame, only one button flashes."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(keys=(FunctionKey.F4, FunctionKey.F3)))
+
+    assert highlights(toolbar) in (
+        [background("exit", FLASH)],
+        [background("help", FLASH)],
+    )
+
+
+def test_the_key_wins_over_a_click_in_the_same_frame() -> None:
+    """toolbar R5.4: with a click and a key at once, only the button of the key flashes."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=HELP_POINT, click=True, keys=(FunctionKey.F4,)))
+
+    assert Counter(highlights(toolbar)) == Counter(
+        [background("exit", FLASH), background("help", HOVER)]
+    )
+
+
+@pytest.mark.parametrize(
+    "activation",
+    [
+        frame_input(pointer=EXIT_POINT, click=True),
+        frame_input(keys=(FunctionKey.F4,)),
+    ],
+    ids=["click", "key"],
+)
+def test_flash_lasts_fifteen_frames_however_activated(activation: InputState) -> None:
+    """toolbar R5.1: half a second of flash, with the same look for click and key."""
+    toolbar = shown_toolbar()
+    toolbar.update(activation)
+
+    for _ in range(14):
+        assert highlights(toolbar) == [background("exit", FLASH)]
+        toolbar.update(frame_input())
+    # Frame 15 is the last one with the flash.
+    assert highlights(toolbar) == [background("exit", FLASH)]
+    toolbar.update(frame_input())
+
+    assert highlights(toolbar) == []
+
+
+def test_flash_wins_over_the_highlight_and_then_gives_it_back() -> None:
+    """toolbar R5.1: a pointed button shows its flash and, when it ends, the highlight."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=EXIT_POINT, click=True))
+    for _ in range(14):
+        toolbar.update(frame_input(pointer=EXIT_POINT))
+    assert highlights(toolbar) == [background("exit", FLASH)]
+
+    toolbar.update(frame_input(pointer=EXIT_POINT))
+
+    assert highlights(toolbar) == [background("exit", HOVER)]
+
+
+def test_click_outside_does_not_restart_the_flash() -> None:
+    """toolbar R3.5: a click off the buttons does not activate the flashing one again."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(keys=(FunctionKey.F4,)))
+    wait(toolbar, 13)
+    toolbar.update(frame_input(pointer=(10, 100), click=True))
+    assert highlights(toolbar) == [background("exit", FLASH)]
+
+    wait(toolbar, 1)
+
+    assert highlights(toolbar) == []
+
+
+def test_showing_again_removes_the_flash() -> None:
+    """toolbar R5.1: the flash does not survive a new ``show``."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(keys=(FunctionKey.F4,)))
+    toolbar.show(ALL_BUTTONS)
+
+    assert highlights(toolbar) == []
+
+
+@pytest.mark.parametrize("elapsed", [7, 14])
+def test_activating_again_restarts_the_count(elapsed: int) -> None:
+    """toolbar R5.3: a new activation during the flash counts half a second again."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=EXIT_POINT, click=True))
+    wait(toolbar, elapsed)
+    toolbar.update(frame_input(keys=(FunctionKey.F4,)))
+
+    wait(toolbar, 14)
+    assert highlights(toolbar) == [background("exit", FLASH)]
+    wait(toolbar, 1)
+    assert highlights(toolbar) == []
+
+
+@pytest.mark.parametrize("elapsed", [7, 14])
+def test_activating_another_button_replaces_the_flash(elapsed: int) -> None:
+    """toolbar R5.4: only the last activated button flashes, for its own half second."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(keys=(FunctionKey.F4,)))
+    wait(toolbar, elapsed)
+    toolbar.update(frame_input(keys=(FunctionKey.F3,)))
+
+    assert highlights(toolbar) == [background("help", FLASH)]
+    wait(toolbar, 14)
+    assert highlights(toolbar) == [background("help", FLASH)]
+    wait(toolbar, 1)
+    assert highlights(toolbar) == []
+
+
+def test_the_key_of_a_hidden_button_does_not_cancel_a_click() -> None:
+    """toolbar R4.2: a key that does nothing leaves the click of the same frame working."""
+    toolbar = shown_toolbar(["exit"])
+    toolbar.update(frame_input(pointer=EXIT_POINT, click=True, keys=(FunctionKey.F3,)))
+
+    assert highlights(toolbar) == [background("exit", FLASH)]
+
+
+def test_clicking_another_button_replaces_the_flash_and_hovers_none_besides() -> None:
+    """toolbar R5.4: with the mouse too, only the last activated button flashes."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=EXIT_POINT, click=True))
+    toolbar.update(frame_input(pointer=HELP_POINT, click=True))
+
+    assert highlights(toolbar) == [background("help", FLASH)]
+
+
+def test_the_flash_goes_on_with_the_mouse_outside_the_window() -> None:
+    """toolbar R5.1: leaving the window removes the pointer, not the flash."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=EXIT_POINT, click=True))
+    wait(toolbar, 14)
+
+    assert highlights(toolbar) == [background("exit", FLASH)]
+    assert pointer_calls(toolbar) == []
+
+
+def test_drawing_does_not_consume_the_flash() -> None:
+    """toolbar R5.1: the half second is counted in frames of ``update``, not in draws."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(keys=(FunctionKey.F4,)))
+    for _ in range(40):
+        drawn(toolbar)
+
+    assert highlights(toolbar) == [background("exit", FLASH)]
+
+
+def test_the_highlight_moves_with_the_pointer() -> None:
+    """toolbar R3.3: only the button pointed at in the last frame is highlighted."""
+    toolbar = shown_toolbar()
+    toolbar.update(frame_input(pointer=EXIT_POINT))
+    toolbar.update(frame_input(pointer=HELP_POINT))
+
+    assert highlights(toolbar) == [background("help", HOVER)]

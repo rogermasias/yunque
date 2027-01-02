@@ -30,13 +30,13 @@ Cada tarea se implementa en bucle con `/implementar` (decisión 0024), en la ram
   - [x] Refactor y quality gate
   - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 1
   - [x] Commit en la rama
-- [ ] 3. `Toolbar`: el puntero, el botón señalado, el clic, las teclas y el destello. Quitar el destello en `show` (cubre R2.3, R3.1 a R3.5, R4.1, R4.2, R5.1, R5.3 y R5.4) · ficha: `fichas/tarea-03.md` · panel: funcional
-  - [ ] Ficha (especificador), con los especialistas que actúan
-  - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
-  - [ ] Implementación mínima (verde)
-  - [ ] Refactor y quality gate
-  - [ ] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
-  - [ ] Commit en la rama
+- [x] 3. `Toolbar`: el puntero, el botón señalado, el clic, las teclas y el destello. Quitar el destello en `show` (cubre R2.3, R3.1 a R3.5, R4.1, R4.2, R5.1, R5.3 y R5.4) · ficha: [fichas/tarea-03.md](fichas/tarea-03.md) · panel: funcional
+  - [x] Ficha (especificador), con los especialistas que actúan
+  - [x] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
+  - [x] Implementación mínima (verde)
+  - [x] Refactor y quality gate
+  - [x] Verificación (tester) y evaluación (panel) sin hallazgos confirmados pendientes · vueltas de corrección: 0
+  - [x] Commit en la rama
 - [ ] 4. `Toolbar`: el botón marcado, con `mark_next`, `activate_marked` y el borde. Quitar la marca en `show` (cubre R4.3, R4.5 y R4.6) · ficha: `fichas/tarea-04.md` · panel: funcional
   - [ ] Ficha (especificador), con los especialistas que actúan
   - [ ] Test que falla (marcar solo después de verlo fallar por el motivo correcto)
